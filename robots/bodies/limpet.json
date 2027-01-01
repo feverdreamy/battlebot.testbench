@@ -1,0 +1,1893 @@
+{
+ "format": 1,
+ "name": "Limpet",
+ "class": "heavy",
+ "about": "The left leg is a quarter longer than the right one and stays bent for it. The trunk is a box of birch ply with a fist on each side.",
+ "limits": {
+  "mass": 110,
+  "money": 60000,
+  "size": [
+   1800,
+   1800,
+   1300
+  ],
+  "volts": 105
+ },
+ "paint": {
+  "base": "#2f6f73",
+  "accent": "#d9a441",
+  "trim": "#efe9dc"
+ },
+ "materials": {},
+ "parts": {
+  "deck": {
+   "material": "al7075",
+   "code": "return box(118, 248, 6, {chamfer: 1.5}).move(-3, 0, 517)"
+  },
+  "hipz_l": {
+   "material": "al7075",
+   "code": "return union(box(135.8, 60.5, 6, {chamfer: 1.5}).move(-37.7, 80, 467), box(6, 60.5, 90.2, {chamfer: 1.5}).move(-102.6, 80, 424.9))"
+  },
+  "hipx_l": {
+   "material": "al7075",
+   "code": "return union(box(6, 58.2, 57.1, {chamfer: 1.5}).move(-46.6, 81.1, 410), box(76.5, 6, 57.1, {chamfer: 1.5}).move(-11.4, 55, 410))"
+  },
+  "thigh_l": {
+   "material": "al7075",
+   "code": "return hull(cyl(33.6, 6, {axis: 'y'}).move(0, 111, 410), cyl(41.2, 6, {axis: 'y'}).move(128, 111, 268)).sub(cyl(16.8, 10, {axis: 'y'}).move(42.7, 111, 362.7), cyl(16.8, 10, {axis: 'y'}).move(85.3, 111, 315.3))"
+  },
+  "shin_l": {
+   "material": "al7075",
+   "code": "return hull(cyl(35.3, 6, {axis: 'y'}).move(128, 41, 268), cyl(30.2, 6, {axis: 'y'}).move(-18, 41, 84)).sub(cyl(15.1, 10, {axis: 'y'}).move(79.3, 41, 206.7), cyl(15.1, 10, {axis: 'y'}).move(30.7, 41, 145.3))"
+  },
+  "hock_l": {
+   "material": "al7075",
+   "code": "return union(box(73.1, 6, 47, {chamfer: 1.5}).move(-5, 97, 84), box(6, 48.8, 57.6, {chamfer: 1.5}).move(28.6, 75.6, 84))"
+  },
+  "sole_l_plate": {
+   "material": "al7075",
+   "code": "return union(box(194, 88, 6, {chamfer: 1.5}).move(7, 82, 13), box(6, 46.1, 95.6, {chamfer: 1.5}).move(78.6, 80, 57.8))"
+  },
+  "sole_l": {
+   "material": "rubber",
+   "code": "return box(194, 88, 10, {chamfer: 2}).move(7, 82, 5)"
+  },
+  "hipz_r": {
+   "material": "al7075",
+   "code": "return union(box(135.8, 60.5, 6, {chamfer: 1.5}).move(-37.7, -80, 467), box(6, 60.5, 90.2, {chamfer: 1.5}).move(-102.6, -80, 424.9))"
+  },
+  "hipx_r": {
+   "material": "al7075",
+   "code": "return union(box(6, 58.2, 57.1, {chamfer: 1.5}).move(-46.6, -81.1, 410), box(76.5, 6, 57.1, {chamfer: 1.5}).move(-11.4, -55, 410))"
+  },
+  "thigh_r": {
+   "material": "al7075",
+   "code": "return hull(cyl(33.6, 6, {axis: 'y'}).move(0, -111, 410), cyl(35.3, 6, {axis: 'y'}).move(22, -111, 250)).sub(cyl(16.8, 10, {axis: 'y'}).move(11, -111, 330))"
+  },
+  "shin_r": {
+   "material": "al7075",
+   "code": "return hull(cyl(30.2, 6, {axis: 'y'}).move(22, -55, 250), cyl(30.2, 6, {axis: 'y'}).move(0, -55, 84)).sub(cyl(15.1, 10, {axis: 'y'}).move(11, -55, 167))"
+  },
+  "hock_r": {
+   "material": "al7075",
+   "code": "return union(box(73.1, 6, 47, {chamfer: 1.5}).move(13, -111, 84), box(6, 62.8, 57.6, {chamfer: 1.5}).move(46.6, -82.6, 84))"
+  },
+  "sole_r_plate": {
+   "material": "al7075",
+   "code": "return union(box(194, 88, 6, {chamfer: 1.5}).move(25, -82, 13), box(6, 46.1, 95.6, {chamfer: 1.5}).move(96.6, -80, 57.8))"
+  },
+  "sole_r": {
+   "material": "rubber",
+   "code": "return box(194, 88, 10, {chamfer: 2}).move(25, -82, 5)"
+  },
+  "foot_board": {
+   "material": "ply",
+   "code": "return box(118, 184, 12, {chamfer: 2}).move(-3, 0, 526)"
+  },
+  "cheek_l": {
+   "material": "ply",
+   "code": "return box(118, 12, 164, {chamfer: 2}).move(-3, 86, 614)"
+  },
+  "cheek_r": {
+   "material": "ply",
+   "code": "return box(118, 12, 164, {chamfer: 2}).move(-3, -86, 614)"
+  },
+  "back_board": {
+   "material": "ply",
+   "code": "return box(12, 160, 164, {chamfer: 2}).move(-56, 0, 614)"
+  },
+  "lid": {
+   "material": "ply",
+   "code": "return box(118, 184, 12, {chamfer: 2}).move(-3, 0, 702)"
+  },
+  "shoulder_l": {
+   "material": "al7075",
+   "code": "return union(box(43, 5, 46.1, {chamfer: 1.3}).move(3.5, 138.5, 650), box(5, 64.2, 46.1, {chamfer: 1.3}).move(-15.5, 168.1, 650))"
+  },
+  "upper_l": {
+   "material": "al7075",
+   "code": "return union(box(5, 38.9, 87.6, {chamfer: 1.3}).move(33.5, 178.6, 622.4), box(48, 43.4, 5, {chamfer: 1.3}).move(12, 176.3, 581.1), box(43.2, 5, 65.2, {chamfer: 1.3}).move(6, 157.1, 551))"
+  },
+  "fore_l": {
+   "material": "al7075",
+   "code": "return hull(cyl(25.9, 5, {axis: 'y'}).move(6, 206.1, 540), cyl(18.1, 5, {axis: 'y'}).move(6, 206.1, 430)).sub(cyl(9.1, 9, {axis: 'y'}).move(6, 206.1, 485))"
+  },
+  "fist_l": {
+   "material": "steel-4130",
+   "code": "return box(34, 45, 40, {chamfer: 6}).move(6, 181.1, 422)"
+  },
+  "shoulder_r": {
+   "material": "al7075",
+   "code": "return union(box(43, 5, 46.1, {chamfer: 1.3}).move(3.5, -138.5, 650), box(5, 64.2, 46.1, {chamfer: 1.3}).move(-15.5, -168.1, 650))"
+  },
+  "upper_r": {
+   "material": "al7075",
+   "code": "return union(box(5, 38.9, 87.6, {chamfer: 1.3}).move(33.5, -178.6, 622.4), box(48, 43.4, 5, {chamfer: 1.3}).move(12, -176.3, 581.1), box(43.2, 5, 65.2, {chamfer: 1.3}).move(6, -157.1, 551))"
+  },
+  "fore_r": {
+   "material": "al7075",
+   "code": "return hull(cyl(25.9, 5, {axis: 'y'}).move(6, -206.1, 540), cyl(18.1, 5, {axis: 'y'}).move(6, -206.1, 430)).sub(cyl(9.1, 9, {axis: 'y'}).move(6, -206.1, 485))"
+  },
+  "fist_r": {
+   "material": "steel-4130",
+   "code": "return box(34, 45, 40, {chamfer: 6}).move(6, -181.1, 422)"
+  }
+ },
+ "links": {
+  "turn_l": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    0,
+    80,
+    410
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -40,
+    40
+   ]
+  },
+  "spread_l": {
+   "on": "turn_l",
+   "type": "hinge",
+   "at": [
+    0,
+    80,
+    410
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": [
+    -16,
+    40
+   ]
+  },
+  "hip_l": {
+   "on": "spread_l",
+   "type": "hinge",
+   "at": [
+    0,
+    80,
+    410
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -100,
+    50
+   ]
+  },
+  "knee_l": {
+   "on": "hip_l",
+   "type": "hinge",
+   "at": [
+    128,
+    80,
+    268
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -85,
+    45
+   ]
+  },
+  "ankle_l": {
+   "on": "knee_l",
+   "type": "hinge",
+   "at": [
+    -18,
+    80,
+    84
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -50,
+    50
+   ]
+  },
+  "foot_l": {
+   "on": "ankle_l",
+   "type": "hinge",
+   "at": [
+    -18,
+    80,
+    84
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": [
+    -28,
+    28
+   ]
+  },
+  "turn_r": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    0,
+    -80,
+    410
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -40,
+    40
+   ]
+  },
+  "spread_r": {
+   "on": "turn_r",
+   "type": "hinge",
+   "at": [
+    0,
+    -80,
+    410
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": [
+    -40,
+    16
+   ]
+  },
+  "hip_r": {
+   "on": "spread_r",
+   "type": "hinge",
+   "at": [
+    0,
+    -80,
+    410
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -100,
+    50
+   ]
+  },
+  "knee_r": {
+   "on": "hip_r",
+   "type": "hinge",
+   "at": [
+    22,
+    -80,
+    250
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -15,
+    110
+   ]
+  },
+  "ankle_r": {
+   "on": "knee_r",
+   "type": "hinge",
+   "at": [
+    0,
+    -80,
+    84
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -50,
+    50
+   ]
+  },
+  "foot_r": {
+   "on": "ankle_r",
+   "type": "hinge",
+   "at": [
+    0,
+    -80,
+    84
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": [
+    -28,
+    28
+   ]
+  },
+  "swing_l": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    6,
+    0,
+    649.98
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -170,
+    60
+   ]
+  },
+  "lift_l": {
+   "on": "swing_l",
+   "type": "hinge",
+   "at": [
+    6,
+    178.6,
+    649.98
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": [
+    -12,
+    100
+   ]
+  },
+  "elbow_l": {
+   "on": "lift_l",
+   "type": "hinge",
+   "at": [
+    6,
+    178.6,
+    539.98
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -135,
+    5
+   ]
+  },
+  "swing_r": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    6,
+    0,
+    649.98
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -170,
+    60
+   ]
+  },
+  "lift_r": {
+   "on": "swing_r",
+   "type": "hinge",
+   "at": [
+    6,
+    -178.6,
+    649.98
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "limits": [
+    -100,
+    12
+   ]
+  },
+  "elbow_r": {
+   "on": "lift_r",
+   "type": "hinge",
+   "at": [
+    6,
+    -178.6,
+    539.98
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -135,
+    5
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "deck",
+   "use": "deck",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_turn_l",
+   "use": "joint-9",
+   "at": [
+    0,
+    80,
+    494.98
+   ],
+   "rot": [
+    -90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "hipz_l",
+   "use": "hipz_l",
+   "link": "turn_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_spread_l",
+   "use": "joint-25",
+   "link": "turn_l",
+   "at": [
+    -77.6,
+    80,
+    410
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "hipz_l"
+    ]
+   }
+  },
+  {
+   "id": "hipx_l",
+   "use": "hipx_l",
+   "link": "spread_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_hip_l",
+   "use": "joint-25",
+   "link": "spread_l",
+   "at": [
+    0,
+    80,
+    410
+   ],
+   "rot": [
+    180,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "hipx_l"
+    ]
+   }
+  },
+  {
+   "id": "thigh_l",
+   "use": "thigh_l",
+   "link": "hip_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_knee_l",
+   "use": "joint-50",
+   "link": "hip_l",
+   "at": [
+    128,
+    79,
+    268
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "thigh_l"
+    ]
+   }
+  },
+  {
+   "id": "shin_l",
+   "use": "shin_l",
+   "link": "knee_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_ankle_l",
+   "use": "joint-25",
+   "link": "knee_l",
+   "at": [
+    -18,
+    66,
+    84
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "shin_l"
+    ]
+   }
+  },
+  {
+   "id": "hock_l",
+   "use": "hock_l",
+   "link": "ankle_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_foot_l",
+   "use": "joint-9",
+   "link": "ankle_l",
+   "at": [
+    50.6,
+    80,
+    84
+   ],
+   "rot": [
+    90,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "hock_l"
+    ]
+   }
+  },
+  {
+   "id": "sole_l_plate",
+   "use": "sole_l_plate",
+   "link": "foot_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sole_l",
+   "use": "sole_l",
+   "link": "foot_l",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "sole_l_plate"
+    ]
+   }
+  },
+  {
+   "id": "m_turn_r",
+   "use": "joint-9",
+   "at": [
+    0,
+    -80,
+    494.98
+   ],
+   "rot": [
+    -90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "hipz_r",
+   "use": "hipz_r",
+   "link": "turn_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_spread_r",
+   "use": "joint-25",
+   "link": "turn_r",
+   "at": [
+    -77.6,
+    -80,
+    410
+   ],
+   "rot": [
+    180,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "hipz_r"
+    ]
+   }
+  },
+  {
+   "id": "hipx_r",
+   "use": "hipx_r",
+   "link": "spread_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_hip_r",
+   "use": "joint-25",
+   "link": "spread_r",
+   "at": [
+    0,
+    -80,
+    410
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "hipx_r"
+    ]
+   }
+  },
+  {
+   "id": "thigh_r",
+   "use": "thigh_r",
+   "link": "hip_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_knee_r",
+   "use": "joint-25",
+   "link": "hip_r",
+   "at": [
+    22,
+    -86,
+    250
+   ],
+   "rot": [
+    180,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "thigh_r"
+    ]
+   }
+  },
+  {
+   "id": "shin_r",
+   "use": "shin_r",
+   "link": "knee_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_ankle_r",
+   "use": "joint-25",
+   "link": "knee_r",
+   "at": [
+    0,
+    -80,
+    84
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "shin_r"
+    ]
+   }
+  },
+  {
+   "id": "hock_r",
+   "use": "hock_r",
+   "link": "ankle_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_foot_r",
+   "use": "joint-9",
+   "link": "ankle_r",
+   "at": [
+    68.6,
+    -80,
+    84
+   ],
+   "rot": [
+    90,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "hock_r"
+    ]
+   }
+  },
+  {
+   "id": "sole_r_plate",
+   "use": "sole_r_plate",
+   "link": "foot_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "sole_r",
+   "use": "sole_r",
+   "link": "foot_r",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "sole_r_plate"
+    ]
+   }
+  },
+  {
+   "id": "foot_board",
+   "use": "foot_board",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M6",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "cheek_l",
+   "use": "cheek_l",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "foot_board"
+    ]
+   }
+  },
+  {
+   "id": "cheek_r",
+   "use": "cheek_r",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "foot_board"
+    ]
+   }
+  },
+  {
+   "id": "back_board",
+   "use": "back_board",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "foot_board",
+     "cheek_l",
+     "cheek_r"
+    ]
+   }
+  },
+  {
+   "id": "lid",
+   "use": "lid",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "cheek_l",
+     "cheek_r",
+     "back_board"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-12s-2200",
+   "at": [
+    -6,
+    -8,
+    549.18
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4,
+    "to": [
+     "foot_board"
+    ]
+   }
+  },
+  {
+   "id": "brain",
+   "use": "body-computer-32",
+   "at": [
+    -69.6,
+    104,
+    641.98
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "back_board"
+    ]
+   }
+  },
+  {
+   "id": "board",
+   "use": "pdb-6",
+   "at": [
+    -63.9,
+    28,
+    665.98
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "back_board"
+    ]
+   }
+  },
+  {
+   "id": "reg",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    -67.6,
+    28,
+    623.98
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    -67.4,
+    28,
+    597.98
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "m_swing_l",
+   "use": "joint-9",
+   "at": [
+    6,
+    111,
+    649.98
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "cheek_l"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_l",
+   "use": "shoulder_l",
+   "link": "swing_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_lift_l",
+   "use": "joint-9",
+   "link": "swing_l",
+   "at": [
+    6,
+    178.6,
+    649.98
+   ],
+   "rot": [
+    90,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "shoulder_l"
+    ]
+   }
+  },
+  {
+   "id": "upper_l",
+   "use": "upper_l",
+   "link": "lift_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_elbow_l",
+   "use": "joint-9",
+   "link": "lift_l",
+   "at": [
+    6,
+    178.6,
+    539.98
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "upper_l"
+    ]
+   }
+  },
+  {
+   "id": "fore_l",
+   "use": "fore_l",
+   "link": "elbow_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fist_l",
+   "use": "fist_l",
+   "link": "elbow_l",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "fore_l"
+    ]
+   }
+  },
+  {
+   "id": "m_swing_r",
+   "use": "joint-9",
+   "at": [
+    6,
+    -111,
+    649.98
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "cheek_r"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_r",
+   "use": "shoulder_r",
+   "link": "swing_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_lift_r",
+   "use": "joint-9",
+   "link": "swing_r",
+   "at": [
+    6,
+    -178.6,
+    649.98
+   ],
+   "rot": [
+    90,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "shoulder_r"
+    ]
+   }
+  },
+  {
+   "id": "upper_r",
+   "use": "upper_r",
+   "link": "lift_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_elbow_r",
+   "use": "joint-9",
+   "link": "lift_r",
+   "at": [
+    6,
+    -178.6,
+    539.98
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "upper_r"
+    ]
+   }
+  },
+  {
+   "id": "fore_r",
+   "use": "fore_r",
+   "link": "elbow_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fist_r",
+   "use": "fist_r",
+   "link": "elbow_r",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "fore_r"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "d_turn_l": {
+   "type": "servo",
+   "from": "m_turn_l",
+   "to": "turn_l"
+  },
+  "d_spread_l": {
+   "type": "servo",
+   "from": "m_spread_l",
+   "to": "spread_l"
+  },
+  "d_hip_l": {
+   "type": "servo",
+   "from": "m_hip_l",
+   "to": "hip_l"
+  },
+  "d_knee_l": {
+   "type": "servo",
+   "from": "m_knee_l",
+   "to": "knee_l"
+  },
+  "d_ankle_l": {
+   "type": "servo",
+   "from": "m_ankle_l",
+   "to": "ankle_l"
+  },
+  "d_foot_l": {
+   "type": "servo",
+   "from": "m_foot_l",
+   "to": "foot_l"
+  },
+  "d_turn_r": {
+   "type": "servo",
+   "from": "m_turn_r",
+   "to": "turn_r"
+  },
+  "d_spread_r": {
+   "type": "servo",
+   "from": "m_spread_r",
+   "to": "spread_r"
+  },
+  "d_hip_r": {
+   "type": "servo",
+   "from": "m_hip_r",
+   "to": "hip_r"
+  },
+  "d_knee_r": {
+   "type": "servo",
+   "from": "m_knee_r",
+   "to": "knee_r"
+  },
+  "d_ankle_r": {
+   "type": "servo",
+   "from": "m_ankle_r",
+   "to": "ankle_r"
+  },
+  "d_foot_r": {
+   "type": "servo",
+   "from": "m_foot_r",
+   "to": "foot_r"
+  },
+  "d_swing_l": {
+   "type": "servo",
+   "from": "m_swing_l",
+   "to": "swing_l"
+  },
+  "d_lift_l": {
+   "type": "servo",
+   "from": "m_lift_l",
+   "to": "lift_l"
+  },
+  "d_elbow_l": {
+   "type": "servo",
+   "from": "m_elbow_l",
+   "to": "elbow_l"
+  },
+  "d_swing_r": {
+   "type": "servo",
+   "from": "m_swing_r",
+   "to": "swing_r"
+  },
+  "d_lift_r": {
+   "type": "servo",
+   "from": "m_lift_r",
+   "to": "lift_r"
+  },
+  "d_elbow_r": {
+   "type": "servo",
+   "from": "m_elbow_r",
+   "to": "elbow_r"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt90",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus",
+   "from": "kill.out",
+   "to": "board.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five",
+   "from": "board.in",
+   "to": "reg.in",
+   "awg": 20,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five_brain",
+   "from": "reg.out",
+   "to": "brain.power",
+   "awg": 22,
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_turn_l",
+   "from": "board.out1",
+   "to": "m_turn_l.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_turn_l",
+   "from": "brain.ch1",
+   "to": "m_turn_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_spread_l",
+   "from": "m_turn_l.power",
+   "to": "m_spread_l.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_spread_l",
+   "from": "brain.ch2",
+   "to": "m_spread_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_hip_l",
+   "from": "m_spread_l.power",
+   "to": "m_hip_l.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_hip_l",
+   "from": "brain.ch3",
+   "to": "m_hip_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_knee_l",
+   "from": "m_hip_l.power",
+   "to": "m_knee_l.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_knee_l",
+   "from": "brain.ch4",
+   "to": "m_knee_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_ankle_l",
+   "from": "m_knee_l.power",
+   "to": "m_ankle_l.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_ankle_l",
+   "from": "brain.ch5",
+   "to": "m_ankle_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_foot_l",
+   "from": "m_ankle_l.power",
+   "to": "m_foot_l.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_foot_l",
+   "from": "brain.ch6",
+   "to": "m_foot_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_swing_l",
+   "from": "board.out3",
+   "to": "m_swing_l.power",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_swing_l",
+   "from": "brain.ch7",
+   "to": "m_swing_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_lift_l",
+   "from": "m_swing_l.power",
+   "to": "m_lift_l.power",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_lift_l",
+   "from": "brain.ch8",
+   "to": "m_lift_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_elbow_l",
+   "from": "m_lift_l.power",
+   "to": "m_elbow_l.power",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_elbow_l",
+   "from": "brain.ch9",
+   "to": "m_elbow_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_turn_r",
+   "from": "board.out4",
+   "to": "m_turn_r.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_turn_r",
+   "from": "brain.ch10",
+   "to": "m_turn_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_spread_r",
+   "from": "m_turn_r.power",
+   "to": "m_spread_r.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_spread_r",
+   "from": "brain.ch11",
+   "to": "m_spread_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_hip_r",
+   "from": "m_spread_r.power",
+   "to": "m_hip_r.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_hip_r",
+   "from": "brain.ch12",
+   "to": "m_hip_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_knee_r",
+   "from": "m_hip_r.power",
+   "to": "m_knee_r.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_knee_r",
+   "from": "brain.ch13",
+   "to": "m_knee_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_ankle_r",
+   "from": "m_knee_r.power",
+   "to": "m_ankle_r.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_ankle_r",
+   "from": "brain.ch14",
+   "to": "m_ankle_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_foot_r",
+   "from": "m_ankle_r.power",
+   "to": "m_foot_r.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_foot_r",
+   "from": "brain.ch15",
+   "to": "m_foot_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_swing_r",
+   "from": "board.out6",
+   "to": "m_swing_r.power",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_swing_r",
+   "from": "brain.ch16",
+   "to": "m_swing_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_lift_r",
+   "from": "m_swing_r.power",
+   "to": "m_lift_r.power",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_lift_r",
+   "from": "brain.ch17",
+   "to": "m_lift_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_elbow_r",
+   "from": "m_lift_r.power",
+   "to": "m_elbow_r.power",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_elbow_r",
+   "from": "brain.ch18",
+   "to": "m_elbow_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0
+ },
+ "mech": {
+  "hands": {
+   "handL": {
+    "link": "elbow_l"
+   },
+   "handR": {
+    "link": "elbow_r"
+   }
+  },
+  "feet": {
+   "footL": "foot_l",
+   "footR": "foot_r"
+  }
+ }
+}

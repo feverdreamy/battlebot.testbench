@@ -1,0 +1,2 @@
+# The files are the same on every computer: without this a clone under Windows (core.autocrlf) writes other line ends, and no patch fits any more
+* -text

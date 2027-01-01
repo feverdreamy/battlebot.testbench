@@ -1,0 +1,89 @@
+/* The next match: two corners with the names, the robots on one floor, the rules under it, the button at the right */
+.match .words { top: 0; bottom: var(--strip); left: 0; right: 0; max-height: none; padding: 0; overflow: visible; }
+.match .words > * { margin: 0; position: absolute; }
+.match .corner { top: calc(var(--edge) * 0.85); display: grid; gap: 0.3rem; }
+.match .corner.a { left: var(--edge); }
+.match .corner.b { right: var(--edge); justify-items: end; text-align: right; }
+.match .corner .sentence { line-height: 1; margin-bottom: 0.55rem; }
+.match .corner h1 { margin-bottom: 0.7rem; }
+.match .corner .can { padding-bottom: 0.7rem; }
+.match .corner .list { text-align: left; left: 0; }
+.match .corner.b .list { left: auto; right: 0; }
+.match .corner .list { max-height: 26rem; overflow-y: auto; scrollbar-width: thin; }
+.match .by { display: flex; align-items: center; gap: 0.6rem; font-size: var(--t2); font-weight: 500; }
+.match .corner .what, .match .corner .state { color: var(--ink-2); }
+.match .corner .wrong { color: var(--red); }
+.match .corner .wrong span { display: block; }
+.match .corner .wrong .link { color: var(--ink); }
+/* the robots stand on one line; they may reach up between the two names. --floor: where that line is, above the sentences (match.js) */
+.match .robot { top: 9%; height: calc(var(--floor, 66%) - 9%); width: 43%; }
+.match .robot.a { left: 6%; }
+.match .robot.b { right: 6%; }
+/* where robots may be longer than a metre, a measure stands between the two */
+.match .large .robot { width: 32%; }
+.match .large .robot.a { left: 3%; }
+.match .large .robot.b { right: 3%; }
+.match .says { left: var(--edge); right: 25rem; bottom: calc(var(--edge) * 0.9); display: grid; gap: 0.35rem; }
+.match .says .sentence { font-size: 1.6rem; line-height: 1.6; max-width: none; }
+.match .says > .tabs { justify-content: flex-start; gap: 0 2.2rem; border: 0; margin-bottom: 0.35rem; }
+.match .says > .tabs button { font-size: var(--t2); }
+.narrow .match .says > .tabs { flex-wrap: wrap; gap: 0 1.5rem; }
+.match .go { right: var(--edge); bottom: calc(var(--edge) * 0.9); width: 21rem; display: grid; gap: 0.8rem; justify-items: start; }
+.match .go p { color: var(--ink-2); }
+.match .go .waiting { font-size: var(--t2); color: var(--ink); line-height: 1.35; }
+
+/* on a phone everything stands in one column */
+.narrow .match .words { display: grid; grid-template: "a b" auto "ra rb" 8.5rem "says says" auto "go go" 1fr / 1fr 1fr; gap: 0.9rem; padding: var(--edge); overflow-y: auto; }
+.narrow .match .words > * { position: static; width: auto; height: auto; }
+.narrow .match .corner { align-content: start; }
+.narrow .match .corner.a { grid-area: a; }
+.narrow .match .corner.b { grid-area: b; }
+.narrow .match .robot.a { grid-area: ra; }
+.narrow .match .robot.b { grid-area: rb; }
+.narrow .match .says { grid-area: says; gap: 0.5rem; }
+.narrow .match .says .sentence { font-size: 1.15rem; line-height: 1.7; }
+.narrow .match .go { grid-area: go; align-content: start; }
+.narrow .match .by { font-size: var(--t1); }
+
+.match .go .last { display: grid; gap: 0.25rem; justify-items: start; margin-top: 0.4rem; }
+.match .go .last h2 { font-size: var(--t0); color: var(--ink-2); }
+.match .words.alone { display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding: var(--edge); }
+.match .words.alone > * { position: static; }
+.match .robot > .note { position: absolute; inset: auto 0 30%; width: auto; max-width: none; transform: none; text-align: center; }
+
+/* every limit, one line each */
+.match .words.limits { overflow-y: auto; padding: var(--edge) max(var(--edge), 6vw) calc(var(--edge) * 2); max-height: none; display: block; mask-image: linear-gradient(#000 calc(100% - 3.6rem), transparent calc(100% - 0.4rem)); }
+.match .words.limits > * { position: static; }
+.match .words.limits > * + * { margin-top: 1.1rem; }
+.match .words.limits > .sum { margin-top: 1.7rem; }
+.limits .sections { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 6rem); align-items: start; }
+.limits section { margin-top: 1.6rem; }
+.limits h2 { font-size: var(--t2); font-weight: 600; padding-bottom: 0.4rem; border-bottom: var(--medium) solid var(--ink); }
+.limit { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(10.4rem, 1fr) 5.2rem; gap: 0 1.2rem; align-items: baseline; padding: 0.7rem 0; border-bottom: var(--hair) solid var(--line); }
+.limit small { display: block; font-size: var(--t0); color: var(--ink-2); line-height: 1.35; }
+.limit .red { grid-column: 3 / 5; color: var(--red); }
+.limit .now { font-weight: 500; }
+.limit .field input { font-size: var(--t1); }
+.limit .field input::placeholder { font-size: var(--t0); }
+.limit .field button { position: absolute; right: 0; bottom: 0; }
+.limit .field.full input { padding-right: 2.6rem; }
+.limit .acts { display: grid; justify-items: start; gap: 0.3rem; font-size: var(--t0); }
+.limit.wide { grid-template-columns: minmax(0, 1.5fr) auto; }
+.limit .either { display: flex; gap: 1.4rem; }
+.limit .either button { padding-bottom: 0.2rem; border-bottom: var(--thick) solid transparent; color: var(--ink-2); }
+.limit .either [aria-checked=true] { color: var(--ink); border-color: var(--ink); font-weight: 500; }
+.limit .ask { grid-column: 2 / 5; display: grid; gap: 0.8rem; justify-items: start; }
+.limit textarea { width: 100%; resize: vertical; background: none; border: var(--hair) solid var(--line-2); padding: 0.6rem 0.7rem; font: inherit; color: inherit; }
+.limit textarea::placeholder { color: var(--ink-3); }
+.usual-ones { flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+.usual-ones .on { font-weight: 600; border-color: var(--ink); }
+.start-from { display: grid; gap: 0.5rem; }
+@media (max-width: 1500px) { .limits .sections { grid-template-columns: 1fr; max-width: 62rem; } }
+.narrow .match .words.limits { display: block; }
+.narrow .limits .sections { display: block; }
+.narrow .limit { grid-template-columns: 1fr auto; gap: 0.3rem 1rem; }
+.narrow .limit .called { grid-column: 1 / 3; }
+.narrow .limit .is { grid-column: 1 / 3; }
+.narrow .limit .red, .narrow .limit .ask { grid-column: 1 / 3; }
+.narrow .limit.wide { grid-template-columns: 1fr; }
+.narrow .match .words.alone { display: grid; grid-template: none; }

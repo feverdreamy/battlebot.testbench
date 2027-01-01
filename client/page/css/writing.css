@@ -1,0 +1,12 @@
+/* What somebody wrote by hand, and a machine sketched by hand */
+.written svg { display: block; overflow: visible; }
+.written path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.written .under { stroke: var(--pen, currentColor); }
+.written.fresh path { stroke-dasharray: 1.02; stroke-dashoffset: 1.02; animation: drawn 0.2s linear forwards; animation-delay: var(--at, 0s); }
+.written.fresh .under { animation-duration: 0.35s; }
+.sketch { position: relative; }
+.sketch canvas { position: absolute; left: 0; top: 0; }
+.sketch canvas + canvas { opacity: 0.42; }
+.sketch .marks { position: absolute; inset: 0; overflow: visible; }
+.sketch .marks path { fill: none; stroke: var(--pen, currentColor); stroke-width: 0.17rem; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1.02; stroke-dashoffset: 1.02; animation: drawn 0.55s var(--out) forwards; animation-delay: calc(0.75s + var(--n, 0) * 0.45s); }
+.sketch .written { position: absolute; color: var(--pen, currentColor); }

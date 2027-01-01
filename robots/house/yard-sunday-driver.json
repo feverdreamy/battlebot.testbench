@@ -1,0 +1,2310 @@
+{
+ "format": 1,
+ "name": "Sunday Driver",
+ "class": "car",
+ "about": "The front of a small hatchback, sawn off behind the engine, pushing the threshing drum of a combine. The engine only drives, 36 kW through its own gearbox, and turns by holding one wheel. The drum has a forklift motor to itself.",
+ "paint": {
+  "base": "#9c3b2e",
+  "accent": "#e3c766",
+  "trim": "#26282a"
+ },
+ "materials": {},
+ "parts": {
+  "rail": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      60,
+      80,
+      5,
+      2160
+     ],
+     "axis": "x"
+    }
+   ],
+   "note": "Two of them carry everything: engine and axle behind, the drum in front."
+  },
+  "tray": {
+   "material": "steel-s355",
+   "code": "return box(200, 8, 40, {chamfer: 2})",
+   "note": "Straps alone hold a tank only by friction: four of these keep it from sliding."
+  },
+  "hold_bat": {
+   "material": "steel-s355",
+   "thickness": 30,
+   "code": "return poly([[-254.1, 424], [-254.1, 617], [-450.5, 617], [-450.5, 510], [-484, 510], [-484, 504], [-444.5, 504], [-444.5, 611], [-260.1, 611], [-260.1, 424]])",
+   "note": "A flat bar over the battery, welded to its tray on one side and screwed to the rail on the other: straps alone let it jump out when the machine comes down hard."
+  },
+  "tray_bat": {
+   "material": "steel-s355",
+   "code": "return box(150, 6, 40, {chamfer: 2})"
+  },
+  "tail_floor": {
+   "material": "steel-s355",
+   "thickness": 4,
+   "code": "return rect(460, 1004, {r: 10}).sub(circle(31).move(126, 484), circle(31).move(126, -484))",
+   "note": "The tank stands on it."
+  },
+  "floor": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return rect(367, 1004).sub(rect(64, 42).move(152, 415.5))",
+   "note": "Battery, module and motor stand on it. The belt dips through the slot in front."
+  },
+  "bulkhead": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return poly([[-442, 424], [442, 424], [442, 504], [502, 504], [502, 745], [-502, 745], [-502, 504], [-442, 504]]).sub(rect(42, 150).move(415.5, 470), circle(16).move(300, 700))",
+   "note": "Between the drum and everything that can be hurt. The belt goes through the slot."
+  },
+  "motor_plate": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return poly([[-115, -121], [237, -121], [237, 20], [60, 121], [-115, 121]]).round(8).sub(circle(26))",
+   "note": "The motor is screwed on by its face, the shaft looks through."
+  },
+  "console": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return rect(367, 300, {r: 6}).sub(circle(17).move(162, 0), circle(17).move(-20, -134))"
+  },
+  "console_leg": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return rect(300, 196).sub(slot(180, 40))"
+  },
+  "engine_seat": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return rect(66, 50, {r: 5})"
+  },
+  "engine_seat_b": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return rect(66, 50, {r: 5}).sub(rect(18, 60).move(-28, 0))",
+   "note": "Cut out for the end of the half shaft."
+  },
+  "engine_arm": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return poly([[-442, 500], [-442, 244], [-250, 244], [-250, 294], [-330, 294], [-400, 360], [-400, 500]]).round(4)",
+   "note": "Holds one foot of the engine out from the rail."
+  },
+  "box_arm": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return poly([[-96, 286], [96, 286], [96, 500], [-96, 500]]).round(6).sub(...range(6).map((i) => circle(15).move(66 * Math.cos(rad(60 * i)), 356 + 66 * Math.sin(rad(60 * i)))))",
+   "note": "Holds the far end of the gearbox. The six holes are for the heads of its own screws."
+  },
+  "tower_post": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      50,
+      50,
+      4,
+      266
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "tower": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return rect(280, 221, {r: 10}).sub(...range(3).map((i) => circle(7).move(50 * Math.cos(rad(90 + 120 * i)), -5.5 + 50 * Math.sin(rad(90 + 120 * i)))))",
+   "note": "The springs push up against it, as against the wheel arch of the car."
+  },
+  "wing_stay": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return rect(90, 40, {r: 4})"
+  },
+  "hoop": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      3,
+      1200
+     ],
+     "axis": "y"
+    }
+   ],
+   "note": "The hinges of the bonnet sit on it."
+  },
+  "hoop_post": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      3,
+      293.5
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "latch_bar": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      3,
+      884
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "latch_post": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      3,
+      168.6
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "cooler_bar": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      30,
+      3,
+      884
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "cooler_post": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      3,
+      204
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "pad": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return rect(260, 60, {r: 4})",
+   "note": "Spreads the push of the bearing over the rail."
+  },
+  "cheek": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return poly([[-140, -308], [150, -308], [200, -120], [120, 158], [-140, 158]]).round(20).sub(circle(46))",
+   "note": "As on the header of a combine: it holds the shoe under the rail and keeps the ends of the drum free."
+  },
+  "foot": {
+   "material": "ar500",
+   "thickness": 10,
+   "code": "return rect(380, 72, {r: 8})"
+  },
+  "shoe": {
+   "material": "uhmw",
+   "finish": "raw",
+   "note": "The nose slides on two of these.",
+   "code": "return box(372, 72, 28, {chamfer: 6})"
+  },
+  "cowl": {
+   "material": "steel-s355",
+   "thickness": 3,
+   "code": "return rect(382, 1010, {r: 8}).sub(rect(140, 190, {r: 24}).move(90, -100))",
+   "colour": "base",
+   "note": "A hand reaches the link through the hole."
+  },
+  "lip": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      20,
+      20,
+      2,
+      1004
+     ],
+     "axis": "y"
+    }
+   ],
+   "note": "The cover is screwed down on it."
+  },
+  "lip_side": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      20,
+      20,
+      2,
+      330
+     ],
+     "axis": "x"
+    }
+   ]
+  },
+  "tail_side": {
+   "material": "steel-s355",
+   "thickness": 3,
+   "code": "return poly([[-1080, 470], [-802, 470], [-802, 834], [-1080, 700]]).sub(...range(3).map((i) => slot(150, 8).move(-930, 560 + 40 * i)))",
+   "colour": "base"
+  },
+  "tail_wall": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return poly([[-502, 420], [502, 420], [502, 700], [-502, 700]])",
+   "colour": "base"
+  },
+  "tail_lid": {
+   "material": "steel-s355",
+   "thickness": 3,
+   "code": "return rect(312, 1010, {r: 8})",
+   "colour": "base"
+  },
+  "hanger": {
+   "material": "steel-mild",
+   "thickness": 4,
+   "code": "return rect(60, 165).sub(slot(70, 10).turn(90))"
+  },
+  "flank_l": {
+   "material": "ar500",
+   "thickness": 5,
+   "colour": "base",
+   "code": "return poly([[-180, 440], [360, 440], [360, 520], [196, 742], [-180, 742]]).round(12).sub(text('SUNDAY DRIVER', 44, {weight: 800}).mirror('x').move(60, 590))"
+  },
+  "flank_r": {
+   "material": "ar500",
+   "thickness": 5,
+   "colour": "base",
+   "code": "return poly([[-180, 440], [360, 440], [360, 520], [196, 742], [-180, 742]]).round(12).sub(text('SUNDAY DRIVER', 44, {weight: 800}).move(60, 590))"
+  },
+  "pul_m": {
+   "make": "pulley",
+   "pitch": "htd8",
+   "teeth": 27,
+   "bore": 32,
+   "w": 32,
+   "key": true,
+   "flange": true,
+   "material": "steel-4130"
+  },
+  "pul_d": {
+   "make": "pulley",
+   "pitch": "htd8",
+   "teeth": 72,
+   "bore": 60,
+   "w": 32,
+   "key": true,
+   "flange": false,
+   "material": "steel-4130"
+  }
+ },
+ "links": {
+  "drum": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    900,
+    -12,
+    346
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "note": "The drum and its pulley."
+  }
+ },
+ "items": [
+  {
+   "id": "tail_floor",
+   "use": "tail_floor",
+   "at": [
+    -776,
+    0,
+    422
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "floor",
+   "use": "floor",
+   "at": [
+    388.5,
+    0,
+    421.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "bulkhead",
+   "use": "bulkhead",
+   "at": [
+    576,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r",
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "cooler_bar",
+   "use": "cooler_bar",
+   "at": [
+    42,
+    0,
+    285
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "cooler_post_l",
+     "cooler_post_r"
+    ]
+   }
+  },
+  {
+   "id": "latch_bar",
+   "use": "latch_bar",
+   "at": [
+    100,
+    0,
+    612.6
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "latch_post_l",
+     "latch_post_r"
+    ]
+   }
+  },
+  {
+   "id": "hoop",
+   "use": "hoop",
+   "at": [
+    -780,
+    0,
+    817.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "hoop_post_l",
+     "hoop_post_r"
+    ]
+   }
+  },
+  {
+   "id": "rail_l",
+   "use": "rail",
+   "at": [
+    0,
+    472,
+    464
+   ]
+  },
+  {
+   "id": "cooler_post_l",
+   "use": "cooler_post",
+   "at": [
+    42,
+    422,
+    402
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "latch_post_l",
+   "use": "latch_post",
+   "at": [
+    100,
+    422,
+    508.3
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "hoop_post_l",
+   "use": "hoop_post",
+   "at": [
+    -780,
+    472,
+    650.75
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "post_la",
+   "use": "tower_post",
+   "at": [
+    -315,
+    472,
+    637
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "post_lb",
+   "use": "tower_post",
+   "at": [
+    -525,
+    472,
+    637
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "tower_l",
+   "use": "tower",
+   "at": [
+    -420,
+    552.5,
+    774
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "post_la",
+     "post_lb"
+    ]
+   }
+  },
+  {
+   "id": "wing_stay_l",
+   "use": "wing_stay",
+   "at": [
+    -450,
+    660,
+    798
+   ],
+   "rot": [
+    90,
+    0,
+    1.32
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tower_l"
+    ]
+   }
+  },
+  {
+   "id": "rail_r",
+   "use": "rail",
+   "at": [
+    0,
+    -472,
+    464
+   ]
+  },
+  {
+   "id": "cooler_post_r",
+   "use": "cooler_post",
+   "at": [
+    42,
+    -422,
+    402
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "latch_post_r",
+   "use": "latch_post",
+   "at": [
+    100,
+    -422,
+    508.3
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "hoop_post_r",
+   "use": "hoop_post",
+   "at": [
+    -780,
+    -472,
+    650.75
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "post_ra",
+   "use": "tower_post",
+   "at": [
+    -315,
+    -472,
+    637
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "post_rb",
+   "use": "tower_post",
+   "at": [
+    -525,
+    -472,
+    637
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "tower_r",
+   "use": "tower",
+   "at": [
+    -420,
+    -552.5,
+    774
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "post_ra",
+     "post_rb"
+    ]
+   }
+  },
+  {
+   "id": "wing_stay_r",
+   "use": "wing_stay",
+   "at": [
+    -450,
+    -660,
+    798
+   ],
+   "rot": [
+    90,
+    0,
+    -1.32
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tower_r"
+    ]
+   }
+  },
+  {
+   "id": "engine",
+   "use": "eng-petrol-1200",
+   "at": [
+    -248,
+    -133,
+    356
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "seat_f",
+     "seat_b"
+    ]
+   }
+  },
+  {
+   "id": "clutch",
+   "use": "clutch-215",
+   "at": [
+    -248,
+    117,
+    356
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "engine"
+    ]
+   }
+  },
+  {
+   "id": "box",
+   "use": "box-hatch",
+   "at": [
+    -248,
+    60,
+    356
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 6,
+     "size": "M10",
+     "grade": "8.8",
+     "to": [
+      "engine"
+     ]
+    },
+    {
+     "type": "bolts",
+     "n": 4,
+     "size": "M10",
+     "grade": "8.8",
+     "to": [
+      "box_arm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "box_arm",
+   "use": "box_arm",
+   "at": [
+    -254,
+    437,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "seat_f",
+   "use": "engine_seat",
+   "at": [
+    -144.1,
+    -275,
+    299
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_f"
+    ]
+   }
+  },
+  {
+   "id": "arm_f",
+   "use": "engine_arm",
+   "at": [
+    -144.1,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "seat_b",
+   "use": "engine_seat_b",
+   "at": [
+    -351.9,
+    -275,
+    299
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_b"
+    ]
+   }
+  },
+  {
+   "id": "arm_b",
+   "use": "engine_arm",
+   "at": [
+    -351.9,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "half_l",
+   "use": "shaft-half",
+   "at": [
+    -420,
+    425,
+    310
+   ]
+  },
+  {
+   "id": "half_r",
+   "use": "shaft-half",
+   "at": [
+    -420,
+    -425,
+    310
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "subframe",
+   "use": "cage-sub",
+   "at": [
+    -420,
+    0,
+    154
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "rail_l",
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "hub_l",
+   "use": "hub-car",
+   "at": [
+    -420,
+    659,
+    310
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 2,
+     "size": "M12",
+     "grade": "10.9",
+     "to": [
+      "strut_l"
+     ]
+    },
+    {
+     "type": "bolts",
+     "n": 1,
+     "size": "M16",
+     "grade": "10.9",
+     "to": [
+      "subframe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wheel_l",
+   "use": "wheel-car-15",
+   "at": [
+    -420,
+    715,
+    310
+   ],
+   "spin": true,
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "hub_l"
+    ]
+   }
+  },
+  {
+   "id": "strut_l",
+   "use": "spring-coil-car",
+   "at": [
+    -420,
+    547,
+    572.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "tower_l"
+    ]
+   }
+  },
+  {
+   "id": "wing_l",
+   "use": "body-wing",
+   "at": [
+    -450,
+    770,
+    640
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "wing_stay_l"
+    ]
+   }
+  },
+  {
+   "id": "hub_r",
+   "use": "hub-car",
+   "at": [
+    -420,
+    -659,
+    310
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 2,
+     "size": "M12",
+     "grade": "10.9",
+     "to": [
+      "strut_r"
+     ]
+    },
+    {
+     "type": "bolts",
+     "n": 1,
+     "size": "M16",
+     "grade": "10.9",
+     "to": [
+      "subframe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wheel_r",
+   "use": "wheel-car-15",
+   "at": [
+    -420,
+    -715,
+    310
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "spin": true,
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "hub_r"
+    ]
+   }
+  },
+  {
+   "id": "strut_r",
+   "use": "spring-coil-car",
+   "at": [
+    -420,
+    -547,
+    572.5
+   ],
+   "rot": [
+    90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "tower_r"
+    ]
+   }
+  },
+  {
+   "id": "wing_r",
+   "use": "body-wing",
+   "at": [
+    -450,
+    770,
+    640
+   ],
+   "mirror": "y",
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "wing_stay_r"
+    ]
+   }
+  },
+  {
+   "id": "starter",
+   "use": "motor-start-12",
+   "at": [
+    -134.1,
+    -34,
+    414
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "engine"
+    ]
+   }
+  },
+  {
+   "id": "exhaust",
+   "use": "exhaust-pipe",
+   "at": [
+    -376.9,
+    -182.6,
+    405
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 2,
+     "size": "M8",
+     "grade": "8.8",
+     "to": [
+      "engine"
+     ]
+    },
+    {
+     "type": "strap",
+     "n": 3,
+     "to": [
+      "hanger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hanger",
+   "use": "hanger",
+   "at": [
+    290,
+    -365.6,
+    336
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "radiator",
+   "use": "radiator-car",
+   "at": [
+    20,
+    0,
+    470
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "cooler_bar"
+    ]
+   }
+  },
+  {
+   "id": "tank",
+   "use": "tank-fuel-45",
+   "at": [
+    -776,
+    0,
+    525.7
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 3,
+    "to": [
+     "tail_floor"
+    ]
+   }
+  },
+  {
+   "id": "tray_a",
+   "use": "tray",
+   "at": [
+    -776,
+    314.3,
+    444
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tail_floor"
+    ]
+   }
+  },
+  {
+   "id": "tray_b",
+   "use": "tray",
+   "at": [
+    -776,
+    -314.3,
+    444
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tail_floor"
+    ]
+   }
+  },
+  {
+   "id": "tray_c",
+   "use": "tray",
+   "at": [
+    -551.7,
+    0,
+    444
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tail_floor"
+    ]
+   }
+  },
+  {
+   "id": "tray_d",
+   "use": "tray",
+   "at": [
+    -1000.3,
+    0,
+    444
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tail_floor"
+    ]
+   }
+  },
+  {
+   "id": "bonnet",
+   "use": "body-bonnet",
+   "at": [
+    -324,
+    0,
+    800
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "hoop",
+     "latch_bar"
+    ]
+   }
+  },
+  {
+   "id": "pad_l",
+   "use": "pad",
+   "at": [
+    900,
+    472,
+    418
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "pillow_l",
+   "use": "pillow-60",
+   "at": [
+    900,
+    472,
+    346
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M20",
+    "grade": "10.9",
+    "to": [
+     "pad_l"
+    ]
+   }
+  },
+  {
+   "id": "cheek_l",
+   "use": "cheek",
+   "at": [
+    900,
+    507,
+    346
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "foot_l",
+   "use": "foot",
+   "at": [
+    905,
+    500,
+    33
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "cheek_l"
+    ]
+   }
+  },
+  {
+   "id": "shoe_l",
+   "use": "shoe",
+   "at": [
+    905,
+    500,
+    14
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "foot_l"
+    ]
+   }
+  },
+  {
+   "id": "flank_l",
+   "use": "flank_l",
+   "at": [
+    388,
+    504.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 5,
+     "size": "M10",
+     "grade": "10.9",
+     "to": [
+      "rail_l"
+     ]
+    },
+    {
+     "type": "weld",
+     "to": [
+      "bulkhead"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lip_l",
+   "use": "lip_side",
+   "at": [
+    386,
+    492,
+    735
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "flank_l",
+     "lip"
+    ]
+   }
+  },
+  {
+   "id": "tail_side_l",
+   "use": "tail_side",
+   "at": [
+    0,
+    503.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tail_wall",
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "pad_r",
+   "use": "pad",
+   "at": [
+    900,
+    -472,
+    418
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "pillow_r",
+   "use": "pillow-60",
+   "at": [
+    900,
+    -472,
+    346
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M20",
+    "grade": "10.9",
+    "to": [
+     "pad_r"
+    ]
+   }
+  },
+  {
+   "id": "cheek_r",
+   "use": "cheek",
+   "at": [
+    900,
+    -507,
+    346
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "foot_r",
+   "use": "foot",
+   "at": [
+    905,
+    -500,
+    33
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "cheek_r"
+    ]
+   }
+  },
+  {
+   "id": "shoe_r",
+   "use": "shoe",
+   "at": [
+    905,
+    -500,
+    14
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "foot_r"
+    ]
+   }
+  },
+  {
+   "id": "flank_r",
+   "use": "flank_r",
+   "at": [
+    388,
+    -504.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 5,
+     "size": "M10",
+     "grade": "10.9",
+     "to": [
+      "rail_r"
+     ]
+    },
+    {
+     "type": "weld",
+     "to": [
+      "bulkhead"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lip_r",
+   "use": "lip_side",
+   "at": [
+    386,
+    -492,
+    735
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "flank_r",
+     "lip"
+    ]
+   }
+  },
+  {
+   "id": "tail_side_r",
+   "use": "tail_side",
+   "at": [
+    0,
+    -503.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tail_wall",
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "drum",
+   "use": "drum-thresher",
+   "at": [
+    900,
+    -12,
+    346
+   ],
+   "link": "drum"
+  },
+  {
+   "id": "pul_d",
+   "use": "pul_d",
+   "at": [
+    900,
+    415.5,
+    346
+   ],
+   "link": "drum"
+  },
+  {
+   "id": "motor_plate",
+   "use": "motor_plate",
+   "at": [
+    334.8,
+    391,
+    545
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "floor",
+     "bulkhead"
+    ]
+   }
+  },
+  {
+   "id": "motor",
+   "use": "motor-lift-dc",
+   "at": [
+    334.8,
+    220,
+    545
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "motor_plate"
+    ]
+   }
+  },
+  {
+   "id": "pul_m",
+   "use": "pul_m",
+   "at": [
+    334.8,
+    415.5,
+    545
+   ],
+   "on": "motor"
+  },
+  {
+   "id": "module",
+   "use": "bat-ev-module",
+   "at": [
+    385,
+    -100,
+    478
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "console",
+   "use": "console",
+   "at": [
+    388.5,
+    -100,
+    622.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "bulkhead",
+     "console_leg"
+    ]
+   }
+  },
+  {
+   "id": "console_leg",
+   "use": "console_leg",
+   "at": [
+    207.5,
+    -100,
+    522
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "ctl",
+   "use": "ctl-lift-600",
+   "at": [
+    300,
+    -65,
+    667
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "console"
+    ]
+   }
+  },
+  {
+   "id": "link48",
+   "use": "link-lift-600",
+   "at": [
+    480,
+    -100,
+    677
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "console"
+    ]
+   }
+  },
+  {
+   "id": "bat12",
+   "use": "bat-lead-60",
+   "at": [
+    330,
+    -354,
+    519
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2,
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "tray_bat_a",
+   "use": "tray_bat",
+   "at": [
+    454.4,
+    -354,
+    444
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "tray_bat_b",
+   "use": "tray_bat",
+   "at": [
+    205.6,
+    -354,
+    444
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "tray_bat_c",
+   "use": "tray_bat",
+   "at": [
+    330,
+    -263.1,
+    444
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "hold_bat",
+   "use": "hold_bat",
+   "at": [
+    375,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": [
+    {
+     "type": "weld",
+     "to": [
+      "tray_bat_c",
+      "floor"
+     ]
+    },
+    {
+     "type": "bolts",
+     "n": 1,
+     "size": "M8",
+     "grade": "10.9",
+     "to": [
+      "rail_r"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "link12",
+   "use": "link-lift-600",
+   "at": [
+    512,
+    -354,
+    476
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "bec",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    250,
+    -222,
+    630.6
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3",
+    "to": [
+     "console"
+    ]
+   }
+  },
+  {
+   "id": "rx",
+   "use": "rx-6",
+   "at": [
+    320,
+    -222,
+    632
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 3,
+    "to": [
+     "console"
+    ]
+   }
+  },
+  {
+   "id": "cowl",
+   "use": "cowl",
+   "at": [
+    391,
+    0,
+    746.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "lip",
+     "lip_l",
+     "lip_r"
+    ]
+   }
+  },
+  {
+   "id": "lip",
+   "use": "lip",
+   "at": [
+    562,
+    0,
+    735
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "bulkhead"
+    ]
+   }
+  },
+  {
+   "id": "tail_wall",
+   "use": "tail_wall",
+   "at": [
+    -1083,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "tail_lid",
+   "use": "tail_lid",
+   "at": [
+    -941.7,
+    0,
+    769.6
+   ],
+   "rot": [
+    0,
+    -25.7,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tail_side_l",
+     "tail_side_r",
+     "tail_wall"
+    ]
+   }
+  },
+  {
+   "id": "weight_l",
+   "use": "weight-front",
+   "at": [
+    -1269,
+    160,
+    540
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M16",
+    "grade": "10.9",
+    "to": [
+     "tail_wall"
+    ]
+   }
+  },
+  {
+   "id": "weight_r",
+   "use": "weight-front",
+   "at": [
+    -1269,
+    -160,
+    540
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M16",
+    "grade": "10.9",
+    "to": [
+     "tail_wall"
+    ]
+   }
+  },
+  {
+   "id": "lamp",
+   "use": "lamp-beacon",
+   "at": [
+    300,
+    330,
+    748
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "cowl"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "go": {
+   "type": "gearbox",
+   "from": "engine",
+   "use": "box",
+   "by": [
+    "clutch",
+    "half_l",
+    "half_r"
+   ],
+   "to": [
+    "wheel_l",
+    "wheel_r"
+   ],
+   "auto": true
+  },
+  "stop_l": {
+   "type": "brake",
+   "use": "hub_l",
+   "to": "wheel_l"
+  },
+  "stop_r": {
+   "type": "brake",
+   "use": "hub_r",
+   "to": "wheel_r"
+  },
+  "belt": {
+   "type": "belt",
+   "from": "motor",
+   "to": "drum",
+   "driver": "pul_m",
+   "driven": "pul_d",
+   "loop": "belt-htd8-30"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "module.out",
+   "to": "link48.in",
+   "awg": "70mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "feed",
+   "from": "link48.out",
+   "to": "ctl.in",
+   "awg": "70mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "drive",
+   "from": "ctl.motor",
+   "to": "motor.leads",
+   "awg": "70mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "main12",
+   "from": "bat12.out",
+   "to": "link12.in",
+   "awg": "35mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "crank",
+   "from": "link12.out",
+   "to": "starter.leads",
+   "awg": "35mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "fan",
+   "from": "link12.out",
+   "to": "radiator.fan",
+   "awg": "14",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "small",
+   "from": "link12.out",
+   "to": "bec.in",
+   "awg": "18",
+   "ends": [
+    "crimp",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lamp_w",
+   "from": "link12.out",
+   "to": "lamp.in",
+   "awg": "18",
+   "ends": [
+    "crimp",
+    "crimp"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "five",
+   "from": "bec.out",
+   "to": "rx.power",
+   "awg": "22",
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "pedal",
+   "from": "rx.ch1",
+   "to": "engine.throttle",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "stop_l_w",
+   "from": "rx.ch2",
+   "to": "hub_l.signal",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "stop_r_w",
+   "from": "rx.ch3",
+   "to": "hub_r.signal",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "drum_w",
+   "from": "rx.ch4",
+   "to": "ctl.signal",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "petrol",
+   "from": "tank.out",
+   "to": "engine.fuel",
+   "awg": "fuel-8",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "hot",
+   "from": "engine.water_out",
+   "to": "radiator.in",
+   "awg": "water-20",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "cold",
+   "from": "radiator.out",
+   "to": "engine.water_in",
+   "awg": "water-20",
+   "strain": true,
+   "ties": true
+  }
+ ],
+ "pins": [],
+ "driver": {
+  "mode": "house",
+  "front": 0,
+  "style": "charge",
+  "spinUp": 0.6,
+  "code": null
+ }
+}

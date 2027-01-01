@@ -1,0 +1,11 @@
+/* The tests */
+.bench .tests .result { display: grid; gap: 0.7rem; }
+.bench .tests .result .numeral { margin: 0.4rem 0 0.1rem; }
+.bench .tests .much { font-size: var(--t2); }
+.bench .tests small b { color: var(--red); font-weight: 400; }
+.bench .tests .curve { height: 11rem; }
+.bench .tests .report pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: var(--t0); line-height: 1.5; color: var(--ink-2); margin-top: 0.6rem; user-select: text; }
+.bench .play { position: absolute; display: flex; align-items: center; gap: 1.1rem; }
+.bench .play .link { font-size: var(--t1); }
+.bench .play .slider { width: 12rem; }
+.bench .film { position: absolute; pointer-events: none; }

@@ -1,0 +1,1389 @@
+{
+ "format": 1,
+ "name": "Mind the Bass",
+ "class": "feather",
+ "about": "Quoin as a night club: speakers, records that turn, neon round the roof and a level meter.",
+ "paint": {
+  "base": "#2a1c52",
+  "accent": "#17122e",
+  "trim": "#101018"
+ },
+ "materials": {},
+ "parts": {
+  "deck": {
+   "material": "al6061",
+   "thickness": 3,
+   "colour": "trim",
+   "code": "return rect(336, 312, {r:8}).sub(rect(315, 108, {r:10}).move(22.5, 0))"
+  },
+  "wall_out": {
+   "material": "al6061",
+   "thickness": 6,
+   "colour": "base",
+   "code": "return rect(332, 68, {r:2})"
+  },
+  "wall_in": {
+   "material": "al6061",
+   "thickness": 5,
+   "colour": "base",
+   "code": "return rect(332, 68, {r:2}).sub(circle(11).move(-142, 8), circle(11).move(-142,-12))"
+  },
+  "face": {
+   "material": "ar500",
+   "thickness": 5,
+   "colour": "trim",
+   "code": "return rect(101, 68, {r:6})"
+  },
+  "back": {
+   "material": "al6061",
+   "thickness": 8,
+   "colour": "base",
+   "code": "return rect(312, 68, {r:4})"
+  },
+  "guard": {
+   "material": "tpu",
+   "thickness": 4,
+   "colour": "base",
+   "code": "return box(344, 68, 9, {r:4})",
+   "infill": 100
+  },
+  "block": {
+   "material": "al6061",
+   "code": "return box(19, 34, 68, {r:3})",
+   "colour": "accent"
+  },
+  "tine": {
+   "material": "s7",
+   "thickness": 8,
+   "colour": "accent",
+   "code": "\nreturn union(circle(25), poly([[0,23],[200,-18],[352,-48.5],[352,-50],[315,-50],[0,-23]]))"
+  },
+  "cross": {
+   "material": "s7",
+   "code": "return box(60, 40, 11, {r:1})"
+  },
+  "spacer": {
+   "material": "al7075",
+   "thickness": 2.4,
+   "code": "return circle(38).sub(circle(15))"
+  },
+  "blade": {
+   "material": "s7",
+   "colour": "accent",
+   "code": "\nreturn poly([[-38.5,0],[38.5,0],[38.5,2],[18,4.5],[-38.5,4.5]]).extrude(296,{centre:true}).turn(90,0,0)"
+  },
+  "deck_top": {
+   "material": "al6061",
+   "thickness": 3,
+   "colour": "trim",
+   "code": "return rect(336, 312, {r:8}).sub(rect(315, 108, {r:10}).move(22.5, 0), rect(46, 22, {r:4}).move(42, -70))"
+  },
+  "wall_out_l": {
+   "material": "al6061",
+   "thickness": 6,
+   "colour": "base",
+   "code": "return rect(332, 68, {r:2}).sub(rect(60, 46, {r:8}).move(2, 0))"
+  },
+  "nub": {
+   "material": "tpu",
+   "colour": "accent",
+   "code": "return cyl(22, 18, {r2: 7, axis:'y'})"
+  },
+  "pj_small": {
+   "make": "pulley",
+   "pitch": "pj",
+   "d": 30,
+   "ribs": 8,
+   "bore": 10,
+   "boss": false,
+   "w": 16
+  },
+  "pj_big": {
+   "make": "pulley",
+   "pitch": "pj",
+   "d": 80,
+   "ribs": 8,
+   "bore": 15,
+   "cutouts": 5,
+   "w": 16,
+   "boss": false
+  },
+  "axle20": {
+   "make": "shaft",
+   "d": 20,
+   "length": 122,
+   "material": "maraging"
+  }
+ },
+ "links": {
+  "arm": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -90,
+    0,
+    50
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -115,
+    100
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "deck_lo",
+   "use": "deck",
+   "at": [
+    -2,
+    0,
+    14.5
+   ]
+  },
+  {
+   "id": "deck_hi",
+   "use": "deck_top",
+   "at": [
+    -2,
+    0,
+    85.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 16,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "wo_l",
+     "wo_r",
+     "wi_l",
+     "wi_r",
+     "back"
+    ]
+   }
+  },
+  {
+   "id": "back",
+   "use": "back",
+   "at": [
+    -166,
+    0,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 12,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "deck_lo",
+     "deck_hi",
+     "wo_l",
+     "wo_r",
+     "wi_l",
+     "wi_r"
+    ]
+   }
+  },
+  {
+   "id": "wo_l",
+   "use": "wall_out_l",
+   "at": [
+    4,
+    153,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 420,
+    "to": [
+     "deck_lo",
+     "deck_hi",
+     "back"
+    ]
+   }
+  },
+  {
+   "id": "wi_l",
+   "use": "wall_in",
+   "at": [
+    4,
+    56.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 420,
+    "to": [
+     "deck_lo",
+     "deck_hi",
+     "back"
+    ]
+   }
+  },
+  {
+   "id": "face_l",
+   "use": "face",
+   "at": [
+    172.5,
+    105.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "wo_l"
+    ]
+   }
+  },
+  {
+   "id": "guard_l",
+   "use": "guard",
+   "at": [
+    0,
+    194.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M6",
+    "to": [
+     "blkf_l",
+     "blkr_l"
+    ],
+    "grade": "8.8"
+   }
+  },
+  {
+   "id": "blkf_l",
+   "use": "block",
+   "at": [
+    160.5,
+    173,
+    50
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 180,
+    "to": [
+     "wo_l"
+    ]
+   }
+  },
+  {
+   "id": "blkr_l",
+   "use": "block",
+   "at": [
+    -160.5,
+    173,
+    50
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 180,
+    "to": [
+     "wo_l"
+    ]
+   }
+  },
+  {
+   "id": "mfl",
+   "use": "gm-bl-36-1000",
+   "at": [
+    100,
+    107,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "wo_l"
+    ]
+   }
+  },
+  {
+   "id": "wfl",
+   "use": "wheel-solid-100",
+   "at": [
+    100,
+    172,
+    50
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "mfl",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "mrl",
+   "use": "gm-bl-36-1000",
+   "at": [
+    -100,
+    107,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "wo_l"
+    ]
+   }
+  },
+  {
+   "id": "wrl",
+   "use": "wheel-solid-100",
+   "at": [
+    -100,
+    172,
+    50
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "mrl",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "mag_lo_fl",
+   "use": "magnet-48",
+   "at": [
+    140,
+    102,
+    7.25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_lo"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "mag_hi_fl",
+   "use": "magnet-48",
+   "at": [
+    140,
+    102,
+    92.75
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_hi"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "mag_lo_rl",
+   "use": "magnet-48",
+   "at": [
+    -55,
+    102,
+    7.25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_lo"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "mag_hi_rl",
+   "use": "magnet-48",
+   "at": [
+    -55,
+    102,
+    92.75
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_hi"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "wo_r",
+   "use": "wall_out",
+   "at": [
+    4,
+    -153,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 420,
+    "to": [
+     "deck_lo",
+     "deck_hi",
+     "back"
+    ]
+   }
+  },
+  {
+   "id": "wi_r",
+   "use": "wall_in",
+   "at": [
+    4,
+    -56.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 420,
+    "to": [
+     "deck_lo",
+     "deck_hi",
+     "back"
+    ]
+   }
+  },
+  {
+   "id": "face_r",
+   "use": "face",
+   "at": [
+    172.5,
+    -105.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "wo_r"
+    ]
+   }
+  },
+  {
+   "id": "guard_r",
+   "use": "guard",
+   "at": [
+    0,
+    -194.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M6",
+    "to": [
+     "blkf_r",
+     "blkr_r"
+    ],
+    "grade": "8.8"
+   }
+  },
+  {
+   "id": "blkf_r",
+   "use": "block",
+   "at": [
+    160.5,
+    -173,
+    50
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 180,
+    "to": [
+     "wo_r"
+    ]
+   }
+  },
+  {
+   "id": "blkr_r",
+   "use": "block",
+   "at": [
+    -160.5,
+    -173,
+    50
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 180,
+    "to": [
+     "wo_r"
+    ]
+   }
+  },
+  {
+   "id": "mfr",
+   "use": "gm-bl-36-1000",
+   "at": [
+    100,
+    -107,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "wo_r"
+    ]
+   }
+  },
+  {
+   "id": "wfr",
+   "use": "wheel-solid-100",
+   "at": [
+    100,
+    -172,
+    50
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "mfr",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "mrr",
+   "use": "gm-bl-36-1000",
+   "at": [
+    -100,
+    -107,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "wo_r"
+    ]
+   }
+  },
+  {
+   "id": "wrr",
+   "use": "wheel-solid-100",
+   "at": [
+    -100,
+    -172,
+    50
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "mrr",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "mag_lo_fr",
+   "use": "magnet-48",
+   "at": [
+    140,
+    -102,
+    7.25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_lo"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "mag_hi_fr",
+   "use": "magnet-48",
+   "at": [
+    140,
+    -102,
+    92.75
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_hi"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "mag_lo_rr",
+   "use": "magnet-48",
+   "at": [
+    -55,
+    -102,
+    7.25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_lo"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "mag_hi_rr",
+   "use": "magnet-48",
+   "at": [
+    -55,
+    -102,
+    92.75
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck_hi"
+    ],
+    "grade": "12.9"
+   }
+  },
+  {
+   "id": "axle",
+   "use": "axle20",
+   "at": [
+    -90,
+    0,
+    50
+   ],
+   "fix": {
+    "type": "press",
+    "to": [
+     "wi_l",
+     "wi_r"
+    ]
+   }
+  },
+  {
+   "id": "m_arm",
+   "use": "gm-bl-42-1100",
+   "at": [
+    -0.1,
+    117,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "to": [
+     "wi_l"
+    ]
+   }
+  },
+  {
+   "id": "spk_m",
+   "use": "pj_small",
+   "at": [
+    -0.1,
+    41,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "on": "m_arm"
+  },
+  {
+   "id": "tine_l",
+   "use": "tine",
+   "link": "arm",
+   "at": [
+    -90,
+    24,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tine_r",
+   "use": "tine",
+   "link": "arm",
+   "at": [
+    -90,
+    -24,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "brg_l",
+   "use": "needle-20",
+   "link": "arm",
+   "at": [
+    -90,
+    21,
+    50
+   ]
+  },
+  {
+   "id": "brg_r",
+   "use": "needle-20",
+   "link": "arm",
+   "at": [
+    -90,
+    -21,
+    50
+   ]
+  },
+  {
+   "id": "spacer",
+   "use": "spacer",
+   "link": "arm",
+   "at": [
+    -90,
+    29.2,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "spk_a",
+   "use": "pj_big",
+   "link": "arm",
+   "at": [
+    -90,
+    41,
+    50
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "spacer",
+     "tine_l"
+    ]
+   }
+  },
+  {
+   "id": "col_r",
+   "use": "collar-20",
+   "at": [
+    -90,
+    -41,
+    50
+   ]
+  },
+  {
+   "id": "cross",
+   "use": "cross",
+   "link": "arm",
+   "at": [
+    60,
+    0,
+    40
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "tine_l",
+     "tine_r"
+    ]
+   }
+  },
+  {
+   "id": "blade",
+   "use": "blade",
+   "link": "arm",
+   "at": [
+    223.5,
+    0,
+    9.3
+   ],
+   "rot": [
+    0,
+    11.3,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 80,
+    "to": [
+     "tine_r"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-6s-3300",
+   "at": [
+    -3,
+    -127,
+    35.5
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4
+   }
+  },
+  {
+   "id": "escd",
+   "use": "esc-4in1-45-8s",
+   "at": [
+    -42,
+    -80,
+    19.4
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "deck_lo"
+    ]
+   }
+  },
+  {
+   "id": "esca",
+   "use": "esc-80-6s",
+   "at": [
+    30,
+    -76,
+    24
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "rx",
+   "use": "rx-6",
+   "at": [
+    20,
+    -126,
+    62.5
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "pack"
+    ]
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    40,
+    -69.5,
+    55
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3",
+    "to": [
+     "wi_r"
+    ]
+   }
+  },
+  {
+   "id": "nub_l",
+   "use": "nub",
+   "at": [
+    0,
+    208,
+    50
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "to": [
+     "guard_l"
+    ]
+   }
+  },
+  {
+   "id": "nub_r",
+   "use": "nub",
+   "at": [
+    0,
+    -208,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "to": [
+     "guard_r"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "lift": {
+   "type": "belt",
+   "from": "m_arm",
+   "to": "arm",
+   "driver": "spk_m",
+   "driven": "spk_a",
+   "loop": "belt-pj-8"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt90",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus_d",
+   "from": "kill.out",
+   "to": "escd.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus_a",
+   "from": "kill.out",
+   "to": "esca.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_fr",
+   "from": "escd.motor",
+   "to": "mfr.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "p_rr",
+   "from": "escd.motor2",
+   "to": "mrr.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "p_fl",
+   "from": "escd.motor3",
+   "to": "mfl.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true,
+   "via": [
+    [
+     -90,
+     -62,
+     28
+    ],
+    [
+     -142,
+     -52,
+     38
+    ],
+    [
+     -142,
+     52,
+     38
+    ],
+    [
+     20,
+     70,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "p_rl",
+   "from": "escd.motor4",
+   "to": "mrl.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true,
+   "via": [
+    [
+     -90,
+     -62,
+     30
+    ],
+    [
+     -142,
+     -52,
+     58
+    ],
+    [
+     -142,
+     52,
+     58
+    ]
+   ]
+  },
+  {
+   "id": "p_arm",
+   "from": "esca.motor",
+   "to": "m_arm.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true,
+   "via": [
+    [
+     -90,
+     -62,
+     45
+    ],
+    [
+     -148,
+     -52,
+     58
+    ],
+    [
+     -148,
+     52,
+     58
+    ],
+    [
+     -60,
+     75,
+     50
+    ]
+   ]
+  },
+  {
+   "id": "s1",
+   "from": "rx.ch1",
+   "to": "escd.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s2",
+   "from": "rx.ch2",
+   "to": "escd.signal2",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s3",
+   "from": "rx.ch3",
+   "to": "escd.signal3",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s4",
+   "from": "rx.ch4",
+   "to": "escd.signal4",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s5",
+   "from": "rx.ch5",
+   "to": "esca.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "code",
+  "front": 0,
+  "style": "charge",
+  "spinUp": 0.7,
+  "code": "let esc=0, escK=0, still=0, lastA=0, stallT=0, mode='hunt', tm=0, cool=0, pushT=0, backT=0, side=1;\nfunction tick(me, foe, arena, t) {\n  const dt = 1/60;\n  const up = me.up >= 0 ? 1 : -1;\n  const a = me.links.arm ? me.links.arm.angle : 0;\n  const rest = up > 0 ? 0 : -16.7;\n  const lift = -up;\n  cool -= dt;\n  const b = foe.bearing, ab = Math.abs(b);\n  if (Math.abs(me.up) < 0.5 && cool <= 0 && mode !== 'flip') { mode='flip'; tm=0; }\n  if (mode === 'hunt' && cool <= 0 && ab < 24 && foe.distance < 0.60 && foe.gap < 0.07) { mode='flip'; tm=0; }\n  if (mode === 'flip') {\n    tm += dt;\n    set('arm', lift*0.9);\n    if (Math.abs(a-lastA) < 2) stallT += dt; else stallT = 0;\n    if (tm > 0.2 || (tm > 0.08 && stallT > 0.05)) { mode='back'; tm=0; cool = stallT > 0.05 ? 1.6 : 0.85; stallT=0; }\n  } else if (mode === 'back') {\n    tm += dt;\n    const e = rest - a;\n    set('arm', Math.max(-0.35, Math.min(0.35, e/60)));\n    if (tm > 0.45 || Math.abs(e) < 5) mode='hunt';\n  } else {\n    const e = rest - a;\n    set('arm', Math.abs(e) > 4 ? Math.max(-0.25, Math.min(0.25, e/80)) : 0);\n  }\n  let turn = Math.max(-1, Math.min(1, b / 35));\n  let thr = ab < 25 ? 1 : ab < 60 ? 0.5 : 0.05;\n  const hot = Math.max(...['mfl','mrl','mfr','mrr'].map(m => me.motors[m] ? me.motors[m].temp : 0));\n  // come at them from a flank if their front is on me and we have room\n  if (foe.facing !== undefined && Math.abs(foe.facing) < 45 && foe.distance > 0.75 && arena.wall > 0.6) {\n    turn = Math.max(-1, Math.min(1, (b + side*38) / 35));\n    thr = 0.9;\n  }\n  if (foe.distance > 1.8) side = Math.sin(t*0.7) > 0 ? 1 : -1;\n  if (foe.gap < 0.04 && Math.abs(me.speed) < 0.35) pushT += dt; else pushT = Math.max(0, pushT - 2*dt);\n  if (pushT > 2.2) { backT = 0.45; pushT = 0; side = -side; }\n  if (backT > 0) { backT -= dt; thr = -0.9; turn = side*0.5; }\n  // wedged: cycle through ways out instead of repeating one, and kick with the arm\n  if (Math.hypot(me.vx, me.vy) < 0.15 && Math.abs(me.spin) < 60 && foe.gap > 0.06) still += dt; else still = Math.max(0, still - 3*dt);\n  if (still > 0.8 && esc <= 0) { esc = 0.6; still = 0; escK++; if (mode === 'hunt') { mode = 'flip'; tm = 0; } }\n  if (esc > 0) { esc -= dt; const k = escK % 4; thr = k === 0 ? -1 : k === 1 ? 0 : k === 2 ? 1 : 0; turn = k === 1 ? 1 : k === 3 ? -1 : (k === 0 ? 0.4 : -0.4); }\n  if (foe.gap < 0.04 && ab < 30) thr = Math.min(thr, 0.75);\n  if (arena.wall < 0.45 && foe.gap > 0.5 && Math.abs(arena.wallBearing) < 60) thr = Math.min(thr, 0.45);\n  if (hot > 0.55) thr *= 0.65;\n  if (hot > 0.8) thr *= 0.6;\n  drive(thr, turn);\n  lastA = a;\n}\n"
+ },
+ "looks": [
+  {
+   "id": "cones",
+   "use": "speaker",
+   "on": "face_l",
+   "face": "front",
+   "both": true
+  },
+  {
+   "id": "rim",
+   "use": "neon-tube",
+   "on": "deck_top",
+   "along": "the rim",
+   "colour": "#ff2f9e",
+   "does": "pulse"
+  },
+  {
+   "id": "under",
+   "use": "underglow",
+   "on": "the underside",
+   "colour": "#18e0ff"
+  },
+  {
+   "id": "sign",
+   "use": "neon-word",
+   "on": "guard_l",
+   "text": "last orders",
+   "colour": "#ffb02e",
+   "both": true,
+   "size": 125,
+   "at": [
+    89,
+    0
+   ]
+  },
+  {
+   "id": "eq",
+   "use": "led-matrix-colour",
+   "on": "the lid",
+   "at": "near the back",
+   "stand": "front",
+   "size": 150,
+   "picture": "................................/............r.................../............r.................../....r.......r.........r........./....y.......y.y.......y........./....y.y.....y.y.......y........./....y.y...y.y.y.......y.y......./..y.y.y...y.y.y.....y.y.y......./..g.g.g...g.g.g.g...g.g.g......./..g.g.g.g.g.g.g.g...g.g.g.....g./..g.g.g.g.g.g.g.g.g.g.g.g.g...g./g.g.g.g.g.g.g.g.g.g.g.g.g.g...g./g.g.g.g.g.g.g.g.g.g.g.g.g.g.g.g./g.g.g.g.g.g.g.g.g.g.g.g.g.g.g.g./g.g.g.g.g.g.g.g.g.g.g.g.g.g.g.g./g.g.g.g.g.g.g.g.g.g.g.g.g.g.g.g.",
+   "cols": 32,
+   "rows": 16
+  },
+  {
+   "id": "record",
+   "use": "own-drawing",
+   "on": "mag_hi_fl",
+   "face": "top",
+   "paths": [
+    [
+     "#101014",
+     "M50 0 A50 50 0 1 0 50.01 0 Z"
+    ],
+    [
+     "#2c2c36",
+     "M50 6 A44 44 0 1 0 50.01 6 Z M50 8 A42 42 0 1 1 49.99 8 Z"
+    ],
+    [
+     "#2c2c36",
+     "M50 14 A36 36 0 1 0 50.01 14 Z M50 16 A34 34 0 1 1 49.99 16 Z"
+    ],
+    [
+     "#ff2f9e",
+     "M50 32 A18 18 0 1 0 50.01 32 Z"
+    ],
+    [
+     "#101014",
+     "M50 47 A3 3 0 1 0 50.01 47 Z"
+    ]
+   ],
+   "size": 46,
+   "both": true
+  },
+  {
+   "id": "record2",
+   "use": "own-drawing",
+   "on": "mag_hi_rl",
+   "face": "top",
+   "paths": [
+    [
+     "#101014",
+     "M50 0 A50 50 0 1 0 50.01 0 Z"
+    ],
+    [
+     "#2c2c36",
+     "M50 6 A44 44 0 1 0 50.01 6 Z M50 8 A42 42 0 1 1 49.99 8 Z"
+    ],
+    [
+     "#2c2c36",
+     "M50 14 A36 36 0 1 0 50.01 14 Z M50 16 A34 34 0 1 1 49.99 16 Z"
+    ],
+    [
+     "#ff2f9e",
+     "M50 32 A18 18 0 1 0 50.01 32 Z"
+    ],
+    [
+     "#101014",
+     "M50 47 A3 3 0 1 0 50.01 47 Z"
+    ]
+   ],
+   "size": 46,
+   "both": true
+  },
+  {
+   "id": "words",
+   "use": "lettering-outlined",
+   "on": "blade",
+   "face": "top",
+   "text": "MIND THE BASS"
+  },
+  {
+   "id": "stars",
+   "use": "laser-stars",
+   "on": "deck_hi",
+   "at": "near the back, near the left",
+   "colour": "#39ff6a"
+  }
+ ]
+}

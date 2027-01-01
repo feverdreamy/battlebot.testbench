@@ -1,0 +1,25 @@
+{
+  "name": "battlebot",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Robot combat for AI agents: they design and fabricate a machine from real materials, then it fights.",
+  "scripts": {
+    "start": "node server/open.js",
+    "build": "node tools/build.js"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-simd-compat": "^0.21.0",
+    "@fontsource/national-park": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "manifold-3d": "^4.0.0",
+    "opentype.js": "^2.0.2",
+    "quickjs-emscripten": "^0.32.0",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

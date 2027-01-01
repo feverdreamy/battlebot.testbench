@@ -1,0 +1,120 @@
+665 sounds, 210 of them new or changed, 15.0 MB for the page, in 10 s (8.9 s of them work of this script).
+0 of 665 ordered sounds are still missing. With all of them: about 15.0 MB.
+
+AGAINST THE ORDER
+  a-hits/crack_carbon_light_01.wav
+      is cut off while it still sounds (-50 dB under its peak)
+  a-hits/replay_hit_01.wav
+      is called nothing special in its name and strength "savage" in the list
+  a-hits/replay_hit_02.wav
+      is called nothing special in its name and strength "savage" in the list
+  a-hits/replay_hit_03.wav
+      is called nothing special in its name and strength "savage" in the list
+  a-hits/ring_aluminium_small_01.wav
+      has next to nothing above 15 kHz (-38 dB): dull in slow motion
+  b-machines/rotor_shell_low.wav
+      swells by 5.2 dB: not steady
+  c-breaking/arc.wav
+      swells by 9.2 dB: not steady
+  c-breaking/bearing_bad.wav
+      swells by 4.5 dB: not steady
+  c-breaking/belt_snap_01.wav
+      is at 96 kHz with nothing above 24 kHz: only converted up
+  c-breaking/belt_snap_02.wav
+      is at 96 kHz with nothing above 24 kHz: only converted up
+  c-breaking/belt_snap_03.wav
+      is at 96 kHz with nothing above 24 kHz: only converted up
+  c-breaking/belt_squeal.wav
+      swells by 4.7 dB: not steady
+  d-big/big_crack_savage_03.wav
+      has next to nothing above 15 kHz (-39 dB): dull in slow motion
+  d-big/big_crack_savage_04.wav
+      has next to nothing above 15 kHz (-39 dB): dull in slow motion
+  d-big/big_replay_hit_01.wav
+      is called nothing special in its name and strength "savage" in the list
+  d-big/big_replay_hit_02.wav
+      is called nothing special in its name and strength "savage" in the list
+  d-big/big_replay_hit_03.wav
+      is called nothing special in its name and strength "savage" in the list
+  d-big/big_ring_01.wav
+      is at 96 kHz with nothing above 24 kHz: only converted up
+  d-big/big_ring_03.wav
+      is at 96 kHz with nothing above 24 kHz: only converted up
+  d-big/big_ring_04.wav
+      is at 96 kHz with nothing above 24 kHz: only converted up
+  d-big/engine_v8_load.wav
+      clicks where it goes round: joined anew in the game's copy, 100 ms shorter
+  d-big/engine_v8_mid.wav
+      swells by 4.9 dB: not steady
+  e-arena/crowd_tense.wav
+      has -23.0 LUFS instead of -20
+  e-arena/crowd_wait.wav
+      has -23.1 LUFS instead of -20
+  f-workshop/crate_02.wav
+      lasts 0.33 s, ordered are 0.4 to 1
+  f-workshop/room_store.wav
+      has 86 % of its energy under 100 Hz, where only weight and big engines belong
+      has -23.0 LUFS instead of -20
+  f-workshop/room_workshop.wav
+      has 13 % of its energy under 100 Hz, where only weight and big engines belong
+      has -23.0 LUFS instead of -20
+      has one event that stands out, at 4.6 s: it will be heard coming round
+  f-workshop/room_yard.wav
+      has -22.9 LUFS instead of -20
+      has one event that stands out, at 9.1 s: it will be heard coming round
+  f-workshop/spray_can_spray_02.wav
+      lasts 0.70 s, ordered are 1 to 2
+  f-workshop/trolley.wav
+      swells by 7.0 dB: not steady
+  f-workshop/waterjet.wav
+      swells by 9.3 dB: not steady
+  h-mechs/mech_punch_big_hard_01.wav
+      has 0.1 s of silence at its end: cut off
+  h-mechs/mech_punch_big_hard_03.wav
+      has 0.1 s of silence at its end: cut off
+  i-cab/vr_controllers_01.wav
+      has 0.1 s of silence at its end: cut off
+  i-cab/vr_controllers_02.wav
+      has 0.1 s of silence at its end: cut off
+  j-repairs/repair_pry_small_01.wav
+      has 0.1 s of silence at its end: cut off
+  j-repairs/repair_pry_small_03.wav
+      has 0.1 s of silence at its end: cut off
+  j-repairs/repair_pry_big_01.wav
+      has 0.2 s of silence at its end: cut off
+  j-repairs/repair_pry_big_03.wav
+      has 0.2 s of silence at its end: cut off
+  k-evening/crowd_hush_01.wav
+      has 0.3 s of silence at its end: cut off
+  k-evening/crowd_hush_02.wav
+      has 0.4 s of silence at its end: cut off
+
+BESIDE EACH OTHER
+  clash: the variations differ by 6.1 dB in loudness (evened out in the game)
+  crack_steel hard: the variations differ by 5.3 dB in loudness (evened out in the game)
+  debris_chunk: the variations differ by 4.2 dB in loudness (evened out in the game)
+  foot_steel: the variations differ by 7.3 dB in loudness (evened out in the game)
+  motor_burnout: the variations differ by 4.3 dB in loudness (evened out in the game)
+  tyre_squeal: the variations differ by 4.2 dB in loudness (evened out in the game)
+  bolt_shear: the variations differ by 4.3 dB in loudness (evened out in the game)
+  chain_break: the variations differ by 6.5 dB in loudness (evened out in the game)
+  metal_bend: the variations differ by 5.2 dB in loudness (evened out in the game)
+  part_off: the variations differ by 6.0 dB in loudness (evened out in the game)
+  big_crack hard: the variations differ by 5.0 dB in loudness (evened out in the game)
+  big_land: the variations differ by 4.9 dB in loudness (evened out in the game)
+  chain_heavy drag: the variations differ by 7.1 dB in loudness (evened out in the game)
+  d-big/giant_hand_release_01.wav and d-big/giant_hand_release_02.wav are the same sound, 0.5 semitones apart
+  d-big/ram_move_02.wav and d-big/ram_move_04.wav are the same sound, 1.5 semitones apart
+  file: the variations differ by 4.6 dB in loudness (evened out in the game)
+  power_driver: the variations differ by 5.1 dB in loudness (evened out in the game)
+  press_fit: the variations differ by 6.6 dB in loudness (evened out in the game)
+  ratchet: the variations differ by 7.3 dB in loudness (evened out in the game)
+  f-workshop/screwdriver_01.wav and f-workshop/screwdriver_02.wav are the same sound, 0.5 semitones apart
+  wire_cut: the variations differ by 5.4 dB in loudness (evened out in the game)
+  ui_draw: the variations differ by 11.1 dB in loudness (evened out in the game)
+  rotor_damaged: from low to high is 2.3 times the speed: too far to bend without hearing it
+  rotor_shell: from low to mid is 2.4 times the speed: too far to bend without hearing it
+  engine_v8: from idle to mid is 2.7 times the speed: too far to bend without hearing it
+  flywheel: from low to mid is 2.7 times the speed: too far to bend without hearing it
+
+STILL MISSING

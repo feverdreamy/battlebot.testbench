@@ -1,0 +1,909 @@
+{
+ "format": 1,
+ "name": "Doormat",
+ "class": "heavy",
+ "about": "Nine centimetres high on six driven wheels. A screw ram in its middle lifts one long arm that otherwise lies flat on it.",
+ "limits": {
+  "mass": 110,
+  "money": 60000,
+  "size": [
+   1800,
+   1800,
+   1300
+  ],
+  "volts": 105
+ },
+ "paint": {
+  "base": "#4c4a48",
+  "accent": "#c8553d",
+  "trim": "#d8d2c8"
+ },
+ "materials": {},
+ "parts": {
+  "side_l": {
+   "material": "al7075",
+   "code": "return box(452, 5, 49, {chamfer: 1.3}).move(0, 128.5, 37.5)"
+  },
+  "side_r": {
+   "material": "al7075",
+   "code": "return box(452, 5, 49, {chamfer: 1.3}).move(0, -128.5, 37.5)"
+  },
+  "belly": {
+   "material": "al7075",
+   "code": "return union(box(452, 252, 4, {chamfer: 1}).move(0, 0, 15), box(132, 5, 17, {chamfer: 1.3}).move(88, 123.5, 23.5), box(132, 5, 17, {chamfer: 1.3}).move(-88, 123.5, 23.5), box(132, 5, 17, {chamfer: 1.3}).move(88, -123.5, 23.5), box(132, 5, 17, {chamfer: 1.3}).move(-88, -123.5, 23.5))"
+  },
+  "lid_l": {
+   "material": "al6061",
+   "code": "return union(box(204, 100, 4, {chamfer: 1}).move(-124, 81, 64), box(132, 5, 18, {chamfer: 1.3}).move(-88, 123.5, 55))"
+  },
+  "lid_r": {
+   "material": "al6061",
+   "code": "return union(box(380, 100, 4, {chamfer: 1}).move(-36, -81, 64), box(132, 5, 18, {chamfer: 1.3}).move(-88, -123.5, 55))"
+  },
+  "ear_l": {
+   "material": "al7075",
+   "code": "return union(box(32, 10, 25, {chamfer: 2}).move(136, 35, 29.5), box(44, 26, 8, {chamfer: 2}).move(132, 43, 21))"
+  },
+  "post_l": {
+   "material": "al7075",
+   "code": "return union(box(25, 9, 65, {chamfer: 2}).move(-149.5, 25.5, 49.5), box(25, 29, 8, {chamfer: 2}).move(-149.5, 35.5, 21))"
+  },
+  "ear_r": {
+   "material": "al7075",
+   "code": "return union(box(32, 10, 25, {chamfer: 2}).move(136, -35, 29.5), box(44, 26, 8, {chamfer: 2}).move(132, -43, 21))"
+  },
+  "post_r": {
+   "material": "al7075",
+   "code": "return union(box(25, 9, 65, {chamfer: 2}).move(-149.5, -25.5, 49.5), box(25, 29, 8, {chamfer: 2}).move(-149.5, -35.5, 21))"
+  },
+  "tongue": {
+   "material": "al7075",
+   "code": "return union(hull(cyl(11, 7, {axis: 'y'}).move(136, 24.5, 28), cyl(9, 7, {axis: 'y'}).move(136, 24.5, 70)), hull(cyl(11, 7, {axis: 'y'}).move(136, -24.5, 28), cyl(9, 7, {axis: 'y'}).move(136, -24.5, 70)), box(194, 7, 18, {chamfer: 1.8}).move(233, 24.5, 28), box(194, 7, 18, {chamfer: 1.8}).move(233, -24.5, 28), box(12, 56, 18, {chamfer: 2}).move(228, 0, 28), box(12, 184, 29, {chamfer: 2}).move(324, 0, 22.5))"
+  }
+ },
+ "links": {
+  "arm": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    136,
+    0,
+    28
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -78,
+    1
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "side_l",
+   "use": "side_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_wheel_fl",
+   "use": "gm-36-850",
+   "at": [
+    176,
+    80.5,
+    37.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_fl",
+   "use": "wheel-solid-75",
+   "at": [
+    176,
+    147,
+    37.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_fl",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "m_wheel_ml",
+   "use": "gm-36-850",
+   "at": [
+    0,
+    80.5,
+    37.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_ml",
+   "use": "wheel-solid-75",
+   "at": [
+    0,
+    147,
+    37.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_ml",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "m_wheel_rl",
+   "use": "gm-36-850",
+   "at": [
+    -176,
+    80.5,
+    37.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rl",
+   "use": "wheel-solid-75",
+   "at": [
+    -176,
+    147,
+    37.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_rl",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "side_r",
+   "use": "side_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_wheel_fr",
+   "use": "gm-36-850",
+   "at": [
+    176,
+    -80.5,
+    37.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_fr",
+   "use": "wheel-solid-75",
+   "at": [
+    176,
+    -147,
+    37.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_fr",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "m_wheel_mr",
+   "use": "gm-36-850",
+   "at": [
+    0,
+    -80.5,
+    37.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_mr",
+   "use": "wheel-solid-75",
+   "at": [
+    0,
+    -147,
+    37.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_mr",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "m_wheel_rr",
+   "use": "gm-36-850",
+   "at": [
+    -176,
+    -80.5,
+    37.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rr",
+   "use": "wheel-solid-75",
+   "at": [
+    -176,
+    -147,
+    37.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_rr",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "belly",
+   "use": "belly",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 14,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l",
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "lid_l",
+   "use": "lid_l",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "lid_r",
+   "use": "lid_r",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "ear_l",
+   "use": "ear_l",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 5,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "post_l",
+   "use": "post_l",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "ear_r",
+   "use": "ear_r",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 5,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "post_r",
+   "use": "post_r",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "hinge",
+   "use": "shaft-12-hard",
+   "at": [
+    136,
+    0,
+    28
+   ],
+   "cut": 84,
+   "fix": {
+    "type": "clamp",
+    "to": [
+     "ear_l",
+     "ear_r"
+    ]
+   }
+  },
+  {
+   "id": "base_pin",
+   "use": "shaft-8-hard",
+   "at": [
+    -150,
+    0,
+    70
+   ],
+   "cut": 60,
+   "fix": {
+    "type": "clamp",
+    "to": [
+     "post_l",
+     "post_r"
+    ]
+   }
+  },
+  {
+   "id": "tongue",
+   "use": "tongue",
+   "link": "arm",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tip_pin",
+   "use": "shaft-8-hard",
+   "link": "arm",
+   "at": [
+    136,
+    0,
+    70
+   ],
+   "cut": 58,
+   "fix": {
+    "type": "clamp",
+    "to": [
+     "tongue"
+    ]
+   }
+  },
+  {
+   "id": "ram",
+   "use": "ram-el-100",
+   "at": [
+    -7,
+    0,
+    70
+   ],
+   "rot": [
+    -90,
+    -90,
+    0
+   ]
+  },
+  {
+   "id": "pack",
+   "use": "lipo-6s-2200",
+   "at": [
+    84,
+    -82,
+    34
+   ],
+   "rot": [
+    90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc",
+   "use": "escb-2x60",
+   "at": [
+    -88,
+    80,
+    30
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc_ram",
+   "use": "escb-30",
+   "at": [
+    -88,
+    -70,
+    23.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "brain",
+   "use": "body-computer-32",
+   "at": [
+    -180,
+    78,
+    73.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "lid_l"
+    ]
+   }
+  },
+  {
+   "id": "board",
+   "use": "pdb-6",
+   "at": [
+    -106,
+    102,
+    67.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "lid_l"
+    ]
+   }
+  },
+  {
+   "id": "reg",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    -106,
+    61,
+    71.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    -64,
+    58,
+    71.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  }
+ ],
+ "drives": {
+  "lift": {
+   "type": "ram",
+   "from": "ram",
+   "to": "arm",
+   "base": [
+    -150,
+    0,
+    70
+   ],
+   "tip": [
+    136,
+    0,
+    70
+   ]
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt60",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus",
+   "from": "kill.out",
+   "to": "board.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five",
+   "from": "board.in",
+   "to": "reg.in",
+   "awg": 20,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five_brain",
+   "from": "reg.out",
+   "to": "brain.power",
+   "awg": 22,
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc",
+   "from": "board.out1",
+   "to": "esc.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_ram",
+   "from": "board.out4",
+   "to": "esc_ram.in",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_ram",
+   "from": "esc_ram.motor",
+   "to": "ram.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_fl",
+   "from": "esc.motor",
+   "to": "m_wheel_fl.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_fr",
+   "from": "esc.motor2",
+   "to": "m_wheel_fr.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_ml",
+   "from": "esc.motor",
+   "to": "m_wheel_ml.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_mr",
+   "from": "esc.motor2",
+   "to": "m_wheel_mr.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_rl",
+   "from": "esc.motor",
+   "to": "m_wheel_rl.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_rr",
+   "from": "esc.motor2",
+   "to": "m_wheel_rr.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_signal",
+   "from": "brain.ch1",
+   "to": "esc.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_signal2",
+   "from": "brain.ch2",
+   "to": "esc.signal2",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_ram_signal",
+   "from": "brain.ch3",
+   "to": "esc_ram.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0
+ },
+ "mech": {
+  "hands": {
+   "handR": {
+    "link": "arm"
+   }
+  }
+ }
+}

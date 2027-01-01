@@ -1,0 +1,4566 @@
+{
+ "format": 1,
+ "name": "Groundwork",
+ "class": "car",
+ "mech": {},
+ "about": "The tracks of a digger, a waist that turns all the way round, two arms, and somebody in the cab.",
+ "paint": {
+  "base": "#2e6f73",
+  "accent": "#2f3337",
+  "trim": "#1d1f21"
+ },
+ "materials": {},
+ "parts": {
+  "cross_b": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      6,
+      754
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "cross_m": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      6,
+      784
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "cross_f": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      6,
+      744
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "beam": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      150,
+      100,
+      6,
+      800
+     ],
+     "axis": "x"
+    }
+   ],
+   "note": "One in each track: rollers under it, everything else on it."
+  },
+  "hang": {
+   "material": "steel-s355",
+   "thickness": 15,
+   "code": "return hull(circle(118).move(-587.55, 180), rect(20, 60).move(-300, 227)).sub(circle(78).move(-587.55, 180))",
+   "note": "Holds a track motor by its flange, the motor looks through it."
+  },
+  "cover": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return circle(92).sub(...range(6).map((i) => circle(14).move(58, 0).turn(60 * i)))",
+   "note": "Screwed on the hub of a track motor, against stones."
+  },
+  "fork": {
+   "material": "steel-s355",
+   "thickness": 20,
+   "code": "return hull(circle(86).move(587.55, 180), rect(20, 96).move(310, 210)).sub(circle(33).move(587.55, 180))",
+   "note": "Two of them carry the axle of an idler."
+  },
+  "idler": {
+   "make": "wheel",
+   "d": 332,
+   "w": 90,
+   "bore": 60,
+   "rim": 154,
+   "spokes": 6,
+   "core": "steel-s355",
+   "tyre": "steel-s355"
+  },
+  "riser": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      150,
+      6,
+      1428
+     ],
+     "axis": "x"
+    }
+   ],
+   "note": "Lifts the deck over the tracks."
+  },
+  "pin25": {
+   "make": "shaft",
+   "d": 25,
+   "length": 78,
+   "material": "steel-4340"
+  },
+  "ped_top": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return rect(440, 640).add(circle(252)).sub(circle(140))",
+   "note": "The slewing ring is bolted to it."
+  },
+  "ped_side": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return poly([[-430, 410], [430, 410], [218, 788], [-218, 788]]).sub(rect(260, 200, {r: 60}).move(0, 599))",
+   "colour": "base"
+  },
+  "ped_end": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return rect(570, 378).sub(rect(300, 200, {r: 60}))"
+  },
+  "deck": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return rect(1600, 1498).move(-40, 0).sub(circle(135), circle(66).move(0, 284), rect(280, 330, {r: 40}).move(-480, 15), rect(80, 70, {r: 12}).move(-724, -115), rect(480, 40, {r: 8}).move(560, 750), rect(480, 40, {r: 8}).move(560, -750))",
+   "note": "Everything of the upper half stands on it. In front it is narrower: there the elbows go past."
+  },
+  "beam_long": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      50,
+      50,
+      4,
+      1590
+     ],
+     "axis": "x"
+    }
+   ]
+  },
+  "beam_cross": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      50,
+      50,
+      4,
+      810
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "slew_seat": {
+   "material": "steel-s355",
+   "thickness": 18,
+   "code": "return circle(118).sub(circle(66))"
+  },
+  "wall": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return poly([[-835, 862], [60, 862], [70, 1180], [100, 1500], [92, 1580], [40, 1602], [-330, 1630], [-605, 1745], [-660, 1725], [-650, 1670], [-520, 1540], [-560, 1190], [-835, 1100]]).sub(hull(circle(40).move(-740, 972), circle(40).move(-600, 972)), hull(circle(50).move(-150, 992), circle(50).move(-60, 992), circle(30).move(-60, 1210)))",
+   "colour": "base",
+   "note": "Side of the engine room and inner half of the shoulder in one."
+  },
+  "pod": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return hull(circle(62).move(40, 1540), circle(40).move(-625, 1705), circle(44).move(-300, 1540), circle(40).move(-250, 1165)).sub(hull(circle(30).move(-110, 1440), circle(30).move(-270, 1500), circle(26).move(-430, 1620)))",
+   "colour": "accent",
+   "note": "Outer half of the shoulder."
+  },
+  "spacer": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      50,
+      50,
+      4,
+      127
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "boss_arm_i": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      60,
+      17,
+      49
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "boss_arm": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      60,
+      17,
+      34
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "firewall": {
+   "material": "steel-s355",
+   "thickness": 4,
+   "code": "return poly([[-741, 862], [741, 862], [741, 1400], [-741, 1400]]).sub(circle(60).move(-330, 952), circle(60).move(330, 952))",
+   "note": "Between the engine and the back of the pilot. The hoses go through the two holes."
+  },
+  "shoulder_beam": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      120,
+      120,
+      6,
+      1482
+     ],
+     "axis": "y"
+    }
+   ],
+   "colour": "base",
+   "note": "Both arms pull at it."
+  },
+  "leg": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      50,
+      50,
+      5,
+      114
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "pad": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return rect(60, 70, {r: 4})"
+  },
+  "bell_ring": {
+   "material": "steel-s355",
+   "thickness": 24,
+   "code": "return rect(352, 352, {r: 40}).sub(circle(40), circle(69).move(27.05, 92.11), circle(69).move(-92.11, 27.05), circle(69).move(-27.05, -92.11), circle(69).move(92.11, -27.05), circle(34).move(113.9, 58))",
+   "note": "Room for five gears between the engine and the plate of the pumps."
+  },
+  "pump_plate": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return poly([[-170, -176], [170, -176], [170, 150], [150, 170], [-150, 170], [-170, 150]]).sub(circle(21).move(27.05, 92.11), circle(21).move(-92.11, 27.05), circle(21).move(-27.05, -92.11), circle(21).move(92.11, -27.05))",
+   "note": "Carries the engine by its bell on one side and four pumps on the other."
+  },
+  "gusset": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return poly([[0, 0], [70, 0], [70, 12], [0, 150]])"
+  },
+  "rad_foot": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      60,
+      30,
+      91
+     ]
+    }
+   ],
+   "note": "The exhaust goes under the radiator."
+  },
+  "hoop_foot_l": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      60,
+      60,
+      16
+     ]
+    }
+   ]
+  },
+  "hoop_foot_r": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      60,
+      60,
+      20
+     ]
+    }
+   ]
+  },
+  "bow": {
+   "material": "ar500",
+   "thickness": 8,
+   "code": "return rect(1240, 108, {r: 12}).sub(text('07', 78, {weight: 800}).move(-480, 0), slot(420, 26).move(180, 0))",
+   "colour": "accent",
+   "note": "Under the door: keeps blades out of the feet of the pilot."
+  },
+  "seat_side": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return poly([[90, 862], [410, 862], [400, 1540], [100, 1540]]).sub(rect(200, 330, {r: 60}).move(250, 1220))",
+   "note": "Carries the seat over the oil tank."
+  },
+  "seat_pan": {
+   "material": "steel-s355",
+   "thickness": 3,
+   "code": "return rect(360, 400, {r: 30})",
+   "colour": "trim",
+   "note": "The seat of the pilot, so high that the pilot looks through the window of the door."
+  },
+  "seat_back": {
+   "material": "steel-s355",
+   "thickness": 3,
+   "code": "return rect(380, 440, {r: 60})",
+   "colour": "trim"
+  },
+  "cushion": {
+   "material": "rubber",
+   "thickness": 25,
+   "code": "return rect(330, 350, {r: 40})",
+   "colour": "trim"
+  },
+  "stand": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      4,
+      503
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "console": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      60,
+      60,
+      3,
+      150
+     ],
+     "axis": "z"
+    }
+   ],
+   "note": "Carries the lever of the pilot."
+  },
+  "shelf": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return rect(454, 170, {r: 10}).move(67, 0)",
+   "note": "A valve bank is bolted to it: with its levers it is the arm rest of the pilot."
+  },
+  "hinge_stay": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      135,
+      60,
+      40
+     ]
+    }
+   ]
+  },
+  "latch_stay": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      161.5,
+      30,
+      40
+     ]
+    }
+   ]
+  },
+  "hoop": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      3,
+      1200
+     ],
+     "axis": "y"
+    }
+   ],
+   "note": "The hinges of the bonnet sit on it."
+  },
+  "latch_bar": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      3,
+      660
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "roof_fin": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return poly([[-250, 1520], [-150, 1520], [-414, 1845], [-454, 1845]])",
+   "colour": "accent"
+  },
+  "arm_sleeve": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      100,
+      24.85,
+      100
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "arm_tube": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      108,
+      108,
+      5,
+      350
+     ],
+     "axis": "z"
+    }
+   ],
+   "colour": "base"
+  },
+  "arm_in": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(60).move(40, 1540), circle(28).move(146, 1666)).add(hull(circle(58).move(40, 1540), circle(26).move(-35, 1485)), poly([[-8.9, 1540], [88.9, 1540], [88.9, 1210], [-8.9, 1210]])).sub(circle(50.15).move(40, 1540), poly([[-7.56, 1451.53], [-77.94, 1065.9], [-142.87, 1077.75], [-72.49, 1463.38]]), poly([[116.37, 1634.46], [-275.13, 1654.26], [-271.8, 1720.18], [119.7, 1700.37]]))",
+   "colour": "accent",
+   "note": "Shoulder, lever and the way into the tube in one piece."
+  },
+  "arm_cheek": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return hull(circle(42).move(40, 760), poly([[-8, 1060], [88, 1060], [88, 910], [-8, 910]]))",
+   "colour": "accent"
+  },
+  "pin50_arm": {
+   "make": "shaft",
+   "d": 50,
+   "length": 155,
+   "material": "steel-4340"
+  },
+  "pin25_base": {
+   "make": "shaft",
+   "d": 25,
+   "length": 147,
+   "material": "steel-4340"
+  },
+  "pin30": {
+   "make": "shaft",
+   "d": 30,
+   "length": 164,
+   "material": "steel-4340"
+  },
+  "pin30_wrist": {
+   "make": "shaft",
+   "d": 30,
+   "length": 168,
+   "material": "steel-4340"
+  },
+  "pin25_fork": {
+   "make": "shaft",
+   "d": 25,
+   "length": 116,
+   "material": "steel-4340"
+  },
+  "pin25_wrist": {
+   "make": "shaft",
+   "d": 25,
+   "length": 156,
+   "material": "steel-4340"
+  },
+  "bush_30": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      30,
+      2.45,
+      54
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "tine": {
+   "material": "ar500",
+   "thickness": 16,
+   "code": "return hull(circle(36).move(900, 760), circle(32).move(919.1, 915.4), poly([[1050, 830], [1080, 715], [960, 712]])).add(poly([[960, 712], [1040, 845], [1230, 782], [1540, 702], [1540, 688], [1200, 680]]))",
+   "colour": "trim",
+   "note": "Two of them make the left hand: it goes under things and lifts, or in and tears."
+  },
+  "tine_bar": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      60,
+      60,
+      5,
+      116
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "boss_tine": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      55,
+      14.5,
+      36
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "gear_42": {
+   "make": "gear",
+   "module": 3,
+   "teeth": 42,
+   "w": 16,
+   "bore": 20,
+   "key": true,
+   "material": "steel-4130"
+  },
+  "gear_e": {
+   "make": "gear",
+   "module": 3,
+   "teeth": 22,
+   "w": 16,
+   "bore": 45,
+   "key": true,
+   "material": "steel-4130"
+  }
+ },
+ "links": {
+  "sprocket_l": {
+   "on": "hips",
+   "type": "spin",
+   "at": [
+    -587.55,
+    470,
+    180
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "idler_l": {
+   "on": "hips",
+   "type": "spin",
+   "at": [
+    587.55,
+    470,
+    180
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "sprocket_r": {
+   "on": "hips",
+   "type": "spin",
+   "at": [
+    -587.55,
+    -470,
+    180
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "idler_r": {
+   "on": "hips",
+   "type": "spin",
+   "at": [
+    587.55,
+    -470,
+    180
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "hips": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    0,
+    0,
+    828
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "note": "The waist: the slewing ring of the digger."
+  },
+  "arm_l": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    40,
+    820,
+    1540
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -95,
+    10
+   ],
+   "note": "Minus lifts the arm in front."
+  },
+  "fore_l": {
+   "on": "arm_l",
+   "type": "hinge",
+   "at": [
+    40,
+    820,
+    760
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -28,
+    45
+   ]
+  },
+  "hand_l": {
+   "on": "fore_l",
+   "type": "hinge",
+   "at": [
+    900,
+    820,
+    760
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -45,
+    30
+   ]
+  },
+  "arm_r": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    40,
+    -820,
+    1540
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -95,
+    10
+   ],
+   "note": "Minus lifts the arm in front."
+  },
+  "fore_r": {
+   "on": "arm_r",
+   "type": "hinge",
+   "at": [
+    40,
+    -820,
+    760
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -28,
+    45
+   ]
+  },
+  "hand_r": {
+   "on": "fore_r",
+   "type": "hinge",
+   "at": [
+    900,
+    -820,
+    760
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -45,
+    30
+   ]
+  }
+ },
+ "items": [
+  {
+   "link": "hips",
+   "id": "cross_b",
+   "use": "cross_b",
+   "at": [
+    -345,
+    0,
+    210
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "hang_l",
+     "hang_r"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "cross_m",
+   "use": "cross_m",
+   "at": [
+    10,
+    0,
+    210
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "beam_l",
+     "beam_r"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "cross_f",
+   "use": "cross_f",
+   "at": [
+    365,
+    0,
+    210
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "fork_li",
+     "fork_ri"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "beam_l",
+   "use": "beam",
+   "at": [
+    10,
+    467,
+    210
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "hang_l",
+   "use": "hang",
+   "at": [
+    0,
+    384.5,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "beam_l"
+    ]
+   },
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "final_l",
+   "use": "final-digger-1t7",
+   "at": [
+    -587.55,
+    406,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 9,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "hang_l"
+    ]
+   }
+  },
+  {
+   "link": "sprocket_l",
+   "id": "cover_l",
+   "use": "cover",
+   "at": [
+    -587.55,
+    525,
+    180
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "fork_li",
+   "use": "fork",
+   "at": [
+    0,
+    382,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "beam_l"
+    ]
+   },
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "ball_li",
+   "use": "ball-6212",
+   "at": [
+    587.55,
+    382,
+    180
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "fork_lo",
+   "use": "fork",
+   "at": [
+    0,
+    552,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "beam_l"
+    ]
+   },
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "ball_lo",
+   "use": "ball-6212",
+   "at": [
+    587.55,
+    552,
+    180
+   ]
+  },
+  {
+   "link": "idler_l",
+   "id": "axle_l",
+   "use": "shaft-60",
+   "at": [
+    587.55,
+    470,
+    180
+   ],
+   "cut": 226
+  },
+  {
+   "link": "idler_l",
+   "id": "idler_wheel_l",
+   "use": "idler",
+   "at": [
+    587.55,
+    470,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "axle_l"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_l1",
+   "use": "roller-track",
+   "at": [
+    -300,
+    470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_l"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_l2",
+   "use": "roller-track",
+   "at": [
+    -110,
+    470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_l"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_l3",
+   "use": "roller-track",
+   "at": [
+    80,
+    470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_l"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_l4",
+   "use": "roller-track",
+   "at": [
+    270,
+    470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_l"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "track_l",
+   "use": "track-rubber-230",
+   "at": [
+    0,
+    470,
+    180
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "riser_l",
+   "use": "riser",
+   "at": [
+    -106,
+    295,
+    335
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "cross_b",
+     "cross_m",
+     "cross_f"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "beam_r",
+   "use": "beam",
+   "at": [
+    10,
+    -467,
+    210
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "hang_r",
+   "use": "hang",
+   "at": [
+    0,
+    -384.5,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "beam_r"
+    ]
+   },
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "final_r",
+   "use": "final-digger-1t7",
+   "at": [
+    -587.55,
+    -406,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 9,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "hang_r"
+    ]
+   },
+   "rot": [
+    0,
+    7.826,
+    180
+   ]
+  },
+  {
+   "link": "sprocket_r",
+   "id": "cover_r",
+   "use": "cover",
+   "at": [
+    -587.55,
+    -525,
+    180
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "fork_ri",
+   "use": "fork",
+   "at": [
+    0,
+    -382,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "beam_r"
+    ]
+   },
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "ball_ri",
+   "use": "ball-6212",
+   "at": [
+    587.55,
+    -382,
+    180
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "fork_ro",
+   "use": "fork",
+   "at": [
+    0,
+    -552,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "beam_r"
+    ]
+   },
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "ball_ro",
+   "use": "ball-6212",
+   "at": [
+    587.55,
+    -552,
+    180
+   ]
+  },
+  {
+   "link": "idler_r",
+   "id": "axle_r",
+   "use": "shaft-60",
+   "at": [
+    587.55,
+    -470,
+    180
+   ],
+   "cut": 226,
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "link": "idler_r",
+   "id": "idler_wheel_r",
+   "use": "idler",
+   "at": [
+    587.55,
+    -470,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "axle_r"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_r1",
+   "use": "roller-track",
+   "at": [
+    -300,
+    -470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_r"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_r2",
+   "use": "roller-track",
+   "at": [
+    -110,
+    -470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_r"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_r3",
+   "use": "roller-track",
+   "at": [
+    80,
+    -470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_r"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "roller_r4",
+   "use": "roller-track",
+   "at": [
+    270,
+    -470,
+    84
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "beam_r"
+    ]
+   }
+  },
+  {
+   "link": "hips",
+   "id": "track_r",
+   "use": "track-rubber-230",
+   "at": [
+    0,
+    -470,
+    180
+   ]
+  },
+  {
+   "link": "hips",
+   "id": "riser_r",
+   "use": "riser",
+   "at": [
+    -106,
+    -295,
+    335
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "cross_b",
+     "cross_m",
+     "cross_f"
+    ]
+   }
+  },
+  {
+   "id": "ring",
+   "use": "ring-slew-480",
+   "at": [
+    0,
+    0,
+    800
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hips",
+   "fix": {
+    "type": "bolts",
+    "n": 12,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "ped_top"
+    ]
+   }
+  },
+  {
+   "id": "ped_top",
+   "use": "ped_top",
+   "at": [
+    0,
+    0,
+    794
+   ],
+   "link": "hips",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "ped_l",
+     "ped_r",
+     "ped_f",
+     "ped_b"
+    ]
+   }
+  },
+  {
+   "id": "ped_l",
+   "use": "ped_side",
+   "at": [
+    0,
+    290,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hips",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "riser_l"
+    ]
+   }
+  },
+  {
+   "id": "ped_r",
+   "use": "ped_side",
+   "at": [
+    0,
+    -290,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hips",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "riser_r"
+    ]
+   }
+  },
+  {
+   "id": "ped_f",
+   "use": "ped_end",
+   "at": [
+    200,
+    0,
+    599
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "link": "hips",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "ped_l",
+     "ped_r"
+    ]
+   }
+  },
+  {
+   "id": "ped_b",
+   "use": "ped_end",
+   "at": [
+    -200,
+    0,
+    599
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "link": "hips",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "ped_l",
+     "ped_r"
+    ]
+   }
+  },
+  {
+   "id": "deck",
+   "use": "deck",
+   "at": [
+    0,
+    0,
+    859
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "rail_l",
+   "use": "beam_long",
+   "at": [
+    -40,
+    430,
+    831
+   ]
+  },
+  {
+   "id": "rail_r",
+   "use": "beam_long",
+   "at": [
+    -40,
+    -430,
+    831
+   ]
+  },
+  {
+   "id": "cross_1",
+   "use": "beam_cross",
+   "at": [
+    -720,
+    0,
+    831
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "cross_2",
+   "use": "beam_cross",
+   "at": [
+    -330,
+    0,
+    831
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "cross_3",
+   "use": "beam_cross",
+   "at": [
+    330,
+    0,
+    831
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "cross_4",
+   "use": "beam_cross",
+   "at": [
+    730,
+    0,
+    831
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "rail_l",
+     "rail_r",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "slew_seat",
+   "use": "slew_seat",
+   "at": [
+    0,
+    284,
+    871
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "slew",
+   "use": "motor-slew",
+   "at": [
+    0,
+    284,
+    994
+   ],
+   "rot": [
+    -90,
+    0,
+    -6.923
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "slew_seat"
+    ]
+   }
+  },
+  {
+   "id": "wall_l",
+   "use": "wall",
+   "at": [
+    0,
+    745,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck",
+     "firewall",
+     "shoulder_beam"
+    ]
+   }
+  },
+  {
+   "id": "pod_l",
+   "use": "pod",
+   "at": [
+    0,
+    880,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "spacer_a_l",
+     "spacer_b_l"
+    ]
+   }
+  },
+  {
+   "id": "spacer_a_l",
+   "use": "spacer",
+   "at": [
+    -300,
+    812.5,
+    1540
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_l"
+    ]
+   }
+  },
+  {
+   "id": "spacer_b_l",
+   "use": "spacer",
+   "at": [
+    -250,
+    812.5,
+    1165
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_l"
+    ]
+   }
+  },
+  {
+   "id": "pin_shoulder_l",
+   "use": "pin50_arm",
+   "at": [
+    40,
+    812.5,
+    1540
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_l",
+     "pod_l"
+    ]
+   }
+  },
+  {
+   "id": "pin_shoulderbase_l",
+   "use": "pin25_base",
+   "at": [
+    -625,
+    812.5,
+    1705
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_l",
+     "pod_l"
+    ]
+   }
+  },
+  {
+   "id": "boss_shoulder_i_l",
+   "use": "boss_arm_i",
+   "at": [
+    -625,
+    773.5,
+    1705
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_l"
+    ]
+   }
+  },
+  {
+   "id": "boss_shoulder_o_l",
+   "use": "boss_arm",
+   "at": [
+    -625,
+    859,
+    1705
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "pod_l"
+    ]
+   }
+  },
+  {
+   "id": "wall_r",
+   "use": "wall",
+   "at": [
+    0,
+    -745,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck",
+     "firewall",
+     "shoulder_beam"
+    ]
+   }
+  },
+  {
+   "id": "pod_r",
+   "use": "pod",
+   "at": [
+    0,
+    -880,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "spacer_a_r",
+     "spacer_b_r"
+    ]
+   }
+  },
+  {
+   "id": "spacer_a_r",
+   "use": "spacer",
+   "at": [
+    -300,
+    -812.5,
+    1540
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_r"
+    ]
+   }
+  },
+  {
+   "id": "spacer_b_r",
+   "use": "spacer",
+   "at": [
+    -250,
+    -812.5,
+    1165
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_r"
+    ]
+   }
+  },
+  {
+   "id": "pin_shoulder_r",
+   "use": "pin50_arm",
+   "at": [
+    40,
+    -812.5,
+    1540
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_r",
+     "pod_r"
+    ]
+   }
+  },
+  {
+   "id": "pin_shoulderbase_r",
+   "use": "pin25_base",
+   "at": [
+    -625,
+    -812.5,
+    1705
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_r",
+     "pod_r"
+    ]
+   }
+  },
+  {
+   "id": "boss_shoulder_i_r",
+   "use": "boss_arm_i",
+   "at": [
+    -625,
+    -773.5,
+    1705
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "wall_r"
+    ]
+   }
+  },
+  {
+   "id": "boss_shoulder_o_r",
+   "use": "boss_arm",
+   "at": [
+    -625,
+    -859,
+    1705
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "pod_r"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_beam",
+   "use": "shoulder_beam",
+   "at": [
+    -200,
+    0,
+    1460
+   ]
+  },
+  {
+   "id": "firewall",
+   "use": "firewall",
+   "at": [
+    -202,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck",
+     "shoulder_beam"
+    ]
+   }
+  },
+  {
+   "id": "engine",
+   "use": "eng-petrol-1200",
+   "at": [
+    -480,
+    -65,
+    1038
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 2,
+     "size": "M12",
+     "grade": "10.9",
+     "to": [
+      "pad_a",
+      "pad_b"
+     ]
+    },
+    {
+     "type": "bolts",
+     "n": 4,
+     "size": "M10",
+     "grade": "10.9",
+     "to": [
+      "bell_ring"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "leg_a",
+   "use": "leg",
+   "at": [
+    -584,
+    -202,
+    919
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "pad_a",
+   "use": "pad",
+   "at": [
+    -584,
+    -202,
+    981
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "leg_a"
+    ]
+   }
+  },
+  {
+   "id": "leg_b",
+   "use": "leg",
+   "at": [
+    -376,
+    -202,
+    919
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "pad_b",
+   "use": "pad",
+   "at": [
+    -376,
+    -202,
+    981
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "leg_b"
+    ]
+   }
+  },
+  {
+   "id": "bell_ring",
+   "use": "bell_ring",
+   "at": [
+    -480,
+    140,
+    1038
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "pump_plate",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "pump_plate",
+   "use": "pump_plate",
+   "at": [
+    -480,
+    158,
+    1038
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "gusset_a",
+   "use": "gusset",
+   "at": [
+    -642,
+    164,
+    862
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck",
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gusset_b",
+   "use": "gusset",
+   "at": [
+    -318,
+    164,
+    862
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck",
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_e",
+   "use": "gear_e",
+   "at": [
+    -480,
+    142.5,
+    1038
+   ],
+   "on": "engine"
+  },
+  {
+   "id": "pump_1",
+   "use": "pump-gear-16",
+   "at": [
+    -452.95,
+    223,
+    1130.11
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_1",
+   "use": "gear_42",
+   "at": [
+    -452.95,
+    142.5,
+    1130.11
+   ],
+   "rot": [
+    0,
+    -5.065,
+    0
+   ],
+   "on": "pump_1"
+  },
+  {
+   "id": "pump_2",
+   "use": "pump-gear-16",
+   "at": [
+    -572.11,
+    223,
+    1065.05
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_2",
+   "use": "gear_42",
+   "at": [
+    -572.11,
+    142.5,
+    1065.05
+   ],
+   "rot": [
+    0,
+    -5.065,
+    0
+   ],
+   "on": "pump_2"
+  },
+  {
+   "id": "pump_3",
+   "use": "pump-gear-16",
+   "at": [
+    -507.05,
+    223,
+    945.89
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_3",
+   "use": "gear_42",
+   "at": [
+    -507.05,
+    142.5,
+    945.89
+   ],
+   "rot": [
+    0,
+    -5.065,
+    0
+   ],
+   "on": "pump_3"
+  },
+  {
+   "id": "pump_4",
+   "use": "pump-gear-16",
+   "at": [
+    -387.89,
+    223,
+    1010.95
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_4",
+   "use": "gear_42",
+   "at": [
+    -387.89,
+    142.5,
+    1010.95
+   ],
+   "rot": [
+    0,
+    -5.065,
+    0
+   ],
+   "on": "pump_4"
+  },
+  {
+   "id": "starter",
+   "use": "motor-start-12",
+   "at": [
+    -366.08,
+    34,
+    1096
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "engine"
+    ]
+   }
+  },
+  {
+   "id": "exhaust",
+   "use": "exhaust-pipe",
+   "at": [
+    -608.9,
+    -114.6,
+    1087
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 2,
+     "size": "M8",
+     "grade": "8.8",
+     "to": [
+      "engine"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_foot_l",
+   "use": "rad_foot",
+   "at": [
+    -762,
+    240,
+    907.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rad_foot_r",
+   "use": "rad_foot",
+   "at": [
+    -762,
+    -240,
+    907.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "radiator",
+   "use": "radiator-car",
+   "at": [
+    -740,
+    0,
+    1123
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "rad_foot_l",
+     "rad_foot_r"
+    ]
+   }
+  },
+  {
+   "id": "oil",
+   "use": "tank-oil-40",
+   "at": [
+    250,
+    0,
+    1027
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "fuel",
+   "use": "tank-fuel-45",
+   "at": [
+    -530,
+    -559,
+    1097.5
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 3,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bat",
+   "use": "bat-lead-60",
+   "at": [
+    -470,
+    500,
+    957
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-lift-600",
+   "at": [
+    -680,
+    480,
+    914
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bec",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    -260,
+    500,
+    867.6
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rx_a",
+   "use": "rx-10",
+   "at": [
+    -150,
+    520,
+    869
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 1,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rx_b",
+   "use": "rx-10",
+   "at": [
+    -150,
+    580,
+    869
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 1,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "guard",
+   "use": "cab-lift",
+   "at": [
+    330,
+    0,
+    862
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "door",
+   "use": "body-door",
+   "at": [
+    881,
+    0,
+    1524
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "hinge_stay_1",
+     "hinge_stay_2",
+     "latch_stay"
+    ]
+   }
+  },
+  {
+   "id": "hinge_stay_1",
+   "use": "hinge_stay",
+   "at": [
+    797.5,
+    -565,
+    1106
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "guard"
+    ]
+   }
+  },
+  {
+   "id": "hinge_stay_2",
+   "use": "hinge_stay",
+   "at": [
+    797.5,
+    -565,
+    1386
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "guard"
+    ]
+   }
+  },
+  {
+   "id": "latch_stay",
+   "use": "latch_stay",
+   "at": [
+    810.75,
+    550,
+    1324
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "guard"
+    ]
+   }
+  },
+  {
+   "id": "bow",
+   "use": "bow",
+   "at": [
+    764,
+    0,
+    916
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "seat_side_l",
+   "use": "seat_side",
+   "at": [
+    0,
+    190,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "seat_side_r",
+   "use": "seat_side",
+   "at": [
+    0,
+    -190,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "seat_pan",
+   "use": "seat_pan",
+   "at": [
+    250,
+    0,
+    1541.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "seat_side_l",
+     "seat_side_r"
+    ]
+   }
+  },
+  {
+   "id": "cushion",
+   "use": "cushion",
+   "at": [
+    255,
+    0,
+    1555.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "seat_pan"
+    ]
+   }
+  },
+  {
+   "id": "seat_back",
+   "use": "seat_back",
+   "at": [
+    68.4,
+    0,
+    1760
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "seat_pan"
+    ]
+   }
+  },
+  {
+   "id": "hoop_foot_l",
+   "use": "hoop_foot_l",
+   "at": [
+    446,
+    375,
+    2042
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "guard"
+    ]
+   }
+  },
+  {
+   "id": "hoop_foot_r",
+   "use": "hoop_foot_r",
+   "at": [
+    446,
+    -465,
+    2040
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "guard"
+    ]
+   }
+  },
+  {
+   "id": "hoop",
+   "use": "hoop",
+   "at": [
+    446,
+    0,
+    2070
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "hoop_foot_l",
+     "hoop_foot_r"
+    ]
+   }
+  },
+  {
+   "id": "latch_bar",
+   "use": "latch_bar",
+   "at": [
+    -434,
+    0,
+    1865
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "roof_fin_l",
+     "roof_fin_r"
+    ]
+   }
+  },
+  {
+   "id": "roof_fin_l",
+   "use": "roof_fin",
+   "at": [
+    0,
+    300,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "shoulder_beam"
+    ]
+   }
+  },
+  {
+   "id": "roof_fin_r",
+   "use": "roof_fin",
+   "at": [
+    0,
+    -300,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "shoulder_beam"
+    ]
+   }
+  },
+  {
+   "id": "bonnet",
+   "use": "body-bonnet",
+   "at": [
+    -10,
+    0,
+    2052.5
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "hoop",
+     "latch_bar"
+    ]
+   }
+  },
+  {
+   "id": "lamp",
+   "use": "lamp-beacon",
+   "at": [
+    -200,
+    520,
+    1520
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "shoulder_beam"
+    ]
+   }
+  },
+  {
+   "id": "stand_1",
+   "use": "stand",
+   "at": [
+    300,
+    330,
+    1113.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "shelf_1",
+   "use": "shelf",
+   "at": [
+    300,
+    330,
+    1369
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "stand_1"
+    ]
+   }
+  },
+  {
+   "id": "bank_1",
+   "use": "valve-bank-4",
+   "at": [
+    300,
+    330,
+    1488
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "shelf_1"
+    ]
+   }
+  },
+  {
+   "id": "console_1",
+   "use": "console",
+   "at": [
+    560,
+    330,
+    1448
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "shelf_1"
+    ]
+   }
+  },
+  {
+   "id": "stand_2",
+   "use": "stand",
+   "at": [
+    300,
+    -330,
+    1113.5
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "shelf_2",
+   "use": "shelf",
+   "at": [
+    300,
+    -330,
+    1369
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "stand_2"
+    ]
+   }
+  },
+  {
+   "id": "bank_2",
+   "use": "valve-bank-4",
+   "at": [
+    300,
+    -330,
+    1488
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "shelf_2"
+    ]
+   }
+  },
+  {
+   "id": "console_2",
+   "use": "console",
+   "at": [
+    560,
+    -330,
+    1448
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "shelf_2"
+    ]
+   }
+  },
+  {
+   "id": "bank_3",
+   "use": "valve-bank-4",
+   "at": [
+    560,
+    330,
+    977
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bank_4",
+   "use": "valve-bank-4",
+   "at": [
+    560,
+    -330,
+    977
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bank_5",
+   "use": "valve-bank-4",
+   "at": [
+    0,
+    -330,
+    977
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "arm_sleeve_l",
+   "use": "arm_sleeve",
+   "at": [
+    40,
+    820,
+    1540
+   ],
+   "link": "arm_l"
+  },
+  {
+   "id": "arm_tube_l",
+   "use": "arm_tube",
+   "at": [
+    40,
+    820,
+    1170
+   ],
+   "link": "arm_l"
+  },
+  {
+   "id": "arm_in_a_l",
+   "use": "arm_in",
+   "at": [
+    0,
+    791,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_sleeve_l",
+     "arm_tube_l"
+    ]
+   }
+  },
+  {
+   "id": "arm_in_b_l",
+   "use": "arm_in",
+   "at": [
+    0,
+    849,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_sleeve_l",
+     "arm_tube_l"
+    ]
+   }
+  },
+  {
+   "id": "arm_cheek_i_l",
+   "use": "arm_cheek",
+   "at": [
+    0,
+    760,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_tube_l"
+    ]
+   }
+  },
+  {
+   "id": "arm_cheek_o_l",
+   "use": "arm_cheek",
+   "at": [
+    0,
+    880,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_tube_l"
+    ]
+   }
+  },
+  {
+   "id": "pin_armtip_l",
+   "use": "pin25",
+   "at": [
+    146,
+    820,
+    1666
+   ],
+   "link": "arm_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_in_a_l",
+     "arm_in_b_l"
+    ]
+   }
+  },
+  {
+   "id": "pin_elbowbase_l",
+   "use": "pin25",
+   "at": [
+    -35,
+    820,
+    1485
+   ],
+   "link": "arm_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_in_a_l",
+     "arm_in_b_l"
+    ]
+   }
+  },
+  {
+   "id": "pin_elbow_l",
+   "use": "pin30",
+   "at": [
+    40,
+    820,
+    760
+   ],
+   "link": "arm_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_cheek_i_l",
+     "arm_cheek_o_l"
+    ]
+   }
+  },
+  {
+   "id": "ram_shoulder_l",
+   "use": "ram-50-300",
+   "at": [
+    -239.5,
+    820,
+    1685.5
+   ],
+   "rot": [
+    -177.104,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "ram_elbow_l",
+   "use": "ram-50-300",
+   "at": [
+    -95.5,
+    820,
+    1153.5
+   ],
+   "link": "arm_l",
+   "rot": [
+    -79.657,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "ram_wrist_l",
+   "use": "ram-50-300",
+   "at": [
+    554.55,
+    820,
+    915.7
+   ],
+   "link": "fore_l",
+   "rot": [
+    -179.953,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "stick_l",
+   "use": "stick-digger-1t7",
+   "at": [
+    40,
+    820,
+    760
+   ],
+   "link": "fore_l"
+  },
+  {
+   "id": "pin_elbowtip_l",
+   "use": "pin25_fork",
+   "at": [
+    -156,
+    820,
+    822
+   ],
+   "link": "fore_l",
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "stick_l"
+    ]
+   }
+  },
+  {
+   "id": "pin_wristbase_l",
+   "use": "pin25",
+   "at": [
+    190,
+    820,
+    916
+   ],
+   "link": "fore_l",
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "stick_l"
+    ]
+   }
+  },
+  {
+   "id": "tine_i",
+   "use": "tine",
+   "at": [
+    0,
+    754,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hand_l"
+  },
+  {
+   "id": "boss_tine_i",
+   "use": "boss_tine",
+   "at": [
+    919.1,
+    780,
+    915.4
+   ],
+   "link": "hand_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tine_i"
+    ]
+   }
+  },
+  {
+   "id": "tine_o",
+   "use": "tine",
+   "at": [
+    0,
+    886,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hand_l"
+  },
+  {
+   "id": "boss_tine_o",
+   "use": "boss_tine",
+   "at": [
+    919.1,
+    860,
+    915.4
+   ],
+   "link": "hand_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tine_o"
+    ]
+   }
+  },
+  {
+   "id": "tine_bar_b",
+   "use": "tine_bar",
+   "at": [
+    1065,
+    820,
+    775
+   ],
+   "link": "hand_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tine_i",
+     "tine_o"
+    ]
+   }
+  },
+  {
+   "id": "tine_bar_f",
+   "use": "tine_bar",
+   "at": [
+    1290,
+    820,
+    722
+   ],
+   "link": "hand_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tine_i",
+     "tine_o"
+    ]
+   }
+  },
+  {
+   "id": "pin_wrist_l",
+   "use": "pin30_wrist",
+   "at": [
+    900,
+    820,
+    760
+   ],
+   "link": "hand_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tine_i",
+     "tine_o"
+    ]
+   }
+  },
+  {
+   "id": "pin_wristtip_l",
+   "use": "pin25_wrist",
+   "at": [
+    919.1,
+    820,
+    915.4
+   ],
+   "link": "hand_l",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "tine_i",
+     "tine_o"
+    ]
+   }
+  },
+  {
+   "id": "arm_sleeve_r",
+   "use": "arm_sleeve",
+   "at": [
+    40,
+    -820,
+    1540
+   ],
+   "link": "arm_r"
+  },
+  {
+   "id": "arm_tube_r",
+   "use": "arm_tube",
+   "at": [
+    40,
+    -820,
+    1170
+   ],
+   "link": "arm_r"
+  },
+  {
+   "id": "arm_in_a_r",
+   "use": "arm_in",
+   "at": [
+    0,
+    -849,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_sleeve_r",
+     "arm_tube_r"
+    ]
+   }
+  },
+  {
+   "id": "arm_in_b_r",
+   "use": "arm_in",
+   "at": [
+    0,
+    -791,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_sleeve_r",
+     "arm_tube_r"
+    ]
+   }
+  },
+  {
+   "id": "arm_cheek_i_r",
+   "use": "arm_cheek",
+   "at": [
+    0,
+    -760,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_tube_r"
+    ]
+   }
+  },
+  {
+   "id": "arm_cheek_o_r",
+   "use": "arm_cheek",
+   "at": [
+    0,
+    -880,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "arm_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_tube_r"
+    ]
+   }
+  },
+  {
+   "id": "pin_armtip_r",
+   "use": "pin25",
+   "at": [
+    146,
+    -820,
+    1666
+   ],
+   "link": "arm_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_in_a_r",
+     "arm_in_b_r"
+    ]
+   }
+  },
+  {
+   "id": "pin_elbowbase_r",
+   "use": "pin25",
+   "at": [
+    -35,
+    -820,
+    1485
+   ],
+   "link": "arm_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_in_a_r",
+     "arm_in_b_r"
+    ]
+   }
+  },
+  {
+   "id": "pin_elbow_r",
+   "use": "pin30",
+   "at": [
+    40,
+    -820,
+    760
+   ],
+   "link": "arm_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "arm_cheek_i_r",
+     "arm_cheek_o_r"
+    ]
+   }
+  },
+  {
+   "id": "ram_shoulder_r",
+   "use": "ram-50-300",
+   "at": [
+    -239.5,
+    -820,
+    1685.5
+   ],
+   "rot": [
+    -177.104,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "ram_elbow_r",
+   "use": "ram-50-300",
+   "at": [
+    -95.5,
+    -820,
+    1153.5
+   ],
+   "link": "arm_r",
+   "rot": [
+    -79.657,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "ram_wrist_r",
+   "use": "ram-50-300",
+   "at": [
+    554.55,
+    -820,
+    915.7
+   ],
+   "link": "fore_r",
+   "rot": [
+    -179.953,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "stick_r",
+   "use": "stick-digger-1t7",
+   "at": [
+    40,
+    -820,
+    760
+   ],
+   "link": "fore_r"
+  },
+  {
+   "id": "pin_elbowtip_r",
+   "use": "pin25_fork",
+   "at": [
+    -156,
+    -820,
+    822
+   ],
+   "link": "fore_r",
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "stick_r"
+    ]
+   }
+  },
+  {
+   "id": "pin_wristbase_r",
+   "use": "pin25",
+   "at": [
+    190,
+    -820,
+    916
+   ],
+   "link": "fore_r",
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "stick_r"
+    ]
+   }
+  },
+  {
+   "id": "bucket_r",
+   "use": "bucket-300",
+   "at": [
+    900,
+    -820,
+    760
+   ],
+   "rot": [
+    0,
+    -99.69,
+    0
+   ],
+   "link": "hand_r"
+  },
+  {
+   "id": "pin_wrist_r",
+   "use": "pin30_wrist",
+   "at": [
+    900,
+    -820,
+    760
+   ],
+   "link": "hand_r",
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "bucket_r"
+    ]
+   }
+  },
+  {
+   "id": "bush_i_r",
+   "use": "bush_30",
+   "at": [
+    919.1,
+    -770,
+    915.4
+   ],
+   "link": "hand_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "bucket_r"
+    ]
+   }
+  },
+  {
+   "id": "bush_o_r",
+   "use": "bush_30",
+   "at": [
+    919.1,
+    -870,
+    915.4
+   ],
+   "link": "hand_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "bucket_r"
+    ]
+   }
+  },
+  {
+   "id": "pin_wristtip_r",
+   "use": "pin25_wrist",
+   "at": [
+    919.1,
+    -820,
+    915.4
+   ],
+   "link": "hand_r",
+   "fix": {
+    "type": "weld",
+    "to": [
+     "bush_i_r",
+     "bush_o_r"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "go_l": {
+   "type": "direct",
+   "from": "final_l",
+   "to": "sprocket_l"
+  },
+  "band_l": {
+   "type": "track",
+   "use": "track_l",
+   "to": "sprocket_l",
+   "by": [
+    "roller_l1",
+    "roller_l2",
+    "roller_l3",
+    "roller_l4",
+    "idler_l"
+   ]
+  },
+  "go_r": {
+   "type": "direct",
+   "from": "final_r",
+   "to": "sprocket_r"
+  },
+  "band_r": {
+   "type": "track",
+   "use": "track_r",
+   "to": "sprocket_r",
+   "by": [
+    "roller_r1",
+    "roller_r2",
+    "roller_r3",
+    "roller_r4",
+    "idler_r"
+   ]
+  },
+  "waist": {
+   "type": "gear",
+   "from": "slew",
+   "to": "hips",
+   "driver": "slew",
+   "driven": "ring"
+  },
+  "pto_1": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_1",
+   "driver": "gear_e",
+   "driven": "gear_1"
+  },
+  "pto_2": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_2",
+   "driver": "gear_e",
+   "driven": "gear_2"
+  },
+  "pto_3": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_3",
+   "driver": "gear_e",
+   "driven": "gear_3"
+  },
+  "pto_4": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_4",
+   "driver": "gear_e",
+   "driven": "gear_4"
+  },
+  "shoulder_l": {
+   "type": "ram",
+   "from": "ram_shoulder_l",
+   "to": "arm_l",
+   "base": [
+    -625,
+    820,
+    1705
+   ],
+   "tip": [
+    146,
+    820,
+    1666
+   ]
+  },
+  "elbow_l": {
+   "type": "ram",
+   "from": "ram_elbow_l",
+   "to": "fore_l",
+   "base": [
+    -35,
+    820,
+    1485
+   ],
+   "tip": [
+    -156,
+    820,
+    822
+   ]
+  },
+  "wrist_l": {
+   "type": "ram",
+   "from": "ram_wrist_l",
+   "to": "hand_l",
+   "base": [
+    190,
+    820,
+    916
+   ],
+   "tip": [
+    919.1,
+    820,
+    915.4
+   ]
+  },
+  "shoulder_r": {
+   "type": "ram",
+   "from": "ram_shoulder_r",
+   "to": "arm_r",
+   "base": [
+    -625,
+    -820,
+    1705
+   ],
+   "tip": [
+    146,
+    -820,
+    1666
+   ]
+  },
+  "elbow_r": {
+   "type": "ram",
+   "from": "ram_elbow_r",
+   "to": "fore_r",
+   "base": [
+    -35,
+    -820,
+    1485
+   ],
+   "tip": [
+    -156,
+    -820,
+    822
+   ]
+  },
+  "wrist_r": {
+   "type": "ram",
+   "from": "ram_wrist_r",
+   "to": "hand_r",
+   "base": [
+    190,
+    -820,
+    916
+   ],
+   "tip": [
+    919.1,
+    -820,
+    915.4
+   ]
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "bat.out",
+   "to": "kill.in",
+   "awg": "35mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "crank",
+   "from": "kill.out",
+   "to": "starter.leads",
+   "awg": "35mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "fan",
+   "from": "kill.out",
+   "to": "radiator.fan",
+   "awg": "14",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "small",
+   "from": "kill.out",
+   "to": "bec.in",
+   "awg": "18",
+   "ends": [
+    "crimp",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lamp_w",
+   "from": "kill.out",
+   "to": "lamp.in",
+   "awg": "18",
+   "ends": [
+    "crimp",
+    "crimp"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "five_a",
+   "from": "bec.out",
+   "to": "rx_a.power",
+   "awg": "22",
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "five_b",
+   "from": "bec.out",
+   "to": "rx_b.power",
+   "awg": "22",
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "pedal",
+   "from": "rx_a.ch1",
+   "to": "engine.throttle",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "petrol",
+   "from": "fuel.out",
+   "to": "engine.fuel",
+   "awg": "fuel-8",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "hot",
+   "from": "engine.water_out",
+   "to": "radiator.in",
+   "awg": "water-20",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "cold",
+   "from": "radiator.out",
+   "to": "engine.water_in",
+   "awg": "water-20",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_1",
+   "from": "oil.out",
+   "to": "pump_1.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_1_1",
+   "from": "pump_1.out",
+   "to": "bank_1.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_2",
+   "from": "oil.out",
+   "to": "pump_2.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_2_2",
+   "from": "pump_2.out",
+   "to": "bank_2.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_3",
+   "from": "oil.out",
+   "to": "pump_3.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_3_3",
+   "from": "pump_3.out",
+   "to": "bank_3.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_3_5",
+   "from": "pump_3.out",
+   "to": "bank_5.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_4",
+   "from": "oil.out",
+   "to": "pump_4.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_4_4",
+   "from": "pump_4.out",
+   "to": "bank_4.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "home_1",
+   "from": "bank_1.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_go_l",
+   "from": "rx_a.ch2",
+   "to": "bank_1.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "go_l_a",
+   "from": "bank_1.A1",
+   "to": "final_l.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "go_l_b",
+   "from": "bank_1.B1",
+   "to": "final_l.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "go_l_drain",
+   "from": "final_l.drain",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "home_2",
+   "from": "bank_2.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_go_r",
+   "from": "rx_a.ch3",
+   "to": "bank_2.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "go_r_a",
+   "from": "bank_2.A1",
+   "to": "final_r.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "go_r_b",
+   "from": "bank_2.B1",
+   "to": "final_r.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "go_r_drain",
+   "from": "final_r.drain",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "home_3",
+   "from": "bank_3.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_shoulder_l",
+   "from": "rx_a.ch4",
+   "to": "bank_3.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "shoulder_l_a",
+   "from": "bank_3.A1",
+   "to": "ram_shoulder_l.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "shoulder_l_b",
+   "from": "bank_3.B1",
+   "to": "ram_shoulder_l.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_elbow_l",
+   "from": "rx_a.ch5",
+   "to": "bank_3.s2",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "elbow_l_a",
+   "from": "bank_3.A2",
+   "to": "ram_elbow_l.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "elbow_l_b",
+   "from": "bank_3.B2",
+   "to": "ram_elbow_l.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_wrist_l",
+   "from": "rx_a.ch6",
+   "to": "bank_3.s3",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "wrist_l_a",
+   "from": "bank_3.A3",
+   "to": "ram_wrist_l.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "wrist_l_b",
+   "from": "bank_3.B3",
+   "to": "ram_wrist_l.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "home_4",
+   "from": "bank_4.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_shoulder_r",
+   "from": "rx_a.ch7",
+   "to": "bank_4.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "shoulder_r_a",
+   "from": "bank_4.A1",
+   "to": "ram_shoulder_r.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "shoulder_r_b",
+   "from": "bank_4.B1",
+   "to": "ram_shoulder_r.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_elbow_r",
+   "from": "rx_a.ch8",
+   "to": "bank_4.s2",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "elbow_r_a",
+   "from": "bank_4.A2",
+   "to": "ram_elbow_r.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "elbow_r_b",
+   "from": "bank_4.B2",
+   "to": "ram_elbow_r.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_wrist_r",
+   "from": "rx_a.ch9",
+   "to": "bank_4.s3",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "wrist_r_a",
+   "from": "bank_4.A3",
+   "to": "ram_wrist_r.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "wrist_r_b",
+   "from": "bank_4.B3",
+   "to": "ram_wrist_r.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "home_5",
+   "from": "bank_5.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_waist",
+   "from": "rx_a.ch10",
+   "to": "bank_5.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "waist_a",
+   "from": "bank_5.A1",
+   "to": "slew.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "waist_b",
+   "from": "bank_5.B1",
+   "to": "slew.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "waist_drain",
+   "from": "slew.drain",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "cab": {
+  "link": "frame",
+  "seat": [
+   245,
+   0,
+   1568
+  ],
+  "levers": {
+   "l": [
+    560,
+    330,
+    1523
+   ],
+   "r": [
+    560,
+    -330,
+    1523
+   ],
+   "long": 225
+  },
+  "pedals": [
+   600,
+   0,
+   875
+  ],
+  "gauges": [
+   690,
+   0,
+   1529
+  ],
+  "glass": {
+   "on": "door",
+   "at": [
+    839,
+    110,
+    1814
+   ],
+   "tilt": 16,
+   "outline": [
+    [
+     430,
+     -180
+    ],
+    [
+     -420,
+     -198
+    ],
+    [
+     -20,
+     175
+    ],
+    [
+     432,
+     205
+    ]
+   ]
+  },
+  "look": [
+   1,
+   0,
+   0
+  ],
+  "steps": [
+   1000,
+   200,
+   862
+  ],
+  "way": [
+   [
+    2300,
+    200,
+    200
+   ],
+   [
+    1900,
+    200,
+    372.4
+   ],
+   [
+    1500,
+    200,
+    717.1999999999999
+   ],
+   [
+    1100,
+    200,
+    1062
+   ],
+   [
+    960,
+    160,
+    1320
+   ],
+   [
+    620,
+    60,
+    1780
+   ]
+  ]
+ },
+ "driver": {
+  "mode": "code",
+  "front": 0,
+  "style": "hold",
+  "code": "function tick(me, foe, arena, t) { set('engine', 1); }"
+ }
+}

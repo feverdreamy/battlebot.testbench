@@ -1,0 +1,22 @@
+/* An invitation: one sentence beside the house. The lists of its words hang down into the free paper */
+.leaf.invite .words.side { height: calc(var(--room) - var(--edge) + 0.6rem); max-height: none; }
+.invite .sentence { font-size: 1.72rem; line-height: 1.52; }
+.invite .send { display: grid; justify-items: start; gap: 1rem; margin-top: 2rem; }
+.invite .send .button { min-width: 9rem; justify-content: center; }
+.invite .letter { display: grid; gap: 0.6rem; max-height: 17rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; padding: 0.8rem 0.4rem 0.8rem 0; border: solid var(--line-2); border-width: var(--hair) 0; user-select: text; overflow-wrap: anywhere; font-size: var(--t0); }
+.invite .wrong { color: var(--red); }
+.invite .out .one { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.8rem; padding: 0.6rem 0; border-bottom: var(--hair) solid var(--line); }
+.invite .out b { font-weight: 500; font-size: var(--t2); }
+.invite .out small { display: block; font-size: var(--t0); color: var(--ink-2); }
+.invite .sure { display: flex; gap: 1.2rem; }
+.narrow .invite .sentence { font-size: 1.4rem; }
+/* what they build for: the same named rules as on the page of the four sections */
+.invite .builds { margin-top: 1.7rem; padding-top: 1.1rem; border-top: var(--hair) solid var(--line-2); }
+.invite .builds h2 { display: flex; align-items: center; gap: 0.6rem; font-size: var(--t2); }
+.invite .builds h2 .link { margin-left: auto; font-size: var(--t1); font-weight: 400; white-space: nowrap; }
+.leaf.invite .builds .rules { grid-auto-flow: row dense; grid-template-columns: 1fr 1fr; justify-content: stretch; gap: 0.9rem 1.2rem; border: 0; padding-top: 0.9rem; }
+.leaf.invite .rule .sentence { font-size: 1.2rem; line-height: 1.3; }
+:root:not(.narrow) .leaf.invite .rule.broad { grid-column: span 2; }
+.narrow .invite .builds .rules { grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr)); }
+.narrow .invite .builds { margin-top: 1.1rem; }
+.narrow .invite .send { margin-top: 1.4rem; }

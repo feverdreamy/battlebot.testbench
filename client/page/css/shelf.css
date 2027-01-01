@@ -1,0 +1,11 @@
+/* The pen that goes round a place on the shelves, and the shelves as a drawing until the rooms are there */
+.bays { position: fixed; left: 0; top: 0; overflow: visible; }
+.leaf > .bays.over-room { pointer-events: none; }
+.bays .bay { pointer-events: all; cursor: pointer; }
+.bays rect { fill: transparent; }
+.bays path { fill: none; stroke: var(--ink); stroke-width: var(--thick); stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; transition: stroke-dashoffset 0.12s; pointer-events: none; }
+.bays .on path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.42s cubic-bezier(0.4, 0, 0.3, 1); }
+.bays .way { stroke-width: var(--medium); }
+.bays circle { fill: var(--ink); opacity: 0; }
+.bays .on circle { opacity: 1; transition: opacity 0.1s 0.34s; }
+.calm .bays path { transition: none; }

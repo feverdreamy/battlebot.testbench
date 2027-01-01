@@ -1,0 +1,44 @@
+/* The result. The words fill the sheet from its edge to the rim of the window; when the sheet is pulled they go with it */
+.result .report { left: calc(var(--rest, 0px) + var(--edge) * 1.2); right: var(--edge); top: var(--edge); bottom: calc(var(--strip) + var(--edge) * 0.8); max-height: none; padding: 0; overflow: visible; display: flex; flex-direction: column; gap: 1.3rem; transform: translateX(max(0px, calc(var(--left, 0px) - var(--rest, 0px)))); }
+.result.alone .report, .result.waits .report { transform: none; }
+.result .report > * { margin: 0; }
+.result .reason { font-size: var(--t3); line-height: 1.35; max-width: 34em; text-wrap: balance; }
+.result .spoken:empty { display: none; }
+/* side by side: under each other they took the room of the drawing */
+.result .last-words { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; align-items: start; }
+/* the drawing has all the room that is left */
+.result .wreck { flex: 1 1 0; display: grid; grid-template: minmax(0, 1fr) / 1.15fr 1fr; gap: 2rem; min-height: 0; }          /* the drawing's place does not grow with a list that is still too long */
+/* the drawing of the evening stands on the sheet now, and the box can be seen again (client/show/finish.js paints both anew in every picture) */
+body:has(.leaf.result) #arena .night-blue { opacity: 0 !important; transition: opacity 0.7s ease-out; }
+body:has(.leaf.result) #arena .night-drawing, body:has(.leaf.result) #arena .night-words { visibility: hidden; }
+.result .body { margin-top: 3.4rem; min-height: 0; }
+.result .broke { align-self: center; }
+.result .broke .pencil li span { font-weight: 500; }
+.result .broke .pencil small { font-weight: 400; }
+.result .other { margin-top: 0.9rem; color: var(--ink-2); }
+.result .beside { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0.35rem 2rem; font-size: var(--t2); align-items: baseline; border-top: var(--hair) solid var(--line-2); padding-top: 0.9rem; }
+.result .beside .whose { display: flex; align-items: center; gap: 0.6rem; }
+.result .beside .what { color: var(--ink-2); font-size: var(--t1); }
+.result .beside b { font-weight: 500; }
+.result .then { display: grid; gap: 0.7rem; }
+.result .then > p { display: flex; align-items: center; gap: 0.5rem; }
+.result .stands { font-size: var(--t2); margin-left: 0.8rem; }
+.result .caption { position: absolute; left: var(--edge); bottom: calc(var(--strip) + var(--edge) * 0.7); font-size: var(--t2); }
+/* nothing to tell yet */
+.result .few { left: var(--edge); top: var(--edge); }
+/* the box is open, but this is a page again: the strip stays. (Shared note: app.away should be able to leave it) */
+body.away:has(.leaf.result) #strip { display: flex; background: var(--blue); box-shadow: 0 calc(var(--hair) * -1) 0 var(--line-2); }
+.narrow body.away:has(.leaf.result) #strip { display: grid; }
+body.away:has(.leaf.result) #ink { pointer-events: none; }
+
+.short .result .report { gap: 0.95rem; }
+/* on a phone: the reason and what one can do, under the box */
+.narrow .result .report { display: block; left: calc(var(--edge) - 0.6rem); right: calc(var(--edge) - 0.6rem); top: calc(max(0px, var(--top, 0px)) + 1.9rem); bottom: var(--strip); overflow-y: auto; transform: none; scrollbar-width: none; padding: 0.6rem 0.6rem 1.5rem; }
+.narrow .result .report > * + * { margin-top: 1.1rem; }
+.narrow .result .reason { font-size: var(--t2); }
+.narrow .result .wreck { display: block; }
+.narrow .result .last-words { grid-template-columns: 1fr; gap: 0.7rem; }
+.narrow .result .body { display: none; }
+.narrow .result .then { margin-top: 1.4rem; }
+.narrow .result .stands { margin-left: 0; }
+.narrow .result .beside { grid-template-columns: 1fr 1fr 1fr; gap: 0.35rem 1rem; }

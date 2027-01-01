@@ -1,0 +1,9109 @@
+{
+ "format": 1,
+ "name": "Knock Off",
+ "class": "mech-large",
+ "about": "Two tonnes on four legs that sprawl like a beast, and over its back a crane with a wrecking ball for a tail. The pilot sits in the snout behind three bars and hears it go past overhead.",
+ "paint": {
+  "base": "#f2b21b",
+  "accent": "#2b2f35",
+  "trim": "#c9ccc6"
+ },
+ "cab": {
+  "glass": {
+   "on": "pane"
+  },
+  "steps": [
+   430,
+   760,
+   560
+  ],
+  "way": [
+   [
+    430,
+    1000,
+    750
+   ],
+   [
+    430,
+    640,
+    1020
+   ],
+   [
+    430,
+    300,
+    1160
+   ]
+  ],
+  "stack": [
+   -458,
+   -700,
+   687
+  ]
+ },
+ "driver": {
+  "mode": "code",
+  "front": 0,
+  "style": "hold",
+  "words": "// Four legs, twelve valves, and a tail that throws a ball. The legs and the tail are worked in one loop, sixty times a second, so it can strike while it walks.\n// ---- legs: every foot is told where to be under the deck, and its three valves are opened until it is there. m and degrees, from the drawing\nconst R = Math.PI / 180, LEG = [['L', 'fl', 1, 1], ['R', 'fr', 1, -1], ['3', 'bl', -1, 1], ['4', 'br', -1, -1]], HIP = [0.165, 0.47], KNEE = [0.594, 0.83], FOOT = [0.772, 0.056], OUT = 30;\nconst L1 = Math.hypot(KNEE[0] - HIP[0], KNEE[1] - HIP[1]), L2 = Math.hypot(FOOT[0] - KNEE[0], FOOT[1] - KNEE[1]), A0 = 40, S0 = Math.atan2(FOOT[1] - KNEE[1], FOOT[0] - KNEE[0]) / R, KX = 0.8, KY = 0.45, FX = FOOT[0] * Math.sin(OUT * R), FY = FOOT[0] * Math.cos(OUT * R);\n// A valve that stays open against something that does not give chokes the engine as well: after a quarter of a second it is shut for a moment\nconst held = {};\nfunction valve(id, v, now) {\n  const h = held[id] ??= { q: now, n: 0, off: 0 };\n  if (h.off > 0) { h.off--; v = 0; } else if (Math.abs(v) > 0.3 && Math.abs(now - h.q) < 0.15) { if (++h.n > 15) { h.n = 0; h.off = 10; } } else h.n = 0;\n  h.q = now; run(id, v);\n}\nconst last = {}, TOP = [250, -107, 218];                                                    // degrees a second at a full valve; plus is: towards its end of the machine, knee up, foot out\nfunction foot(k, [dx, dy, dz]) {\n  const [n, id, e, s] = LEG[k], x = FX * e + dx, y = FY * s + dy, r = Math.hypot(x, y), yaw = Math.atan2(x * e, y * s) / R - OUT;\n  const u = r - HIP[0], w = FOOT[1] + dz - HIP[1], d = Math.min(L1 + L2 - 0.005, Math.hypot(u, w)), up = Math.atan2(w, u) / R + Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)) / R;\n  const shin = Math.atan2(w - L1 * Math.sin(up * R), u - L1 * Math.cos(up * R)) / R, goal = [clamp(yaw, -36, 36), clamp(up - A0, -25, 25), clamp(shin - up - (S0 - A0), -23, 31)];\n  const h = me.joints['hip' + n], now = [-e * (h?.[2] ?? 0), h?.[1] ?? 0, me.joints['knee' + n] ?? 0], was = last[k] ?? goal; last[k] = goal;\n  // A valve that is only a little open sends the rest of what the pumps give over the relief, at full pressure, and that chokes the engine. So what is near enough and not on its way is shut\n  for (let j = 0; j < 3; j++) { const way = goal[j] - was[j], miss = goal[j] - now[j]; valve(['yaw_', 'lift_', 'knee_'][j] + id, Math.abs(way) < 0.02 && Math.abs(miss) < 2.5 ? 0 : clamp((way * 60 + miss / 0.09) / TOP[j], -1, 1), now[j]); }\n}\nconst rest = () => LEG.forEach(([, id]) => ['yaw_', 'lift_', 'knee_'].forEach((n) => run(n + id, null)));\nlet phase = 0; const at = [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];                    // where each foot is from its place under the machine\n// One tick of a trot: the two feet across from each other go together. m/s forwards and to the left, and radians a second to the left\nfunction trot(vx, vy, turn, { T = 0.8, duty = 0.6, lift = 0.1 } = {}) {\n  phase = (phase + 1 / 60 / T) % 1;\n  LEG.forEach(([, , e, s], k) => {\n    const p = (phase + (e * s > 0 ? 0 : 0.5)) % 1, X = (KX + FX) * e, Y = (KY + FY) * s, v = [vx - turn * Y, vy + turn * X], c = at[k], half = (duty * T) / 2;\n    if (p < duty) { c[0] -= v[0] / 60; c[1] -= v[1] / 60; c[2] *= 0.6; }                    // on the floor: it goes back as fast as the machine goes on\n    else { const u = (p - duty) / (1 - duty), much = Math.min(1, 1.6 / 60 / Math.max(1 / 60, (1 - u) * (1 - duty) * T)); c[0] += (v[0] * half - c[0]) * much; c[1] += (v[1] * half - c[1]) * much; c[2] = lift * Math.sin(Math.PI * Math.min(1, u * 1.05)); }\n    foot(k, c);\n  });\n}\nconst go = [0, 0, 0];\nfunction legs(vx, vy, turn) {                                                               // no jerks, and it stands still on all four when there is nothing to walk for\n  [vx, vy, turn].forEach((v, i) => { go[i] += clamp(v - go[i], -0.05, 0.05); });\n  if (Math.hypot(...go) < 0.04 && at.every((c) => Math.hypot(c[0], c[1]) < 0.08)) at.forEach((c, k) => { c[2] *= 0.7; foot(k, c); }); else trot(...go);\n}\n\n// ---- tail: the tower turns under its own motor, all the way round, so it need not look at whom it hits\nconst wrap = (a) => ((((a + 180) % 360) + 360) % 360) - 180, waist = () => me.joints.shoulderR?.[2] ?? 0, boom = () => me.joints.shoulderR?.[0] ?? 0, stick = () => me.joints.elbowR ?? 0;\n// To an angle, and there the valve is shut until it is far off again\nconst shut = {}, to1 = (name, off, gain, enough, again, now) => { shut[name] = Math.abs(off) < (shut[name] ? again : enough); valve(name, shut[name] ? 0 : clamp(off * gain, -1, 1), now); return shut[name]; };\n// Not against its stop at 194: a boom that slams into that jerks the tower round, and the teeth of the slewing motor go (four trials, each a second after a blow)\nconst BACK = 179, tall = () => foe.chest[2] > 1.6;\nconst CALLS = ['Mind your head!', 'Swinging!', 'Here comes the ball!', 'Knock knock.'];\nlet state = 'cock', since = time, blows = 0, turning = false, was = null, comes = 0;\nrun('engine', 1);                                                                          // full gas: the balance lets it idle when it has no step of its own to do\nawait wait(0.1);\nwhile (left == null || left > 0.05) {\n  if (me.down) { rest(); for (const n of ['boom', 'stick', 'waist']) run(n, null); await wait(0.3); continue; }\n  const d = me.distanceTo('foe.chest'), a = me.angleTo('foe.chest'), t = time - since, off = wrap(a - waist()), e = d - (tall() ? 2.5 : 2.9);\n  // A blow takes most of a second, so what counts is where they will be then\n  comes += (clamp(((was ?? d) - d) * 60, -2, 2) - comes) * 0.15; was = d; const soon = e - clamp(comes, 0, 1.4) * 0.7;\n  // Up to where the ball comes down on them. The tail looks after the rest: the legs only turn when they are far round\n  // A tower that has lost its teeth swings free. Its weight hangs behind the ring, so a step to the side turns it, as a hand under a broom does\n  const lame = me.broken?.includes('waist') ?? false;\n  turning = Math.abs(a) > (turning ? 10 : lame ? 15 : 28);\n  // Four legs in a trot drink all the oil there is, and a boom gets none of it. So first the tail is wound up, then it goes on\n  const winds = state === 'cock' && t < 2.5 && !(shut.boom && shut.stick);\n  if (winds) legs(0, 0, 0);\n  else legs(Math.abs(e) < 0.15 || Math.abs(a) > 60 ? 0 : clamp(e * 1.4, -0.45, 0.6), lame && state === 'cock' ? clamp(off * 0.03, -0.4, 0.4) : 0, turning ? clamp(a * 0.025, -0.5, 0.5) : 0);\n  if (state === 'cock') {\n    // Boom back, stick folded, tower towards them\n    const aimed = to1('waist', -off, 0.035, 3, 6, waist()), up = to1('boom', BACK - boom(), 0.045, 4, 7, boom()), folded = to1('stick', 6 - stick(), 0.1, 6, 12, stick());\n    if ((aimed || (lame && Math.abs(off) < 14)) && ((up && folded) || (t > 4 && boom() > 165)) && soon < 0.35) { state = 'strike'; since = time; if (blows++ % 4 === 0) say(CALLS[Math.floor(time / 9) % CALLS.length]); }\n  } else {\n    // The boom is thrown forwards, and a moment later the stick after it, like a whip. The tower stands locked: the ball goes over the middle, and there it would swing aside\n    run('waist', 0); run('boom', boom() > 128 ? -1 : 0); run('stick', t < (e < -0.4 ? 0.34 : 0.12) || stick() > 88 ? 0 : 1);\n    if (t > 1.0) { state = 'cock'; since = time; }\n  }\n  await wait(0.01);\n}\n",
+  "code": "function tick(me, foe, arena, t) { set('engine', 1); }"
+ },
+ "materials": {},
+ "parts": {
+  "king_sleeve": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      100,
+      24.85,
+      292
+     ],
+     "axis": "z"
+    }
+   ],
+   "note": "The leg turns about the kingpin on it."
+  },
+  "pin50_king": {
+   "make": "shaft",
+   "d": 50,
+   "length": 350,
+   "material": "steel-4340"
+  },
+  "shoulder": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return hull(circle(56).move(165, 470), poly([[50, 330], [50, 640], [150, 640], [200, 420]])).add(poly([[50, 300], [120, 300], [170, 380], [150, 640], [146, 1365], [118, 1395], [66, 1395], [50, 1379]])).sub(hull(circle(20).move(100, 760), circle(20).move(100, 900)), hull(circle(20).move(98, 1010), circle(20).move(98, 1180)))",
+   "colour": "base",
+   "note": "Two of them hold the thigh below and the ram that carries the machine above."
+  },
+  "spine": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return rect(127, 809)",
+   "colour": "accent"
+  },
+  "spine_top": {
+   "material": "ar500",
+   "thickness": 10,
+   "code": "return rect(150, 190, {r: 16}).sub(slot(70, 20))",
+   "colour": "accent"
+  },
+  "hip_shelf": {
+   "material": "steel-s355",
+   "thickness": 14,
+   "code": "return hull(circle(64), rect(40, 128).move(95, 0)).sub(circle(50.15))"
+  },
+  "yaw_lever": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(62), circle(26).move(0, 130)).sub(circle(50.15))",
+   "colour": "accent",
+   "note": "The ram that turns the leg pulls at it."
+  },
+  "boss_12": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      56,
+      15,
+      43
+     ],
+     "axis": "y"
+    }
+   ],
+   "note": "Fills the way from the cheek to the eye of the ram, so that the pin does not bend."
+  },
+  "hip_sleeve": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      100,
+      24.85,
+      126
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "pin50": {
+   "make": "shaft",
+   "d": 50,
+   "length": 160,
+   "material": "steel-4340"
+  },
+  "pin40": {
+   "make": "shaft",
+   "d": 40,
+   "length": 146,
+   "material": "steel-4340"
+  },
+  "pin25": {
+   "make": "shaft",
+   "d": 25,
+   "length": 78,
+   "material": "steel-4340"
+  },
+  "pin25_long": {
+   "make": "shaft",
+   "d": 25,
+   "length": 160,
+   "material": "steel-4340"
+  },
+  "thigh_in": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(60).move(165, 470), circle(30).move(248.51, 386.03)).add(poly([[138.07, 502.1], [291.28, 630.65], [345.14, 566.46], [191.93, 437.9]])).sub(circle(50.15).move(165, 470))",
+   "colour": "accent"
+  },
+  "thigh_tube": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      8,
+      290
+     ],
+     "axis": "x"
+    }
+   ],
+   "colour": "base"
+  },
+  "thigh_lug": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(28).move(339.53, 728.72), poly([[305.22, 652.93], [420.13, 749.35], [416.27, 753.94], [301.36, 657.53]]))",
+   "colour": "accent"
+  },
+  "thigh_cheek": {
+   "material": "steel-s355",
+   "thickness": 20,
+   "code": "return hull(poly([[384.4, 714.14], [443.53, 643.67], [518.88, 701.67], [454.6, 778.27]]), circle(52).move(593.98, 829.96))",
+   "colour": "accent"
+  },
+  "knee_sleeve": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      90,
+      24.85,
+      96
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "shank_in": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(52).move(593.98, 829.96), circle(30).move(602.85, 657.56)).add(hull(circle(30).move(602.85, 657.56), poly([[589.31, 654.45], [603.88, 591.1], [646.66, 600.94], [632.09, 664.29]])), poly([[636.77, 839.8], [710.74, 518.2], [625.17, 498.52], [551.2, 820.12]])).sub(circle(45.15).move(593.98, 829.96))",
+   "colour": "accent"
+  },
+  "shank_tube": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      6,
+      500
+     ],
+     "axis": "x"
+    }
+   ],
+   "colour": "base"
+  },
+  "hoof_plate": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return circle(62)",
+   "colour": "trim"
+  },
+  "hoof": {
+   "material": "rubber",
+   "thickness": 88,
+   "code": "return circle(58)",
+   "note": "Without it steel stands on concrete, and slips."
+  },
+  "greave": {
+   "material": "ar500",
+   "thickness": 8,
+   "code": "return poly([[-250, -52], [-250, 52], [-190, 72], [60, 72], [150, 58], [186, 46], [186, -46], [150, -58], [60, -72], [-190, -72]]).sub(hull(circle(12).move(-120, -34), circle(12).move(-120, 34)), hull(circle(12).move(-60, -34), circle(12).move(-60, 34)))",
+   "colour": "base",
+   "note": "Keeps teeth away from the shin."
+  },
+  "greave_stay": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      120,
+      60,
+      34
+     ]
+    }
+   ]
+  },
+  "knee_horn": {
+   "material": "ar500",
+   "thickness": 16,
+   "code": "return poly([[-70, 0], [60, 0], [40, 30], [-4, 58], [-46, 118], [-58, 44]])",
+   "colour": "accent",
+   "note": "Whoever drops on a knee drops on this."
+  },
+  "knee_cap": {
+   "material": "ar500",
+   "thickness": 10,
+   "code": "return rect(150, 128, {r: 10})",
+   "colour": "accent"
+  },
+  "deck": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return poly([[1002.6, 340], [890, 356], [842, 468], [822, 490], [794, 496], [600, 472], [440, 700], [-560, 700], [-600, 472], [-794, 496], [-822, 490], [-842, 468], [-890, 356], [-960, 392], [-1085, 392], [-1085, -392], [-960, -392], [-890, -356], [-842, -468], [-822, -490], [-794, -496], [-600, -472], [-560, -700], [440, -700], [600, -472], [794, -496], [822, -490], [842, -468], [890, -356], [1002.6, -340]]).sub(circle(118).move(-150, 0), circle(66).move(-150,284), rect(230, 300, {r: 40}).move(-740, -20), rect(56, 420, {r: 20}).move(112, 0))",
+   "note": "Everything stands on it, and the four kingpins go through it."
+  },
+  "king_ring": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return circle(47).sub(circle(24.9))"
+  },
+  "sole": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return poly([[605, 424], [735, 505], [800, 514], [850, 492], [872, 440], [872, 340], [872, -340], [872, -440], [850, -492], [800, -514], [735, -505], [605, -424]]).sub(rect(120, 300, {r: 30}).move(760, 210), rect(120, 300, {r: 30}).move(760, -210))",
+   "note": "Holds the lower ends of the kingpins, and is what it lies on when it lies down."
+  },
+  "bulk": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return poly([[-424, 271], [424, 271], [424, 594], [-424, 594]]).sub(rect(210, 150, {r: 40}).move(240, 440), rect(210, 150, {r: 40}).move(-240, 440))"
+  },
+  "side": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return poly([[-594.8, 340], [-594.8, 594], [594.8, 594], [594.8, 340], [520, 300], [-520, 300]]).sub(rect(130, 130, {r: 40}).move(-440, 440), rect(130, 130, {r: 40}).move(-220, 440), rect(130, 130, {r: 40}).move(0, 440), rect(130, 130, {r: 40}).move(220, 440), rect(130, 130, {r: 40}).move(440, 440))",
+   "colour": "accent"
+  },
+  "keel": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return poly([[605, 283], [872, 283], [872, 594], [605, 594]])"
+  },
+  "yaw_ear": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(32).move(653, 46), poly([[605.2, 5.2], [720, 5.2], [720, 8], [605.2, 60]]))"
+  },
+  "breast": {
+   "material": "ar500",
+   "thickness": 12,
+   "code": "return poly([[-352, 243], [352, 243], [352, 594], [-352, 594]]).sub(hull(circle(16).move(-240, 430), circle(16).move(-120, 430)), hull(circle(16).move(120, 430), circle(16).move(240, 430)), hull(circle(16).move(-240, 480), circle(16).move(-120, 480)), hull(circle(16).move(120, 480), circle(16).move(240, 480)))",
+   "colour": "accent"
+  },
+  "rib": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      60,
+      60,
+      4,
+      262
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "slew_seat": {
+   "material": "steel-s355",
+   "thickness": 18,
+   "code": "return circle(118).sub(circle(66))"
+  },
+  "table": {
+   "material": "steel-s355",
+   "thickness": 20,
+   "code": "return circle(240).sub(circle(90))",
+   "colour": "accent",
+   "note": "The ring hangs on it. The hoses of the tail go through the middle."
+  },
+  "tower": {
+   "material": "steel-s355",
+   "thickness": 14,
+   "code": "return hull(circle(66).move(-250, 1400), poly([[-340, 676.3], [-120, 676.3], [-120, 706.3], [-340, 706.3]])).add(hull(circle(44).move(66, 850), poly([[-140, 676.3], [50, 676.3], [50, 684.3], [-140, 684.3]]), circle(40).move(-190, 1010))).sub(hull(circle(26).move(-262, 860), circle(26).move(-256, 1000)), hull(circle(20).move(-254, 1100), circle(20).move(-252, 1200)))",
+   "colour": "base",
+   "note": "Two of them carry the boom."
+  },
+  "tower_web": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return rect(133.4, 560)",
+   "colour": "accent"
+  },
+  "tower_foot": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return poly([[0, 0], [90, 0], [90, 14], [14, 130], [0, 130]])"
+  },
+  "boss_16": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      56,
+      15,
+      45.6
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "pin50_boom": {
+   "make": "shaft",
+   "d": 50,
+   "length": 164,
+   "material": "steel-4340"
+  },
+  "pin25_boom": {
+   "make": "shaft",
+   "d": 25,
+   "length": 162,
+   "material": "steel-4340"
+  },
+  "pin40_boom": {
+   "make": "shaft",
+   "d": 40,
+   "length": 164,
+   "material": "steel-4340"
+  },
+  "boom_sleeve": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      100,
+      24.85,
+      128
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "boom_in": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(60).move(-250, 1400), circle(30).move(-96.79, 1528.56)).add(poly([[-298.85, 1422.78], [-142.48, 1758.11], [-44.78, 1712.55], [-201.15, 1377.22]])).sub(circle(50.15).move(-250, 1400))",
+   "colour": "accent"
+  },
+  "boom_tube": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      120,
+      120,
+      6,
+      1130
+     ],
+     "axis": "x"
+    }
+   ],
+   "colour": "base"
+  },
+  "boom_lug": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(28).move(4.18, 2255.52), poly([[8.36, 2096.02], [75.98, 2241.03], [70.54, 2243.57], [2.92, 2098.56]]))",
+   "colour": "accent"
+  },
+  "boom_cheek": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(poly([[218.47, 2527.67], [312.72, 2483.72], [381.85, 2622.51], [280.35, 2669.84]]), circle(50).move(383.93, 2759.46))",
+   "colour": "accent"
+  },
+  "boom_strap": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return rect(420, 90, {r: 20})",
+   "colour": "accent"
+  },
+  "stick_sleeve": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      100,
+      29.85,
+      116
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "stick_in": {
+   "material": "steel-s355",
+   "thickness": 16,
+   "code": "return hull(circle(58).move(383.93, 2759.46), circle(30).move(394.39, 2959.19)).add(hull(circle(40).move(394.39, 2959.19), poly([[511.24, 2748.53], [619.99, 2697.82], [582.89, 2618.25], [474.13, 2668.96]])), poly([[402.48, 2799.25], [765, 2630.2], [727.9, 2550.63], [365.37, 2719.67]])).sub(circle(50.15).move(383.93, 2759.46))",
+   "colour": "accent"
+  },
+  "stick_tube": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      6,
+      1060
+     ],
+     "axis": "x"
+    }
+   ],
+   "colour": "base"
+  },
+  "ball": {
+   "material": "steel-s355",
+   "code": "return sphere(155).sub(box(60, 400, 400).move(-158, 0, 0)).sub(box(130, 100.6, 100.6).move(-104.8, 0, 0))",
+   "colour": "#3b3f45",
+   "note": "A hundred and fourteen kilos of steel. All the rest of the machine is there to throw it."
+  },
+  "ball_collar": {
+   "material": "steel-s355",
+   "thickness": 14,
+   "code": "return circle(92).sub(rect(100.6, 100.6))",
+   "colour": "accent"
+  },
+  "back_wall": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return rect(860, 956.6).move(0, 1078.5).sub(hull(circle(40).move(-150, 1400), circle(40).move(150, 1400)), circle(60).move(-330, 670), circle(60).move(330, 670))",
+   "colour": "base",
+   "note": "Between the tail and the back of the pilot, with a slit to look back through."
+  },
+  "post_front": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      4,
+      586.4
+     ],
+     "axis": "z"
+    }
+   ],
+   "colour": "accent"
+  },
+  "post_back": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      4,
+      944
+     ],
+     "axis": "z"
+    }
+   ],
+   "colour": "accent"
+  },
+  "brow": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      4,
+      640
+     ],
+     "axis": "y"
+    }
+   ],
+   "colour": "accent"
+  },
+  "roof": {
+   "material": "ar500",
+   "thickness": 6,
+   "code": "return poly([[140.5, -430], [140.5, 430], [700, 430], [1030, 336], [1070, 250], [1070, -250], [1030, -336], [700, -430]]).sub(hull(circle(16).move(420, -200), circle(16).move(600, -200)), hull(circle(16).move(420, 0), circle(16).move(600, 0)), hull(circle(16).move(420, 200), circle(16).move(600, 200)))",
+   "colour": "base",
+   "note": "A ball that comes back comes down on this and not on a head."
+  },
+  "roof_rail": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      4,
+      500
+     ],
+     "axis": "x"
+    }
+   ],
+   "colour": "accent"
+  },
+  "chin": {
+   "material": "ar500",
+   "thickness": 14,
+   "code": "return poly([[-330, 540], [330, 540], [348, 640], [348, 800], [300, 930], [-300, 930], [-348, 800], [-348, 640]]).sub(hull(circle(14).move(-90, 850), circle(14).move(90, 850)), hull(circle(14).move(-90, 810), circle(14).move(90, 810)))",
+   "colour": "base",
+   "note": "In front of the knees of the pilot. Carries the horns."
+  },
+  "jaw": {
+   "material": "ar500",
+   "thickness": 20,
+   "code": "return poly([[0, 540], [70, 530], [190, 590], [262, 720], [270, 814], [222, 740], [140, 674], [70, 666], [0, 720]]).sub(hull(circle(12).move(70, 600), circle(12).move(120, 616)))",
+   "colour": "trim",
+   "note": "Horns. They go under what stands in front."
+  },
+  "cheek_low": {
+   "material": "ar500",
+   "thickness": 8,
+   "code": "return poly([[166, 600], [610, 600], [610, 850], [560, 930], [166, 930]]).sub(hull(circle(16).move(330, 720), circle(16).move(330, 830)), hull(circle(16).move(400, 720), circle(16).move(400, 830)), hull(circle(16).move(470, 720), circle(16).move(470, 830)))",
+   "colour": "base",
+   "note": "In front of the valves."
+  },
+  "bar_v": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "tube",
+     "size": [
+      26,
+      5,
+      586.4
+     ],
+     "axis": "z"
+    }
+   ],
+   "colour": "trim"
+  },
+  "pane": {
+   "material": "pc",
+   "thickness": 10,
+   "code": "return rect(600, 560, {r: 24})",
+   "note": "The window of the pilot. Lets light through, not teeth."
+  },
+  "chin_lip": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      46,
+      30,
+      4,
+      660
+     ],
+     "axis": "y"
+    }
+   ],
+   "colour": "accent"
+  },
+  "seat_side": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return poly([[110, 600], [430, 600], [430, 946], [110, 946]]).sub(rect(220, 230, {r: 60}).move(270, 770))",
+   "note": "Carries the seat over the oil tank."
+  },
+  "seat_pan": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return rect(360, 400, {r: 24})",
+   "colour": "trim"
+  },
+  "stand": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      100,
+      100,
+      4,
+      266
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "shelf": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return rect(454, 170, {r: 10}).move(67, 0)",
+   "note": "A valve bank is bolted to it: with its levers it is the arm rest of the pilot."
+  },
+  "console": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      70,
+      60,
+      3,
+      145
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "lever_seat": {
+   "material": "steel-s355",
+   "thickness": 6,
+   "code": "return rect(96, 76, {r: 8})"
+  },
+  "pedal_box": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return rect(200, 250, {r: 10})",
+   "note": "Both pedals on it."
+  },
+  "pedal_leg": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      60,
+      60,
+      4,
+      322.5
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "dash": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return rect(90, 500, {r: 12})",
+   "colour": "trim"
+  },
+  "dash_leg": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      30,
+      30,
+      3,
+      344
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "leg": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      50,
+      50,
+      5,
+      176
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "pad": {
+   "material": "steel-s355",
+   "thickness": 10,
+   "code": "return rect(60, 70, {r: 4})"
+  },
+  "bell_ring": {
+   "material": "steel-s355",
+   "thickness": 24,
+   "code": "return rect(352, 414, {r: 40}).move(0, -31).sub(circle(40), circle(69).move(27.05, 92.11), circle(69).move(-92.11, 27.05), circle(69).move(-27.05, -92.11), circle(69).move(92.11, -27.05), circle(34).move(113.9, 58), rect(200, 46, {r: 18}).move(0, -193))",
+   "note": "Room for five gears between the engine and the plate of the pumps."
+  },
+  "pump_plate": {
+   "material": "steel-s355",
+   "thickness": 12,
+   "code": "return poly([[-170, -238], [170, -238], [170, 150], [150, 170], [-150, 170], [-170, 150]]).sub(circle(21).move(27.05, 92.11), circle(21).move(-92.11, 27.05), circle(21).move(-27.05, -92.11), circle(21).move(92.11, -27.05))",
+   "note": "Carries the engine by its bell on one side and four pumps on the other."
+  },
+  "gusset": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return poly([[0, 0], [70, 0], [70, 12], [0, 170]])"
+  },
+  "rad_foot": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      60,
+      30,
+      190
+     ]
+    }
+   ]
+  },
+  "gear_42": {
+   "make": "gear",
+   "module": 2,
+   "teeth": 66,
+   "w": 16,
+   "bore": 20,
+   "key": true,
+   "material": "steel-4130"
+  },
+  "gear_e": {
+   "make": "gear",
+   "module": 2,
+   "teeth": 30,
+   "w": 16,
+   "bore": 45,
+   "key": true,
+   "material": "steel-4130"
+  },
+  "fuel_gate": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return poly([[-686, 600], [-686, 1071.7], [-674, 1083.7], [-438, 1083.7], [-426, 1071.7], [-426, 600], [-452, 600], [-452, 1055.7], [-660, 1055.7], [-660, 600]])",
+   "colour": "accent",
+   "note": "Two of them clamp the tank to the deck."
+  },
+  "bat_gate": {
+   "material": "steel-s355",
+   "thickness": 8,
+   "code": "return poly([[-543, 600], [-543, 794.2], [-531, 806.2], [-329, 806.2], [-317, 794.2], [-317, 600], [-339, 600], [-339, 784.2], [-521, 784.2], [-521, 600]])",
+   "colour": "accent",
+   "note": "Clamped down on the case, between the caps: a battery that comes off takes the spark with it."
+  },
+  "bank_foot": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      60,
+      60,
+      4,
+      100
+     ],
+     "axis": "y"
+    }
+   ]
+  },
+  "flank": {
+   "material": "ar500",
+   "thickness": 8,
+   "code": "return poly([[-560, 540], [420, 540], [470, 640], [420, 850], [-520, 850], [-600, 660]]).sub(hull(circle(18).move(-440, 750), circle(18).move(-400, 660)), hull(circle(18).move(-300, 750), circle(18).move(-260, 660)), hull(circle(18).move(-160, 750), circle(18).move(-120, 660)), hull(circle(18).move(-20, 750), circle(18).move(20, 660)), hull(circle(18).move(120, 750), circle(18).move(160, 660)), hull(circle(18).move(260, 750), circle(18).move(300, 660)))",
+   "colour": "base",
+   "note": "In front of petrol and valves."
+  },
+  "flank_foot": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "block",
+     "size": [
+      60,
+      21.6,
+      80
+     ]
+    }
+   ]
+  },
+  "flank_r": {
+   "material": "ar500",
+   "thickness": 8,
+   "code": "return poly([[-560, 540], [420, 540], [470, 640], [420, 850], [-520, 850], [-600, 660]]).sub(circle(44).move(-458, 687), hull(circle(18).move(-300, 750), circle(18).move(-260, 660)), hull(circle(18).move(-160, 750), circle(18).move(-120, 660)), hull(circle(18).move(-20, 750), circle(18).move(20, 660)), hull(circle(18).move(120, 750), circle(18).move(160, 660)), hull(circle(18).move(260, 750), circle(18).move(300, 660)))",
+   "colour": "base",
+   "note": "The exhaust looks out of it."
+  },
+  "bay_side": {
+   "material": "ar500",
+   "thickness": 5,
+   "code": "return poly([[-1080, 600.2], [-556, 600.2], [-556, 1020], [-640, 1145], [-1080, 1145]]).sub(hull(circle(14).move(-1010, 770), circle(14).move(-980, 1000)), hull(circle(14).move(-936, 770), circle(14).move(-906, 1000)), hull(circle(14).move(-862, 770), circle(14).move(-832, 1000)), hull(circle(14).move(-788, 770), circle(14).move(-758, 1000)), hull(circle(14).move(-714, 770), circle(14).move(-684, 1000)), hull(circle(14).move(-640, 770), circle(14).move(-610, 1000)))",
+   "colour": "base"
+  },
+  "bay_post": {
+   "material": "steel-s355",
+   "steps": [
+    {
+     "do": "stock",
+     "shape": "box-tube",
+     "size": [
+      40,
+      40,
+      4,
+      490
+     ],
+     "axis": "z"
+    }
+   ]
+  },
+  "grille": {
+   "material": "steel-s355",
+   "thickness": 5,
+   "code": "return poly([[-352, 670], [352, 670], [352, 1145], [-352, 1145]]).sub(hull(circle(13).move(-300, 740), circle(13).move(-40, 740)), hull(circle(13).move(40, 740), circle(13).move(300, 740)), hull(circle(13).move(-300, 798), circle(13).move(-40, 798)), hull(circle(13).move(40, 798), circle(13).move(300, 798)), hull(circle(13).move(-300, 856), circle(13).move(-40, 856)), hull(circle(13).move(40, 856), circle(13).move(300, 856)), hull(circle(13).move(-300, 914), circle(13).move(-40, 914)), hull(circle(13).move(40, 914), circle(13).move(300, 914)), hull(circle(13).move(-300, 972), circle(13).move(-40, 972)), hull(circle(13).move(40, 972), circle(13).move(300, 972)), hull(circle(13).move(-300, 1030), circle(13).move(-40, 1030)), hull(circle(13).move(40, 1030), circle(13).move(300, 1030)), hull(circle(13).move(-300, 1088), circle(13).move(-40, 1088)), hull(circle(13).move(40, 1088), circle(13).move(300, 1088)))",
+   "colour": "accent",
+   "note": "Air for the radiator."
+  }
+ },
+ "links": {
+  "hip_fl": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    800,
+    450,
+    436
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "limits": [
+    -37,
+    37
+   ],
+   "note": "Turns the leg round, as a digger turns its jib."
+  },
+  "thigh_fl": {
+   "on": "hip_fl",
+   "type": "hinge",
+   "at": [
+    882.5,
+    592.89,
+    470
+   ],
+   "axis": [
+    -0.866025,
+    0.5,
+    0
+   ],
+   "limits": [
+    -26,
+    26
+   ],
+   "note": "Minus lifts the knee."
+  },
+  "shank_fl": {
+   "on": "thigh_fl",
+   "type": "hinge",
+   "at": [
+    1096.99,
+    964.41,
+    829.96
+   ],
+   "axis": [
+    -0.866025,
+    0.5,
+    0
+   ],
+   "limits": [
+    -32,
+    24
+   ],
+   "note": "Minus lets the foot out."
+  },
+  "hip_fr": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    800,
+    -450,
+    436
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -37,
+    37
+   ],
+   "note": "Turns the leg round, as a digger turns its jib."
+  },
+  "thigh_fr": {
+   "on": "hip_fr",
+   "type": "hinge",
+   "at": [
+    882.5,
+    -592.89,
+    470
+   ],
+   "axis": [
+    0.866025,
+    0.5,
+    0
+   ],
+   "limits": [
+    -26,
+    26
+   ],
+   "note": "Minus lifts the knee."
+  },
+  "shank_fr": {
+   "on": "thigh_fr",
+   "type": "hinge",
+   "at": [
+    1096.99,
+    -964.41,
+    829.96
+   ],
+   "axis": [
+    0.866025,
+    0.5,
+    0
+   ],
+   "limits": [
+    -32,
+    24
+   ],
+   "note": "Minus lets the foot out."
+  },
+  "hip_bl": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -800,
+    450,
+    436
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -37,
+    37
+   ],
+   "note": "Turns the leg round, as a digger turns its jib."
+  },
+  "thigh_bl": {
+   "on": "hip_bl",
+   "type": "hinge",
+   "at": [
+    -882.5,
+    592.89,
+    470
+   ],
+   "axis": [
+    -0.866025,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -26,
+    26
+   ],
+   "note": "Minus lifts the knee."
+  },
+  "shank_bl": {
+   "on": "thigh_bl",
+   "type": "hinge",
+   "at": [
+    -1096.99,
+    964.41,
+    829.96
+   ],
+   "axis": [
+    -0.866025,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -32,
+    24
+   ],
+   "note": "Minus lets the foot out."
+  },
+  "hip_br": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -800,
+    -450,
+    436
+   ],
+   "axis": [
+    0,
+    0,
+    -1
+   ],
+   "limits": [
+    -37,
+    37
+   ],
+   "note": "Turns the leg round, as a digger turns its jib."
+  },
+  "thigh_br": {
+   "on": "hip_br",
+   "type": "hinge",
+   "at": [
+    -882.5,
+    -592.89,
+    470
+   ],
+   "axis": [
+    0.866025,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -26,
+    26
+   ],
+   "note": "Minus lifts the knee."
+  },
+  "shank_br": {
+   "on": "thigh_br",
+   "type": "hinge",
+   "at": [
+    -1096.99,
+    -964.41,
+    829.96
+   ],
+   "axis": [
+    0.866025,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -32,
+    24
+   ],
+   "note": "Minus lets the foot out."
+  },
+  "mast": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -150,
+    0,
+    628
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": null,
+   "note": "The slewing ring of a digger, hung upside down over the deck: the tail goes all the way round."
+  },
+  "boom": {
+   "on": "mast",
+   "type": "hinge",
+   "at": [
+    -250,
+    0,
+    1400
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -39,
+    33
+   ],
+   "note": "Plus is forwards and down."
+  },
+  "stick": {
+   "on": "boom",
+   "type": "hinge",
+   "at": [
+    383.9273926110492,
+    0,
+    2759.461680554975
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -94,
+    5
+   ],
+   "note": "Plus swings the ball down, minus lays it back."
+  }
+ },
+ "items": [
+  {
+   "id": "pin_king_fl",
+   "use": "pin50_king",
+   "at": [
+    800,
+    450,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "king_ring_fl",
+     "sole_f"
+    ]
+   }
+  },
+  {
+   "id": "king_sleeve_fl",
+   "use": "king_sleeve",
+   "at": [
+    800,
+    450,
+    436
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl"
+  },
+  {
+   "id": "shoulder_a_fl",
+   "use": "shoulder",
+   "at": [
+    860.62,
+    415,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_fl",
+     "hip_shelf_u_fl",
+     "spine_fl"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_b_fl",
+   "use": "shoulder",
+   "at": [
+    739.38,
+    485,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_fl",
+     "hip_shelf_u_fl",
+     "spine_fl"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_u_fl",
+   "use": "hip_shelf",
+   "at": [
+    800,
+    450,
+    312
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fl"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_o_fl",
+   "use": "hip_shelf",
+   "at": [
+    800,
+    450,
+    568
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fl"
+    ]
+   }
+  },
+  {
+   "id": "spine_fl",
+   "use": "spine",
+   "at": [
+    827.1,
+    496.94,
+    980
+   ],
+   "rot": [
+    90,
+    0,
+    150
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fl",
+     "hip_shelf_o_fl"
+    ]
+   }
+  },
+  {
+   "id": "spine_top_fl",
+   "use": "spine_top",
+   "at": [
+    846,
+    529.67,
+    1400
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fl",
+     "shoulder_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_a_fl",
+   "use": "yaw_lever",
+   "at": [
+    800,
+    450,
+    407
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fl"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_b_fl",
+   "use": "yaw_lever",
+   "at": [
+    800,
+    450,
+    465
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fl"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawtip_fl",
+   "use": "pin25",
+   "at": [
+    687,
+    515,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_lever_a_fl",
+     "yaw_lever_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawbase_fl",
+   "use": "pin25",
+   "at": [
+    653,
+    46,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_ear_a_fl",
+     "yaw_ear_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_a_fl",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    407
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_f",
+     "bulk_f"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_b_fl",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    465
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_f",
+     "bulk_f"
+    ]
+   }
+  },
+  {
+   "id": "ram_yaw_fl",
+   "use": "ram-50-160",
+   "at": [
+    670,
+    280.5,
+    436
+   ],
+   "rot": [
+    4.146,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "pin_hip_fl",
+   "use": "pin50",
+   "at": [
+    882.5,
+    592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fl",
+     "shoulder_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "pin_liftbase_fl",
+   "use": "pin25_long",
+   "at": [
+    846,
+    529.67,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fl",
+     "shoulder_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_a_fl",
+   "use": "boss_12",
+   "at": [
+    882.63,
+    508.52,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fl"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_b_fl",
+   "use": "boss_12",
+   "at": [
+    809.37,
+    550.82,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "hip_sleeve_fl",
+   "use": "hip_sleeve",
+   "at": [
+    882.5,
+    592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "thigh_fl"
+  },
+  {
+   "id": "thigh_tube_fl",
+   "use": "thigh_tube",
+   "at": [
+    972.51,
+    748.8,
+    621.06
+   ],
+   "rot": [
+    0,
+    -40,
+    60
+   ],
+   "link": "thigh_fl"
+  },
+  {
+   "id": "thigh_in_a_fl",
+   "use": "thigh_in",
+   "at": [
+    825.11,
+    435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_fl",
+     "thigh_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_a_fl",
+   "use": "thigh_lug",
+   "at": [
+    825.11,
+    435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_in_b_fl",
+   "use": "thigh_in",
+   "at": [
+    774.89,
+    464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_fl",
+     "thigh_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_b_fl",
+   "use": "thigh_lug",
+   "at": [
+    774.89,
+    464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_a_fl",
+   "use": "thigh_cheek",
+   "at": [
+    851.96,
+    420,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_b_fl",
+   "use": "thigh_cheek",
+   "at": [
+    748.04,
+    480,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "knee_cap_fl",
+   "use": "knee_cap",
+   "at": [
+    1076.69,
+    929.25,
+    870.56
+   ],
+   "rot": [
+    0,
+    -40,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_fl",
+     "thigh_cheek_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "knee_horn_fl",
+   "use": "knee_horn",
+   "at": [
+    1075.02,
+    926.35,
+    874.55
+   ],
+   "rot": [
+    90,
+    -40,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_cap_fl"
+    ]
+   }
+  },
+  {
+   "id": "pin_knee_fl",
+   "use": "pin40",
+   "at": [
+    1096.99,
+    964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_fl",
+     "thigh_cheek_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "pin_lifttip_fl",
+   "use": "pin25",
+   "at": [
+    969.77,
+    744.04,
+    728.72
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_lug_a_fl",
+     "thigh_lug_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneebase_fl",
+   "use": "pin25",
+   "at": [
+    924.25,
+    665.22,
+    386.03
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_in_a_fl",
+     "thigh_in_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "knee_sleeve_fl",
+   "use": "knee_sleeve",
+   "at": [
+    1096.99,
+    964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "shank_fl"
+  },
+  {
+   "id": "shank_tube_fl",
+   "use": "shank_tube",
+   "at": [
+    1151.03,
+    1058.01,
+    360.06
+   ],
+   "rot": [
+    0,
+    77.047,
+    60
+   ],
+   "link": "shank_fl"
+  },
+  {
+   "id": "shank_in_a_fl",
+   "use": "shank_in",
+   "at": [
+    825.11,
+    435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "shank_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_fl",
+     "shank_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "shank_in_b_fl",
+   "use": "shank_in",
+   "at": [
+    774.89,
+    464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    60
+   ],
+   "link": "shank_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_fl",
+     "shank_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneetip_fl",
+   "use": "pin25",
+   "at": [
+    1101.43,
+    972.09,
+    657.56
+   ],
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "link": "shank_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_in_a_fl",
+     "shank_in_b_fl"
+    ]
+   }
+  },
+  {
+   "id": "hoof_plate_fl",
+   "use": "hoof_plate",
+   "at": [
+    1179.95,
+    1108.09,
+    108.63
+   ],
+   "rot": [
+    180,
+    12.953,
+    -120
+   ],
+   "link": "shank_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "hoof_fl",
+   "use": "hoof",
+   "at": [
+    1185.78,
+    1118.18,
+    57.95
+   ],
+   "rot": [
+    180,
+    12.953,
+    -120
+   ],
+   "link": "shank_fl",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "hoof_plate_fl"
+    ]
+   }
+  },
+  {
+   "id": "greave_stay_fl",
+   "use": "greave_stay",
+   "at": [
+    1183.68,
+    1114.55,
+    375.08
+   ],
+   "rot": [
+    0,
+    77.047,
+    60
+   ],
+   "link": "shank_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_fl"
+    ]
+   }
+  },
+  {
+   "id": "greave_fl",
+   "use": "greave",
+   "at": [
+    1193.96,
+    1132.36,
+    379.81
+   ],
+   "rot": [
+    0,
+    77.047,
+    60
+   ],
+   "link": "shank_fl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "greave_stay_fl"
+    ]
+   }
+  },
+  {
+   "id": "ram_lift_fl",
+   "use": "ram-50-300",
+   "at": [
+    907.88,
+    636.86,
+    1045.36
+   ],
+   "rot": [
+    -111.349,
+    0,
+    150
+   ],
+   "link": "hip_fl",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "ram_knee_fl",
+   "use": "ram-50-160",
+   "at": [
+    1012.84,
+    818.65,
+    521.8
+   ],
+   "rot": [
+    142.538,
+    0,
+    150
+   ],
+   "link": "thigh_fl",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "pin_king_fr",
+   "use": "pin50_king",
+   "at": [
+    800,
+    -450,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "king_ring_fr",
+     "sole_f"
+    ]
+   }
+  },
+  {
+   "id": "king_sleeve_fr",
+   "use": "king_sleeve",
+   "at": [
+    800,
+    -450,
+    436
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr"
+  },
+  {
+   "id": "shoulder_a_fr",
+   "use": "shoulder",
+   "at": [
+    739.38,
+    -485,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_fr",
+     "hip_shelf_u_fr",
+     "spine_fr"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_b_fr",
+   "use": "shoulder",
+   "at": [
+    860.62,
+    -415,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_fr",
+     "hip_shelf_u_fr",
+     "spine_fr"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_u_fr",
+   "use": "hip_shelf",
+   "at": [
+    800,
+    -450,
+    312
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fr"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_o_fr",
+   "use": "hip_shelf",
+   "at": [
+    800,
+    -450,
+    568
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fr"
+    ]
+   }
+  },
+  {
+   "id": "spine_fr",
+   "use": "spine",
+   "at": [
+    827.1,
+    -496.94,
+    980
+   ],
+   "rot": [
+    90,
+    0,
+    30
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fr",
+     "hip_shelf_o_fr"
+    ]
+   }
+  },
+  {
+   "id": "spine_top_fr",
+   "use": "spine_top",
+   "at": [
+    846,
+    -529.67,
+    1400
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fr",
+     "shoulder_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_a_fr",
+   "use": "yaw_lever",
+   "at": [
+    800,
+    -450,
+    407
+   ],
+   "rot": [
+    180,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fr"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_b_fr",
+   "use": "yaw_lever",
+   "at": [
+    800,
+    -450,
+    465
+   ],
+   "rot": [
+    180,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_fr"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawtip_fr",
+   "use": "pin25",
+   "at": [
+    687,
+    -515,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_lever_a_fr",
+     "yaw_lever_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawbase_fr",
+   "use": "pin25",
+   "at": [
+    653,
+    -46,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_ear_a_fr",
+     "yaw_ear_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_a_fr",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    407
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_f",
+     "bulk_f"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_b_fr",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    465
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_f",
+     "bulk_f"
+    ]
+   }
+  },
+  {
+   "id": "ram_yaw_fr",
+   "use": "ram-50-160",
+   "at": [
+    670,
+    -280.5,
+    436
+   ],
+   "rot": [
+    -175.854,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "pin_hip_fr",
+   "use": "pin50",
+   "at": [
+    882.5,
+    -592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fr",
+     "shoulder_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "pin_liftbase_fr",
+   "use": "pin25_long",
+   "at": [
+    846,
+    -529.67,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fr",
+     "shoulder_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_a_fr",
+   "use": "boss_12",
+   "at": [
+    809.37,
+    -550.82,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_fr"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_b_fr",
+   "use": "boss_12",
+   "at": [
+    882.63,
+    -508.52,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "hip_sleeve_fr",
+   "use": "hip_sleeve",
+   "at": [
+    882.5,
+    -592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "thigh_fr"
+  },
+  {
+   "id": "thigh_tube_fr",
+   "use": "thigh_tube",
+   "at": [
+    972.51,
+    -748.8,
+    621.06
+   ],
+   "rot": [
+    0,
+    -40,
+    -60
+   ],
+   "link": "thigh_fr"
+  },
+  {
+   "id": "thigh_in_a_fr",
+   "use": "thigh_in",
+   "at": [
+    774.89,
+    -464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_fr",
+     "thigh_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_a_fr",
+   "use": "thigh_lug",
+   "at": [
+    774.89,
+    -464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "thigh_in_b_fr",
+   "use": "thigh_in",
+   "at": [
+    825.11,
+    -435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_fr",
+     "thigh_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_b_fr",
+   "use": "thigh_lug",
+   "at": [
+    825.11,
+    -435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_a_fr",
+   "use": "thigh_cheek",
+   "at": [
+    748.04,
+    -480,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_b_fr",
+   "use": "thigh_cheek",
+   "at": [
+    851.96,
+    -420,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "knee_cap_fr",
+   "use": "knee_cap",
+   "at": [
+    1076.69,
+    -929.25,
+    870.56
+   ],
+   "rot": [
+    0,
+    -40,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_fr",
+     "thigh_cheek_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "knee_horn_fr",
+   "use": "knee_horn",
+   "at": [
+    1075.02,
+    -926.35,
+    874.55
+   ],
+   "rot": [
+    90,
+    -40,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_cap_fr"
+    ]
+   }
+  },
+  {
+   "id": "pin_knee_fr",
+   "use": "pin40",
+   "at": [
+    1096.99,
+    -964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_fr",
+     "thigh_cheek_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "pin_lifttip_fr",
+   "use": "pin25",
+   "at": [
+    969.77,
+    -744.04,
+    728.72
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_lug_a_fr",
+     "thigh_lug_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneebase_fr",
+   "use": "pin25",
+   "at": [
+    924.25,
+    -665.22,
+    386.03
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_in_a_fr",
+     "thigh_in_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "knee_sleeve_fr",
+   "use": "knee_sleeve",
+   "at": [
+    1096.99,
+    -964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "shank_fr"
+  },
+  {
+   "id": "shank_tube_fr",
+   "use": "shank_tube",
+   "at": [
+    1151.03,
+    -1058.01,
+    360.06
+   ],
+   "rot": [
+    0,
+    77.047,
+    -60
+   ],
+   "link": "shank_fr"
+  },
+  {
+   "id": "shank_in_a_fr",
+   "use": "shank_in",
+   "at": [
+    774.89,
+    -464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "shank_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_fr",
+     "shank_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "shank_in_b_fr",
+   "use": "shank_in",
+   "at": [
+    825.11,
+    -435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -60
+   ],
+   "link": "shank_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_fr",
+     "shank_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneetip_fr",
+   "use": "pin25",
+   "at": [
+    1101.43,
+    -972.09,
+    657.56
+   ],
+   "rot": [
+    0,
+    0,
+    -60
+   ],
+   "link": "shank_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_in_a_fr",
+     "shank_in_b_fr"
+    ]
+   }
+  },
+  {
+   "id": "hoof_plate_fr",
+   "use": "hoof_plate",
+   "at": [
+    1179.95,
+    -1108.09,
+    108.63
+   ],
+   "rot": [
+    180,
+    12.953,
+    120
+   ],
+   "link": "shank_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "hoof_fr",
+   "use": "hoof",
+   "at": [
+    1185.78,
+    -1118.18,
+    57.95
+   ],
+   "rot": [
+    180,
+    12.953,
+    120
+   ],
+   "link": "shank_fr",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "hoof_plate_fr"
+    ]
+   }
+  },
+  {
+   "id": "greave_stay_fr",
+   "use": "greave_stay",
+   "at": [
+    1183.68,
+    -1114.55,
+    375.08
+   ],
+   "rot": [
+    0,
+    77.047,
+    -60
+   ],
+   "link": "shank_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_fr"
+    ]
+   }
+  },
+  {
+   "id": "greave_fr",
+   "use": "greave",
+   "at": [
+    1193.96,
+    -1132.36,
+    379.81
+   ],
+   "rot": [
+    0,
+    77.047,
+    -60
+   ],
+   "link": "shank_fr",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "greave_stay_fr"
+    ]
+   }
+  },
+  {
+   "id": "ram_lift_fr",
+   "use": "ram-50-300",
+   "at": [
+    907.88,
+    -636.86,
+    1045.36
+   ],
+   "rot": [
+    -111.349,
+    0,
+    30
+   ],
+   "link": "hip_fr",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "ram_knee_fr",
+   "use": "ram-50-160",
+   "at": [
+    1012.84,
+    -818.65,
+    521.8
+   ],
+   "rot": [
+    142.538,
+    0,
+    30
+   ],
+   "link": "thigh_fr",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "pin_king_bl",
+   "use": "pin50_king",
+   "at": [
+    -800,
+    450,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "king_ring_bl",
+     "sole_b"
+    ]
+   }
+  },
+  {
+   "id": "king_sleeve_bl",
+   "use": "king_sleeve",
+   "at": [
+    -800,
+    450,
+    436
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl"
+  },
+  {
+   "id": "shoulder_a_bl",
+   "use": "shoulder",
+   "at": [
+    -739.38,
+    485,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_bl",
+     "hip_shelf_u_bl",
+     "spine_bl"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_b_bl",
+   "use": "shoulder",
+   "at": [
+    -860.62,
+    415,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_bl",
+     "hip_shelf_u_bl",
+     "spine_bl"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_u_bl",
+   "use": "hip_shelf",
+   "at": [
+    -800,
+    450,
+    312
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_bl"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_o_bl",
+   "use": "hip_shelf",
+   "at": [
+    -800,
+    450,
+    568
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_bl"
+    ]
+   }
+  },
+  {
+   "id": "spine_bl",
+   "use": "spine",
+   "at": [
+    -827.1,
+    496.94,
+    980
+   ],
+   "rot": [
+    90,
+    0,
+    -150
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_bl",
+     "hip_shelf_o_bl"
+    ]
+   }
+  },
+  {
+   "id": "spine_top_bl",
+   "use": "spine_top",
+   "at": [
+    -846,
+    529.67,
+    1400
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_bl",
+     "shoulder_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_a_bl",
+   "use": "yaw_lever",
+   "at": [
+    -800,
+    450,
+    407
+   ],
+   "rot": [
+    180,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_bl"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_b_bl",
+   "use": "yaw_lever",
+   "at": [
+    -800,
+    450,
+    465
+   ],
+   "rot": [
+    180,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_bl"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawtip_bl",
+   "use": "pin25",
+   "at": [
+    -687,
+    515,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_lever_a_bl",
+     "yaw_lever_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawbase_bl",
+   "use": "pin25",
+   "at": [
+    -653,
+    46,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_ear_a_bl",
+     "yaw_ear_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_a_bl",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    407
+   ],
+   "rot": [
+    180,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_b",
+     "bulk_b"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_b_bl",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    465
+   ],
+   "rot": [
+    180,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_b",
+     "bulk_b"
+    ]
+   }
+  },
+  {
+   "id": "ram_yaw_bl",
+   "use": "ram-50-160",
+   "at": [
+    -670,
+    280.5,
+    436
+   ],
+   "rot": [
+    4.146,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "pin_hip_bl",
+   "use": "pin50",
+   "at": [
+    -882.5,
+    592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_bl",
+     "shoulder_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "pin_liftbase_bl",
+   "use": "pin25_long",
+   "at": [
+    -846,
+    529.67,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_bl",
+     "shoulder_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_a_bl",
+   "use": "boss_12",
+   "at": [
+    -809.37,
+    550.82,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_bl"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_b_bl",
+   "use": "boss_12",
+   "at": [
+    -882.63,
+    508.52,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "hip_sleeve_bl",
+   "use": "hip_sleeve",
+   "at": [
+    -882.5,
+    592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "thigh_bl"
+  },
+  {
+   "id": "thigh_tube_bl",
+   "use": "thigh_tube",
+   "at": [
+    -972.51,
+    748.8,
+    621.06
+   ],
+   "rot": [
+    0,
+    -40,
+    120
+   ],
+   "link": "thigh_bl"
+  },
+  {
+   "id": "thigh_in_a_bl",
+   "use": "thigh_in",
+   "at": [
+    -774.89,
+    464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_bl",
+     "thigh_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_a_bl",
+   "use": "thigh_lug",
+   "at": [
+    -774.89,
+    464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_in_b_bl",
+   "use": "thigh_in",
+   "at": [
+    -825.11,
+    435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_bl",
+     "thigh_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_b_bl",
+   "use": "thigh_lug",
+   "at": [
+    -825.11,
+    435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_a_bl",
+   "use": "thigh_cheek",
+   "at": [
+    -748.04,
+    480,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_b_bl",
+   "use": "thigh_cheek",
+   "at": [
+    -851.96,
+    420,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "knee_cap_bl",
+   "use": "knee_cap",
+   "at": [
+    -1076.69,
+    929.25,
+    870.56
+   ],
+   "rot": [
+    0,
+    -40,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_bl",
+     "thigh_cheek_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "knee_horn_bl",
+   "use": "knee_horn",
+   "at": [
+    -1075.02,
+    926.35,
+    874.55
+   ],
+   "rot": [
+    90,
+    -40,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_cap_bl"
+    ]
+   }
+  },
+  {
+   "id": "pin_knee_bl",
+   "use": "pin40",
+   "at": [
+    -1096.99,
+    964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_bl",
+     "thigh_cheek_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "pin_lifttip_bl",
+   "use": "pin25",
+   "at": [
+    -969.77,
+    744.04,
+    728.72
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_lug_a_bl",
+     "thigh_lug_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneebase_bl",
+   "use": "pin25",
+   "at": [
+    -924.25,
+    665.22,
+    386.03
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_in_a_bl",
+     "thigh_in_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "knee_sleeve_bl",
+   "use": "knee_sleeve",
+   "at": [
+    -1096.99,
+    964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "shank_bl"
+  },
+  {
+   "id": "shank_tube_bl",
+   "use": "shank_tube",
+   "at": [
+    -1151.03,
+    1058.01,
+    360.06
+   ],
+   "rot": [
+    0,
+    77.047,
+    120
+   ],
+   "link": "shank_bl"
+  },
+  {
+   "id": "shank_in_a_bl",
+   "use": "shank_in",
+   "at": [
+    -774.89,
+    464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "shank_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_bl",
+     "shank_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "shank_in_b_bl",
+   "use": "shank_in",
+   "at": [
+    -825.11,
+    435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    120
+   ],
+   "link": "shank_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_bl",
+     "shank_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneetip_bl",
+   "use": "pin25",
+   "at": [
+    -1101.43,
+    972.09,
+    657.56
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "link": "shank_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_in_a_bl",
+     "shank_in_b_bl"
+    ]
+   }
+  },
+  {
+   "id": "hoof_plate_bl",
+   "use": "hoof_plate",
+   "at": [
+    -1179.95,
+    1108.09,
+    108.63
+   ],
+   "rot": [
+    180,
+    12.953,
+    -60
+   ],
+   "link": "shank_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "hoof_bl",
+   "use": "hoof",
+   "at": [
+    -1185.78,
+    1118.18,
+    57.95
+   ],
+   "rot": [
+    180,
+    12.953,
+    -60
+   ],
+   "link": "shank_bl",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "hoof_plate_bl"
+    ]
+   }
+  },
+  {
+   "id": "greave_stay_bl",
+   "use": "greave_stay",
+   "at": [
+    -1183.68,
+    1114.55,
+    375.08
+   ],
+   "rot": [
+    0,
+    77.047,
+    120
+   ],
+   "link": "shank_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_bl"
+    ]
+   }
+  },
+  {
+   "id": "greave_bl",
+   "use": "greave",
+   "at": [
+    -1193.96,
+    1132.36,
+    379.81
+   ],
+   "rot": [
+    0,
+    77.047,
+    120
+   ],
+   "link": "shank_bl",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "greave_stay_bl"
+    ]
+   }
+  },
+  {
+   "id": "ram_lift_bl",
+   "use": "ram-50-300",
+   "at": [
+    -907.88,
+    636.86,
+    1045.36
+   ],
+   "rot": [
+    -111.349,
+    0,
+    -150
+   ],
+   "link": "hip_bl",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "ram_knee_bl",
+   "use": "ram-50-160",
+   "at": [
+    -1012.84,
+    818.65,
+    521.8
+   ],
+   "rot": [
+    142.538,
+    0,
+    -150
+   ],
+   "link": "thigh_bl",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "pin_king_br",
+   "use": "pin50_king",
+   "at": [
+    -800,
+    -450,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "king_ring_br",
+     "sole_b"
+    ]
+   }
+  },
+  {
+   "id": "king_sleeve_br",
+   "use": "king_sleeve",
+   "at": [
+    -800,
+    -450,
+    436
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br"
+  },
+  {
+   "id": "shoulder_a_br",
+   "use": "shoulder",
+   "at": [
+    -860.62,
+    -415,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_br",
+     "hip_shelf_u_br",
+     "spine_br"
+    ]
+   }
+  },
+  {
+   "id": "shoulder_b_br",
+   "use": "shoulder",
+   "at": [
+    -739.38,
+    -485,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_shelf_o_br",
+     "hip_shelf_u_br",
+     "spine_br"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_u_br",
+   "use": "hip_shelf",
+   "at": [
+    -800,
+    -450,
+    312
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_br"
+    ]
+   }
+  },
+  {
+   "id": "hip_shelf_o_br",
+   "use": "hip_shelf",
+   "at": [
+    -800,
+    -450,
+    568
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_br"
+    ]
+   }
+  },
+  {
+   "id": "spine_br",
+   "use": "spine",
+   "at": [
+    -827.1,
+    -496.94,
+    980
+   ],
+   "rot": [
+    90,
+    0,
+    -30
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_br",
+     "hip_shelf_o_br"
+    ]
+   }
+  },
+  {
+   "id": "spine_top_br",
+   "use": "spine_top",
+   "at": [
+    -846,
+    -529.67,
+    1400
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_br",
+     "shoulder_b_br"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_a_br",
+   "use": "yaw_lever",
+   "at": [
+    -800,
+    -450,
+    407
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_br"
+    ]
+   }
+  },
+  {
+   "id": "yaw_lever_b_br",
+   "use": "yaw_lever",
+   "at": [
+    -800,
+    -450,
+    465
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "king_sleeve_br"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawtip_br",
+   "use": "pin25",
+   "at": [
+    -687,
+    -515,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_lever_a_br",
+     "yaw_lever_b_br"
+    ]
+   }
+  },
+  {
+   "id": "pin_yawbase_br",
+   "use": "pin25",
+   "at": [
+    -653,
+    -46,
+    436
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "yaw_ear_a_br",
+     "yaw_ear_b_br"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_a_br",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    407
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_b",
+     "bulk_b"
+    ]
+   }
+  },
+  {
+   "id": "yaw_ear_b_br",
+   "use": "yaw_ear",
+   "at": [
+    0,
+    0,
+    465
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "keel_b",
+     "bulk_b"
+    ]
+   }
+  },
+  {
+   "id": "ram_yaw_br",
+   "use": "ram-50-160",
+   "at": [
+    -670,
+    -280.5,
+    436
+   ],
+   "rot": [
+    -175.854,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "pin_hip_br",
+   "use": "pin50",
+   "at": [
+    -882.5,
+    -592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_br",
+     "shoulder_b_br"
+    ]
+   }
+  },
+  {
+   "id": "pin_liftbase_br",
+   "use": "pin25_long",
+   "at": [
+    -846,
+    -529.67,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_br",
+     "shoulder_b_br"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_a_br",
+   "use": "boss_12",
+   "at": [
+    -882.63,
+    -508.52,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_a_br"
+    ]
+   }
+  },
+  {
+   "id": "boss_lift_b_br",
+   "use": "boss_12",
+   "at": [
+    -809.37,
+    -550.82,
+    1362
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shoulder_b_br"
+    ]
+   }
+  },
+  {
+   "id": "hip_sleeve_br",
+   "use": "hip_sleeve",
+   "at": [
+    -882.5,
+    -592.89,
+    470
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "thigh_br"
+  },
+  {
+   "id": "thigh_tube_br",
+   "use": "thigh_tube",
+   "at": [
+    -972.51,
+    -748.8,
+    621.06
+   ],
+   "rot": [
+    0,
+    -40,
+    -120
+   ],
+   "link": "thigh_br"
+  },
+  {
+   "id": "thigh_in_a_br",
+   "use": "thigh_in",
+   "at": [
+    -825.11,
+    -435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_br",
+     "thigh_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_a_br",
+   "use": "thigh_lug",
+   "at": [
+    -825.11,
+    -435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "thigh_in_b_br",
+   "use": "thigh_in",
+   "at": [
+    -774.89,
+    -464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "hip_sleeve_br",
+     "thigh_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "thigh_lug_b_br",
+   "use": "thigh_lug",
+   "at": [
+    -774.89,
+    -464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_a_br",
+   "use": "thigh_cheek",
+   "at": [
+    -851.96,
+    -420,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "thigh_cheek_b_br",
+   "use": "thigh_cheek",
+   "at": [
+    -748.04,
+    -480,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "knee_cap_br",
+   "use": "knee_cap",
+   "at": [
+    -1076.69,
+    -929.25,
+    870.56
+   ],
+   "rot": [
+    0,
+    -40,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_br",
+     "thigh_cheek_b_br"
+    ]
+   }
+  },
+  {
+   "id": "knee_horn_br",
+   "use": "knee_horn",
+   "at": [
+    -1075.02,
+    -926.35,
+    874.55
+   ],
+   "rot": [
+    90,
+    -40,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_cap_br"
+    ]
+   }
+  },
+  {
+   "id": "pin_knee_br",
+   "use": "pin40",
+   "at": [
+    -1096.99,
+    -964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_cheek_a_br",
+     "thigh_cheek_b_br"
+    ]
+   }
+  },
+  {
+   "id": "pin_lifttip_br",
+   "use": "pin25",
+   "at": [
+    -969.77,
+    -744.04,
+    728.72
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_lug_a_br",
+     "thigh_lug_b_br"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneebase_br",
+   "use": "pin25",
+   "at": [
+    -924.25,
+    -665.22,
+    386.03
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "thigh_in_a_br",
+     "thigh_in_b_br"
+    ]
+   }
+  },
+  {
+   "id": "knee_sleeve_br",
+   "use": "knee_sleeve",
+   "at": [
+    -1096.99,
+    -964.41,
+    829.96
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "shank_br"
+  },
+  {
+   "id": "shank_tube_br",
+   "use": "shank_tube",
+   "at": [
+    -1151.03,
+    -1058.01,
+    360.06
+   ],
+   "rot": [
+    0,
+    77.047,
+    -120
+   ],
+   "link": "shank_br"
+  },
+  {
+   "id": "shank_in_a_br",
+   "use": "shank_in",
+   "at": [
+    -825.11,
+    -435.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "shank_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_br",
+     "shank_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "shank_in_b_br",
+   "use": "shank_in",
+   "at": [
+    -774.89,
+    -464.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    -120
+   ],
+   "link": "shank_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "knee_sleeve_br",
+     "shank_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "pin_kneetip_br",
+   "use": "pin25",
+   "at": [
+    -1101.43,
+    -972.09,
+    657.56
+   ],
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "link": "shank_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_in_a_br",
+     "shank_in_b_br"
+    ]
+   }
+  },
+  {
+   "id": "hoof_plate_br",
+   "use": "hoof_plate",
+   "at": [
+    -1179.95,
+    -1108.09,
+    108.63
+   ],
+   "rot": [
+    180,
+    12.953,
+    60
+   ],
+   "link": "shank_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "hoof_br",
+   "use": "hoof",
+   "at": [
+    -1185.78,
+    -1118.18,
+    57.95
+   ],
+   "rot": [
+    180,
+    12.953,
+    60
+   ],
+   "link": "shank_br",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "hoof_plate_br"
+    ]
+   }
+  },
+  {
+   "id": "greave_stay_br",
+   "use": "greave_stay",
+   "at": [
+    -1183.68,
+    -1114.55,
+    375.08
+   ],
+   "rot": [
+    0,
+    77.047,
+    -120
+   ],
+   "link": "shank_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shank_tube_br"
+    ]
+   }
+  },
+  {
+   "id": "greave_br",
+   "use": "greave",
+   "at": [
+    -1193.96,
+    -1132.36,
+    379.81
+   ],
+   "rot": [
+    0,
+    77.047,
+    -120
+   ],
+   "link": "shank_br",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "greave_stay_br"
+    ]
+   }
+  },
+  {
+   "id": "ram_lift_br",
+   "use": "ram-50-300",
+   "at": [
+    -907.88,
+    -636.86,
+    1045.36
+   ],
+   "rot": [
+    -111.349,
+    0,
+    -30
+   ],
+   "link": "hip_br",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "ram_knee_br",
+   "use": "ram-50-160",
+   "at": [
+    -1012.84,
+    -818.65,
+    521.8
+   ],
+   "rot": [
+    142.538,
+    0,
+    -30
+   ],
+   "link": "thigh_br",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "deck",
+   "use": "deck",
+   "at": [
+    0,
+    0,
+    597
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bulk_f",
+     "bulk_b",
+     "side_l",
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "side_l",
+   "use": "side",
+   "at": [
+    0,
+    420,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bulk_f",
+     "bulk_b"
+    ]
+   }
+  },
+  {
+   "id": "rib_a_l",
+   "use": "rib",
+   "at": [
+    -470,
+    555.2,
+    564
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "side_l",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rib_b_l",
+   "use": "rib",
+   "at": [
+    -90,
+    555.2,
+    564
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "side_l",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rib_c_l",
+   "use": "rib",
+   "at": [
+    360,
+    555.2,
+    564
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "side_l",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "side_r",
+   "use": "side",
+   "at": [
+    0,
+    -420,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bulk_f",
+     "bulk_b"
+    ]
+   }
+  },
+  {
+   "id": "rib_a_r",
+   "use": "rib",
+   "at": [
+    -470,
+    -555.2,
+    564
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "side_r",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rib_b_r",
+   "use": "rib",
+   "at": [
+    -90,
+    -555.2,
+    564
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "side_r",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rib_c_r",
+   "use": "rib",
+   "at": [
+    360,
+    -555.2,
+    564
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "side_r",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bulk_f",
+   "use": "bulk",
+   "at": [
+    600,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "sole_f",
+   "use": "sole",
+   "at": [
+    0,
+    0,
+    277
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bulk_f",
+     "keel_f"
+    ]
+   }
+  },
+  {
+   "id": "keel_f",
+   "use": "keel",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bulk_f",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "breast_f",
+   "use": "breast",
+   "at": [
+    878.2,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "sole_f",
+     "keel_f"
+    ]
+   }
+  },
+  {
+   "id": "bulk_b",
+   "use": "bulk",
+   "at": [
+    -600,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "sole_b",
+   "use": "sole",
+   "at": [
+    0,
+    0,
+    277
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bulk_b",
+     "keel_b"
+    ]
+   }
+  },
+  {
+   "id": "keel_b",
+   "use": "keel",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bulk_b",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "breast_b",
+   "use": "breast",
+   "at": [
+    -878.2,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "sole_b",
+     "keel_b"
+    ]
+   }
+  },
+  {
+   "id": "king_ring_fl",
+   "use": "king_ring",
+   "at": [
+    800,
+    450,
+    606
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "king_ring_fr",
+   "use": "king_ring",
+   "at": [
+    800,
+    -450,
+    606
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "king_ring_bl",
+   "use": "king_ring",
+   "at": [
+    -800,
+    450,
+    606
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "king_ring_br",
+   "use": "king_ring",
+   "at": [
+    -800,
+    -450,
+    606
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "table",
+   "use": "table",
+   "at": [
+    -150,
+    0,
+    666.1
+   ],
+   "link": "mast"
+  },
+  {
+   "id": "ring",
+   "use": "ring-slew-480",
+   "at": [
+    -150,
+    0,
+    656
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "bolts",
+    "n": 12,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "table"
+    ]
+   }
+  },
+  {
+   "id": "slew_seat",
+   "use": "slew_seat",
+   "at": [
+    -150,
+    284,
+    585
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "slew",
+   "use": "motor-slew",
+   "at": [
+    -150,
+    284,
+    462
+   ],
+   "rot": [
+    90,
+    0,
+    -6.923
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M12",
+    "grade": "10.9",
+    "to": [
+     "slew_seat"
+    ]
+   }
+  },
+  {
+   "id": "tower_a",
+   "use": "tower",
+   "at": [
+    0,
+    -74,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "table",
+     "tower_web"
+    ]
+   }
+  },
+  {
+   "id": "tower_foot_a1",
+   "use": "tower_foot",
+   "at": [
+    -290,
+    -81.2,
+    676.3
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "table",
+     "tower_a"
+    ]
+   }
+  },
+  {
+   "id": "tower_foot_a2",
+   "use": "tower_foot",
+   "at": [
+    -20,
+    -81.2,
+    676.3
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "table",
+     "tower_a"
+    ]
+   }
+  },
+  {
+   "id": "boss_boom_a",
+   "use": "boss_16",
+   "at": [
+    66,
+    -44,
+    850
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "tower_a"
+    ]
+   }
+  },
+  {
+   "id": "boom_in_a",
+   "use": "boom_in",
+   "at": [
+    0,
+    -29,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_sleeve",
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "boom_lug_a",
+   "use": "boom_lug",
+   "at": [
+    0,
+    -29,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "boom_cheek_a",
+   "use": "boom_cheek",
+   "at": [
+    0,
+    -68.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "stick_in_a",
+   "use": "stick_in",
+   "at": [
+    0,
+    -29,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "stick",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "stick_sleeve",
+     "stick_tube"
+    ]
+   }
+  },
+  {
+   "id": "boom_strap_a",
+   "use": "boom_strap",
+   "at": [
+    -30.24,
+    -64.2,
+    1871.28
+   ],
+   "rot": [
+    90,
+    -65,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "tower_b",
+   "use": "tower",
+   "at": [
+    0,
+    74,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "table",
+     "tower_web"
+    ]
+   }
+  },
+  {
+   "id": "tower_foot_b1",
+   "use": "tower_foot",
+   "at": [
+    -290,
+    81.2,
+    676.3
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "table",
+     "tower_b"
+    ]
+   }
+  },
+  {
+   "id": "tower_foot_b2",
+   "use": "tower_foot",
+   "at": [
+    -20,
+    81.2,
+    676.3
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "table",
+     "tower_b"
+    ]
+   }
+  },
+  {
+   "id": "boss_boom_b",
+   "use": "boss_16",
+   "at": [
+    66,
+    44,
+    850
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "tower_b"
+    ]
+   }
+  },
+  {
+   "id": "boom_in_b",
+   "use": "boom_in",
+   "at": [
+    0,
+    29,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_sleeve",
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "boom_lug_b",
+   "use": "boom_lug",
+   "at": [
+    0,
+    29,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "boom_cheek_b",
+   "use": "boom_cheek",
+   "at": [
+    0,
+    68.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "stick_in_b",
+   "use": "stick_in",
+   "at": [
+    0,
+    29,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "link": "stick",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "stick_sleeve",
+     "stick_tube"
+    ]
+   }
+  },
+  {
+   "id": "boom_strap_b",
+   "use": "boom_strap",
+   "at": [
+    -30.24,
+    64.2,
+    1871.28
+   ],
+   "rot": [
+    90,
+    -65,
+    0
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_tube"
+    ]
+   }
+  },
+  {
+   "id": "tower_web",
+   "use": "tower_web",
+   "at": [
+    -316,
+    0,
+    956.4
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "table"
+    ]
+   }
+  },
+  {
+   "id": "pin_boom",
+   "use": "pin50_boom",
+   "at": [
+    -250,
+    0,
+    1400
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "tower_a",
+     "tower_b"
+    ]
+   }
+  },
+  {
+   "id": "pin_boombase",
+   "use": "pin25_boom",
+   "at": [
+    66,
+    0,
+    850
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "tower_a",
+     "tower_b"
+    ]
+   }
+  },
+  {
+   "id": "boom_sleeve",
+   "use": "boom_sleeve",
+   "at": [
+    -250,
+    0,
+    1400
+   ],
+   "link": "boom"
+  },
+  {
+   "id": "boom_tube",
+   "use": "boom_tube",
+   "at": [
+    81.76,
+    0,
+    2111.45
+   ],
+   "rot": [
+    0,
+    -65,
+    0
+   ],
+   "link": "boom"
+  },
+  {
+   "id": "pin_boomtip",
+   "use": "pin25",
+   "at": [
+    -96.79,
+    0,
+    1528.56
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_in_a",
+     "boom_in_b"
+    ]
+   }
+  },
+  {
+   "id": "pin_stickbase",
+   "use": "pin25",
+   "at": [
+    4.18,
+    0,
+    2255.52
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_lug_a",
+     "boom_lug_b"
+    ]
+   }
+  },
+  {
+   "id": "pin_elbow",
+   "use": "pin40_boom",
+   "at": [
+    383.93,
+    0,
+    2759.46
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "boom_cheek_a",
+     "boom_cheek_b"
+    ]
+   }
+  },
+  {
+   "id": "stick_sleeve",
+   "use": "stick_sleeve",
+   "at": [
+    383.93,
+    0,
+    2759.46
+   ],
+   "link": "stick"
+  },
+  {
+   "id": "stick_tube",
+   "use": "stick_tube",
+   "at": [
+    1090.85,
+    0,
+    2429.82
+   ],
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "link": "stick"
+  },
+  {
+   "id": "pin_sticktip",
+   "use": "pin25",
+   "at": [
+    394.39,
+    0,
+    2959.19
+   ],
+   "link": "stick",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "stick_in_a",
+     "stick_in_b"
+    ]
+   }
+  },
+  {
+   "id": "ball",
+   "use": "ball",
+   "at": [
+    1607.44,
+    0,
+    2188.93
+   ],
+   "rot": [
+    0,
+    25,
+    0
+   ],
+   "link": "stick",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "stick_tube"
+    ]
+   }
+  },
+  {
+   "id": "ball_collar",
+   "use": "ball_collar",
+   "at": [
+    1484.91,
+    0,
+    2246.07
+   ],
+   "rot": [
+    0,
+    115,
+    0
+   ],
+   "link": "stick",
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "stick_tube",
+     "ball"
+    ]
+   }
+  },
+  {
+   "id": "ram_boom",
+   "use": "ram-50-300",
+   "at": [
+    -15.4,
+    0,
+    1189.28
+   ],
+   "rot": [
+    76.509,
+    0,
+    90
+   ],
+   "link": "mast",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "ram_stick",
+   "use": "ram-50-300",
+   "at": [
+    199.29,
+    0,
+    2607.36
+   ],
+   "rot": [
+    119.01,
+    0,
+    90
+   ],
+   "link": "boom",
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9"
+   }
+  },
+  {
+   "id": "back_wall",
+   "use": "back_wall",
+   "at": [
+    142.5,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "chin",
+   "use": "chin",
+   "at": [
+    1010,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "post_front_l",
+   "use": "post_front",
+   "at": [
+    982.8,
+    300,
+    1223.3
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "chin_lip"
+    ]
+   }
+  },
+  {
+   "id": "post_back_l",
+   "use": "post_back",
+   "at": [
+    165.2,
+    404,
+    1072
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "back_wall",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "roof_rail_l",
+   "use": "roof_rail",
+   "at": [
+    435.4,
+    404,
+    1536.8
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "post_back_l",
+     "roof"
+    ]
+   }
+  },
+  {
+   "id": "cheek_low_l",
+   "use": "cheek_low",
+   "at": [
+    0,
+    428.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "post_back_l"
+    ]
+   }
+  },
+  {
+   "id": "jaw_l",
+   "use": "jaw",
+   "at": [
+    1017.2,
+    230,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "chin"
+    ]
+   }
+  },
+  {
+   "id": "bar_v_l",
+   "use": "bar_v",
+   "at": [
+    996,
+    165,
+    1223.3
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "chin_lip",
+     "brow"
+    ]
+   }
+  },
+  {
+   "id": "post_front_r",
+   "use": "post_front",
+   "at": [
+    982.8,
+    -300,
+    1223.3
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "chin_lip"
+    ]
+   }
+  },
+  {
+   "id": "post_back_r",
+   "use": "post_back",
+   "at": [
+    165.2,
+    -404,
+    1072
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "back_wall",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "roof_rail_r",
+   "use": "roof_rail",
+   "at": [
+    435.4,
+    -404,
+    1536.8
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "post_back_r",
+     "roof"
+    ]
+   }
+  },
+  {
+   "id": "cheek_low_r",
+   "use": "cheek_low",
+   "at": [
+    0,
+    -428.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "post_back_r"
+    ]
+   }
+  },
+  {
+   "id": "jaw_r",
+   "use": "jaw",
+   "at": [
+    1017.2,
+    -230,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "chin"
+    ]
+   }
+  },
+  {
+   "id": "bar_v_r",
+   "use": "bar_v",
+   "at": [
+    996,
+    -165,
+    1223.3
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "chin_lip",
+     "brow"
+    ]
+   }
+  },
+  {
+   "id": "chin_lip",
+   "use": "chin_lip",
+   "at": [
+    979.8,
+    0,
+    914.8
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "chin"
+    ]
+   }
+  },
+  {
+   "id": "brow",
+   "use": "brow",
+   "at": [
+    982.8,
+    0,
+    1536.8
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "post_front_l",
+     "post_front_r",
+     "roof"
+    ]
+   }
+  },
+  {
+   "id": "roof",
+   "use": "roof",
+   "at": [
+    0,
+    0,
+    1560
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "roof_rail_l",
+     "roof_rail_r",
+     "back_wall"
+    ]
+   }
+  },
+  {
+   "id": "pane",
+   "use": "pane",
+   "at": [
+    957.6,
+    0,
+    1236
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "post_front_l",
+     "post_front_r"
+    ]
+   }
+  },
+  {
+   "id": "lamp",
+   "use": "lamp-beacon",
+   "at": [
+    330,
+    300,
+    1563
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "roof"
+    ]
+   }
+  },
+  {
+   "id": "oil",
+   "use": "tank-oil-40",
+   "at": [
+    406,
+    0,
+    765
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "seat_side_l",
+   "use": "seat_side",
+   "at": [
+    144,
+    190,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "seat_side_r",
+   "use": "seat_side",
+   "at": [
+    144,
+    -190,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "seat_pan",
+   "use": "seat_pan",
+   "at": [
+    414,
+    0,
+    949
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "seat_side_l",
+     "seat_side_r"
+    ]
+   }
+  },
+  {
+   "id": "seat",
+   "use": "cab-seat",
+   "at": [
+    414,
+    0,
+    952
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "seat_pan"
+    ]
+   }
+  },
+  {
+   "id": "stand_1",
+   "use": "stand",
+   "at": [
+    444,
+    330,
+    733
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "shelf_1",
+   "use": "shelf",
+   "at": [
+    444,
+    330,
+    870
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "stand_1"
+    ]
+   }
+  },
+  {
+   "id": "bank_1",
+   "use": "valve-bank-4",
+   "at": [
+    444,
+    330,
+    989
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "shelf_1"
+    ]
+   }
+  },
+  {
+   "id": "console_1",
+   "use": "console",
+   "at": [
+    704,
+    320,
+    946.5
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shelf_1"
+    ]
+   }
+  },
+  {
+   "id": "lever_seat_1",
+   "use": "lever_seat",
+   "at": [
+    704,
+    320,
+    1022
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "console_1"
+    ]
+   }
+  },
+  {
+   "id": "lever_l",
+   "use": "cab-lever",
+   "at": [
+    704,
+    320,
+    1025
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "10.9",
+    "to": [
+     "lever_seat_1"
+    ]
+   }
+  },
+  {
+   "id": "pedal_l",
+   "use": "cab-pedal",
+   "at": [
+    744,
+    62,
+    927.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "10.9",
+    "to": [
+     "pedal_box"
+    ]
+   }
+  },
+  {
+   "id": "dash_leg_l",
+   "use": "dash_leg",
+   "at": [
+    884,
+    210,
+    772
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "stand_2",
+   "use": "stand",
+   "at": [
+    444,
+    -330,
+    733
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "shelf_2",
+   "use": "shelf",
+   "at": [
+    444,
+    -330,
+    870
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "stand_2"
+    ]
+   }
+  },
+  {
+   "id": "bank_2",
+   "use": "valve-bank-4",
+   "at": [
+    444,
+    -330,
+    989
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "shelf_2"
+    ]
+   }
+  },
+  {
+   "id": "console_2",
+   "use": "console",
+   "at": [
+    704,
+    -320,
+    946.5
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "shelf_2"
+    ]
+   }
+  },
+  {
+   "id": "lever_seat_2",
+   "use": "lever_seat",
+   "at": [
+    704,
+    -320,
+    1022
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "console_2"
+    ]
+   }
+  },
+  {
+   "id": "lever_r",
+   "use": "cab-lever",
+   "at": [
+    704,
+    -320,
+    1025
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "10.9",
+    "to": [
+     "lever_seat_2"
+    ]
+   }
+  },
+  {
+   "id": "pedal_r",
+   "use": "cab-pedal",
+   "at": [
+    744,
+    -62,
+    927.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "10.9",
+    "to": [
+     "pedal_box"
+    ]
+   }
+  },
+  {
+   "id": "dash_leg_r",
+   "use": "dash_leg",
+   "at": [
+    884,
+    -210,
+    772
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "pedal_leg",
+   "use": "pedal_leg",
+   "at": [
+    744,
+    0,
+    761.25
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "pedal_box",
+   "use": "pedal_box",
+   "at": [
+    744,
+    0,
+    925
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "pedal_leg"
+    ]
+   }
+  },
+  {
+   "id": "dash",
+   "use": "dash",
+   "at": [
+    884,
+    0,
+    946.5
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "dash_leg_l",
+     "dash_leg_r"
+    ]
+   }
+  },
+  {
+   "id": "gauges",
+   "use": "cab-gauges",
+   "at": [
+    884,
+    0,
+    949
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "10.9",
+    "to": [
+     "dash"
+    ]
+   }
+  },
+  {
+   "id": "engine",
+   "use": "eng-petrol-1200",
+   "at": [
+    -770,
+    65,
+    838
+   ],
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 2,
+     "size": "M12",
+     "grade": "10.9",
+     "to": [
+      "pad_a",
+      "pad_b"
+     ]
+    },
+    {
+     "type": "bolts",
+     "n": 4,
+     "size": "M10",
+     "grade": "10.9",
+     "to": [
+      "bell_ring"
+     ]
+    }
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "leg_a",
+   "use": "leg",
+   "at": [
+    -666,
+    202,
+    688
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   },
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "pad_a",
+   "use": "pad",
+   "at": [
+    -666,
+    202,
+    781
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "leg_a"
+    ]
+   },
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "leg_b",
+   "use": "leg",
+   "at": [
+    -874,
+    202,
+    688
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   },
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "pad_b",
+   "use": "pad",
+   "at": [
+    -874,
+    202,
+    781
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "leg_b"
+    ]
+   },
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "bell_ring",
+   "use": "bell_ring",
+   "at": [
+    -770,
+    -140,
+    838
+   ],
+   "rot": [
+    90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "pump_plate",
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "pump_plate",
+   "use": "pump_plate",
+   "at": [
+    -770,
+    -158,
+    838
+   ],
+   "rot": [
+    90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "gusset_a",
+   "use": "gusset",
+   "at": [
+    -608,
+    -164,
+    600
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gusset_b",
+   "use": "gusset",
+   "at": [
+    -932,
+    -164,
+    600
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_e",
+   "use": "gear_e",
+   "at": [
+    -770,
+    -142.5,
+    838
+   ],
+   "on": "engine",
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "pump_1",
+   "use": "pump-gear-12",
+   "at": [
+    -797.05,
+    -223,
+    930.11
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_1",
+   "use": "gear_42",
+   "at": [
+    -797.05,
+    -142.5,
+    930.11
+   ],
+   "rot": [
+    0,
+    -0.744,
+    180
+   ],
+   "on": "pump_1"
+  },
+  {
+   "id": "pump_2",
+   "use": "pump-gear-12",
+   "at": [
+    -677.89,
+    -223,
+    865.05
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_2",
+   "use": "gear_42",
+   "at": [
+    -677.89,
+    -142.5,
+    865.05
+   ],
+   "rot": [
+    0,
+    -0.744,
+    180
+   ],
+   "on": "pump_2"
+  },
+  {
+   "id": "pump_3",
+   "use": "pump-gear-12",
+   "at": [
+    -742.95,
+    -223,
+    745.89
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_3",
+   "use": "gear_42",
+   "at": [
+    -742.95,
+    -142.5,
+    745.89
+   ],
+   "rot": [
+    0,
+    -0.744,
+    180
+   ],
+   "on": "pump_3"
+  },
+  {
+   "id": "pump_4",
+   "use": "pump-gear-12",
+   "at": [
+    -862.11,
+    -223,
+    810.95
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "pump_plate"
+    ]
+   }
+  },
+  {
+   "id": "gear_4",
+   "use": "gear_42",
+   "at": [
+    -862.11,
+    -142.5,
+    810.95
+   ],
+   "rot": [
+    0,
+    -0.744,
+    180
+   ],
+   "on": "pump_4"
+  },
+  {
+   "id": "starter",
+   "use": "motor-start-12",
+   "at": [
+    -883.92,
+    -34,
+    896
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "engine"
+    ]
+   },
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "id": "exhaust",
+   "use": "exhaust-pipe",
+   "at": [
+    -641.1,
+    -114.6,
+    887
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "mirror": "y",
+   "fix": [
+    {
+     "type": "bolts",
+     "n": 2,
+     "size": "M8",
+     "grade": "8.8",
+     "to": [
+      "engine"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rad_foot_l",
+   "use": "rad_foot",
+   "at": [
+    -1034,
+    110,
+    695
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "rad_foot_r",
+   "use": "rad_foot",
+   "at": [
+    -1034,
+    -240,
+    695
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "radiator",
+   "use": "radiator-car",
+   "at": [
+    -1012,
+    0,
+    960
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M8",
+    "grade": "10.9",
+    "to": [
+     "rad_foot_l",
+     "rad_foot_r"
+    ]
+   }
+  },
+  {
+   "id": "fuel_gate_a",
+   "use": "fuel_gate",
+   "at": [
+    -114,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "fuel_gate_b",
+   "use": "fuel_gate",
+   "at": [
+    156,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bat_gate_a",
+   "use": "bat_gate",
+   "at": [
+    0,
+    556,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bat_gate_b",
+   "use": "bat_gate",
+   "at": [
+    0,
+    661,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "fuel",
+   "use": "tank-fuel-45",
+   "at": [
+    -44,
+    -556,
+    835.5
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "fix": [
+    {
+     "type": "strap",
+     "n": 4,
+     "to": [
+      "deck"
+     ]
+    },
+    {
+     "type": "clamp",
+     "to": [
+      "fuel_gate_a",
+      "fuel_gate_b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bat",
+   "use": "bat-lead-60",
+   "at": [
+    -430,
+    576,
+    695
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": [
+    {
+     "type": "strap",
+     "n": 3,
+     "to": [
+      "deck"
+     ]
+    },
+    {
+     "type": "clamp",
+     "to": [
+      "bat_gate_a",
+      "bat_gate_b"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bank_foot_3a",
+   "use": "bank_foot",
+   "at": [
+    -235,
+    575,
+    630
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bank_foot_3b",
+   "use": "bank_foot",
+   "at": [
+    5,
+    575,
+    630
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bank_3",
+   "use": "valve-bank-4",
+   "at": [
+    -115,
+    575,
+    775.2
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "bank_foot_3a",
+     "bank_foot_3b"
+    ]
+   }
+  },
+  {
+   "id": "bank_foot_4a",
+   "use": "bank_foot",
+   "at": [
+    115,
+    575,
+    630
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bank_foot_4b",
+   "use": "bank_foot",
+   "at": [
+    355,
+    575,
+    630
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bank_4",
+   "use": "valve-bank-4",
+   "at": [
+    235,
+    575,
+    775.2
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M10",
+    "grade": "10.9",
+    "to": [
+     "bank_foot_4a",
+     "bank_foot_4b"
+    ]
+   }
+  },
+  {
+   "id": "flank_l",
+   "use": "flank",
+   "at": [
+    0,
+    726.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "flank_foot_a_l",
+     "flank_foot_b_l"
+    ]
+   }
+  },
+  {
+   "id": "flank_foot_a_l",
+   "use": "flank_foot",
+   "at": [
+    -500,
+    711.2,
+    597
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "flank_foot_b_l",
+   "use": "flank_foot",
+   "at": [
+    390,
+    711.2,
+    597
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bay_side_l",
+   "use": "bay_side",
+   "at": [
+    0,
+    349,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "bay_post_l"
+    ]
+   }
+  },
+  {
+   "id": "bay_post_l",
+   "use": "bay_post",
+   "at": [
+    -1055,
+    371.8,
+    845
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "flank_r",
+   "use": "flank_r",
+   "at": [
+    0,
+    -726.2,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "flank_foot_a_r",
+     "flank_foot_b_r"
+    ]
+   }
+  },
+  {
+   "id": "flank_foot_a_r",
+   "use": "flank_foot",
+   "at": [
+    -500,
+    -711.2,
+    597
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "flank_foot_b_r",
+   "use": "flank_foot",
+   "at": [
+    390,
+    -711.2,
+    597
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bay_side_r",
+   "use": "bay_side",
+   "at": [
+    0,
+    -349,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck",
+     "bay_post_r"
+    ]
+   }
+  },
+  {
+   "id": "bay_post_r",
+   "use": "bay_post",
+   "at": [
+    -1055,
+    -371.8,
+    845
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "grille",
+   "use": "grille",
+   "at": [
+    -1083,
+    0,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 400,
+    "to": [
+     "bay_side_l",
+     "bay_side_r"
+    ]
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-lift-600",
+   "at": [
+    276,
+    -325,
+    652.2
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M6",
+    "grade": "10.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "bec",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    560,
+    -262,
+    605.6
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "brain",
+   "use": "body-computer-32",
+   "at": [
+    560,
+    -350,
+    607.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "deck"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "yaw_fl": {
+   "type": "ram",
+   "from": "ram_yaw_fl",
+   "to": "hip_fl",
+   "base": [
+    653,
+    46,
+    436
+   ],
+   "tip": [
+    687,
+    515,
+    436
+   ]
+  },
+  "lift_fl": {
+   "type": "ram",
+   "from": "ram_lift_fl",
+   "to": "thigh_fl",
+   "base": [
+    846,
+    529.67,
+    1362
+   ],
+   "tip": [
+    969.77,
+    744.04,
+    728.72
+   ]
+  },
+  "knee_fl": {
+   "type": "ram",
+   "from": "ram_knee_fl",
+   "to": "shank_fl",
+   "base": [
+    924.25,
+    665.22,
+    386.03
+   ],
+   "tip": [
+    1101.43,
+    972.09,
+    657.56
+   ]
+  },
+  "yaw_fr": {
+   "type": "ram",
+   "from": "ram_yaw_fr",
+   "to": "hip_fr",
+   "base": [
+    653,
+    -46,
+    436
+   ],
+   "tip": [
+    687,
+    -515,
+    436
+   ]
+  },
+  "lift_fr": {
+   "type": "ram",
+   "from": "ram_lift_fr",
+   "to": "thigh_fr",
+   "base": [
+    846,
+    -529.67,
+    1362
+   ],
+   "tip": [
+    969.77,
+    -744.04,
+    728.72
+   ]
+  },
+  "knee_fr": {
+   "type": "ram",
+   "from": "ram_knee_fr",
+   "to": "shank_fr",
+   "base": [
+    924.25,
+    -665.22,
+    386.03
+   ],
+   "tip": [
+    1101.43,
+    -972.09,
+    657.56
+   ]
+  },
+  "yaw_bl": {
+   "type": "ram",
+   "from": "ram_yaw_bl",
+   "to": "hip_bl",
+   "base": [
+    -653,
+    46,
+    436
+   ],
+   "tip": [
+    -687,
+    515,
+    436
+   ]
+  },
+  "lift_bl": {
+   "type": "ram",
+   "from": "ram_lift_bl",
+   "to": "thigh_bl",
+   "base": [
+    -846,
+    529.67,
+    1362
+   ],
+   "tip": [
+    -969.77,
+    744.04,
+    728.72
+   ]
+  },
+  "knee_bl": {
+   "type": "ram",
+   "from": "ram_knee_bl",
+   "to": "shank_bl",
+   "base": [
+    -924.25,
+    665.22,
+    386.03
+   ],
+   "tip": [
+    -1101.43,
+    972.09,
+    657.56
+   ]
+  },
+  "yaw_br": {
+   "type": "ram",
+   "from": "ram_yaw_br",
+   "to": "hip_br",
+   "base": [
+    -653,
+    -46,
+    436
+   ],
+   "tip": [
+    -687,
+    -515,
+    436
+   ]
+  },
+  "lift_br": {
+   "type": "ram",
+   "from": "ram_lift_br",
+   "to": "thigh_br",
+   "base": [
+    -846,
+    -529.67,
+    1362
+   ],
+   "tip": [
+    -969.77,
+    -744.04,
+    728.72
+   ]
+  },
+  "knee_br": {
+   "type": "ram",
+   "from": "ram_knee_br",
+   "to": "shank_br",
+   "base": [
+    -924.25,
+    -665.22,
+    386.03
+   ],
+   "tip": [
+    -1101.43,
+    -972.09,
+    657.56
+   ]
+  },
+  "waist": {
+   "type": "gear",
+   "from": "slew",
+   "to": "mast",
+   "driver": "slew",
+   "driven": "ring"
+  },
+  "boom": {
+   "type": "ram",
+   "from": "ram_boom",
+   "to": "boom",
+   "base": [
+    66,
+    0,
+    850
+   ],
+   "tip": [
+    -96.79111137620438,
+    0,
+    1528.557521937308
+   ]
+  },
+  "stick": {
+   "type": "ram",
+   "from": "ram_stick",
+   "to": "stick",
+   "base": [
+    4.182113002106746,
+    0,
+    2255.5226737151334
+   ],
+   "tip": [
+    394.394583859638,
+    0,
+    2959.1875875058895
+   ]
+  },
+  "pto_1": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_1",
+   "driver": "gear_e",
+   "driven": "gear_1"
+  },
+  "pto_2": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_2",
+   "driver": "gear_e",
+   "driven": "gear_2"
+  },
+  "pto_3": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_3",
+   "driver": "gear_e",
+   "driven": "gear_3"
+  },
+  "pto_4": {
+   "type": "gear",
+   "from": "engine",
+   "to": "pump_4",
+   "driver": "gear_e",
+   "driven": "gear_4"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "bat.out",
+   "to": "kill.in",
+   "awg": "35mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "crank",
+   "from": "kill.out",
+   "to": "starter.leads",
+   "awg": "35mm2",
+   "ends": [
+    "lug",
+    "lug"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "fan",
+   "from": "kill.out",
+   "to": "radiator.fan",
+   "awg": "14",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "small",
+   "from": "kill.out",
+   "to": "bec.in",
+   "awg": "18",
+   "ends": [
+    "crimp",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lamp_w",
+   "from": "kill.out",
+   "to": "lamp.in",
+   "awg": "18",
+   "ends": [
+    "crimp",
+    "crimp"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "five",
+   "from": "bec.out",
+   "to": "brain.power",
+   "awg": "22",
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "pedal",
+   "from": "brain.ch1",
+   "to": "engine.throttle",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "petrol",
+   "from": "fuel.out",
+   "to": "engine.fuel",
+   "awg": "fuel-8",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "hot",
+   "from": "engine.water_out",
+   "to": "radiator.in",
+   "awg": "water-20",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "cold",
+   "from": "radiator.out",
+   "to": "engine.water_in",
+   "awg": "water-20",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_1",
+   "from": "oil.out",
+   "to": "pump_1.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_1_1",
+   "from": "pump_1.out",
+   "to": "bank_1.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_1_2",
+   "from": "pump_1.out",
+   "to": "bank_2.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_2",
+   "from": "oil.out",
+   "to": "pump_2.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_2_1",
+   "from": "pump_2.out",
+   "to": "bank_1.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_2_2",
+   "from": "pump_2.out",
+   "to": "bank_2.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_3",
+   "from": "oil.out",
+   "to": "pump_3.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_3_3",
+   "from": "pump_3.out",
+   "to": "bank_3.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_3_4",
+   "from": "pump_3.out",
+   "to": "bank_4.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "suck_4",
+   "from": "oil.out",
+   "to": "pump_4.in",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_4_3",
+   "from": "pump_4.out",
+   "to": "bank_3.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "press_4_4",
+   "from": "pump_4.out",
+   "to": "bank_4.P",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "home_1",
+   "from": "bank_1.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_yaw_fl",
+   "from": "brain.ch2",
+   "to": "bank_1.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "yaw_fl_a",
+   "from": "bank_1.A1",
+   "to": "ram_yaw_fl.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "yaw_fl_b",
+   "from": "bank_1.B1",
+   "to": "ram_yaw_fl.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_lift_fl",
+   "from": "brain.ch3",
+   "to": "bank_1.s2",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lift_fl_a",
+   "from": "bank_1.A2",
+   "to": "ram_lift_fl.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "lift_fl_b",
+   "from": "bank_1.B2",
+   "to": "ram_lift_fl.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_knee_fl",
+   "from": "brain.ch4",
+   "to": "bank_1.s3",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "knee_fl_a",
+   "from": "bank_1.A3",
+   "to": "ram_knee_fl.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "knee_fl_b",
+   "from": "bank_1.B3",
+   "to": "ram_knee_fl.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_boom",
+   "from": "brain.ch5",
+   "to": "bank_1.s4",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "boom_a",
+   "from": "bank_1.A4",
+   "to": "ram_boom.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "boom_b",
+   "from": "bank_1.B4",
+   "to": "ram_boom.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "home_2",
+   "from": "bank_2.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_yaw_fr",
+   "from": "brain.ch6",
+   "to": "bank_2.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "yaw_fr_a",
+   "from": "bank_2.A1",
+   "to": "ram_yaw_fr.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "yaw_fr_b",
+   "from": "bank_2.B1",
+   "to": "ram_yaw_fr.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_lift_fr",
+   "from": "brain.ch7",
+   "to": "bank_2.s2",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lift_fr_a",
+   "from": "bank_2.A2",
+   "to": "ram_lift_fr.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "lift_fr_b",
+   "from": "bank_2.B2",
+   "to": "ram_lift_fr.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_knee_fr",
+   "from": "brain.ch8",
+   "to": "bank_2.s3",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "knee_fr_a",
+   "from": "bank_2.A3",
+   "to": "ram_knee_fr.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "knee_fr_b",
+   "from": "bank_2.B3",
+   "to": "ram_knee_fr.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_waist",
+   "from": "brain.ch9",
+   "to": "bank_2.s4",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "waist_a",
+   "from": "bank_2.A4",
+   "to": "slew.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "waist_b",
+   "from": "bank_2.B4",
+   "to": "slew.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "waist_drain",
+   "from": "slew.drain",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "home_3",
+   "from": "bank_3.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_yaw_bl",
+   "from": "brain.ch10",
+   "to": "bank_3.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "yaw_bl_a",
+   "from": "bank_3.A1",
+   "to": "ram_yaw_bl.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "yaw_bl_b",
+   "from": "bank_3.B1",
+   "to": "ram_yaw_bl.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_lift_bl",
+   "from": "brain.ch11",
+   "to": "bank_3.s2",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lift_bl_a",
+   "from": "bank_3.A2",
+   "to": "ram_lift_bl.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "lift_bl_b",
+   "from": "bank_3.B2",
+   "to": "ram_lift_bl.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_knee_bl",
+   "from": "brain.ch12",
+   "to": "bank_3.s3",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "knee_bl_a",
+   "from": "bank_3.A3",
+   "to": "ram_knee_bl.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "knee_bl_b",
+   "from": "bank_3.B3",
+   "to": "ram_knee_bl.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_stick",
+   "from": "brain.ch13",
+   "to": "bank_3.s4",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "stick_a",
+   "from": "bank_3.A4",
+   "to": "ram_stick.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "stick_b",
+   "from": "bank_3.B4",
+   "to": "ram_stick.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "home_4",
+   "from": "bank_4.T",
+   "to": "oil.back",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lead_yaw_br",
+   "from": "brain.ch14",
+   "to": "bank_4.s1",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "yaw_br_a",
+   "from": "bank_4.A1",
+   "to": "ram_yaw_br.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "yaw_br_b",
+   "from": "bank_4.B1",
+   "to": "ram_yaw_br.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_lift_br",
+   "from": "brain.ch15",
+   "to": "bank_4.s2",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "lift_br_a",
+   "from": "bank_4.A2",
+   "to": "ram_lift_br.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "lift_br_b",
+   "from": "bank_4.B2",
+   "to": "ram_lift_br.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  },
+  {
+   "id": "lead_knee_br",
+   "from": "brain.ch16",
+   "to": "bank_4.s3",
+   "awg": "26",
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "knee_br_a",
+   "from": "bank_4.A3",
+   "to": "ram_knee_br.A",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 250
+  },
+  {
+   "id": "knee_br_b",
+   "from": "bank_4.B3",
+   "to": "ram_knee_br.B",
+   "awg": "oil-12",
+   "strain": true,
+   "ties": true,
+   "slack": 350
+  }
+ ],
+ "pins": [],
+ "looks": [
+  {
+   "id": "num_front",
+   "use": "number",
+   "on": "chin",
+   "face": "front",
+   "text": "17",
+   "size": 130,
+   "at": [
+    1017,
+    0,
+    710
+   ],
+   "colours": [
+    "#1d1f21",
+    "#f2b21b"
+   ]
+  },
+  {
+   "id": "name_l",
+   "use": "stencil-lettering",
+   "on": "flank_l",
+   "face": "left",
+   "text": "KNOCK OFF",
+   "size": 105,
+   "at": [
+    -60,
+    730.3,
+    800
+   ],
+   "colour": "#1d1f21"
+  },
+  {
+   "id": "edge_l",
+   "use": "hazard-stripe",
+   "on": "flank_l",
+   "face": "left",
+   "size": 900,
+   "at": [
+    -70,
+    730.3,
+    565
+   ],
+   "colours": [
+    "#f2b21b",
+    "#17181a"
+   ],
+   "high": 0.045
+  },
+  {
+   "id": "num_l",
+   "use": "stencil-lettering",
+   "on": "cheek_low_l",
+   "face": "left",
+   "text": "17",
+   "size": 130,
+   "at": [
+    530,
+    436,
+    690
+   ],
+   "colour": "#1d1f21"
+  },
+  {
+   "id": "mud_l",
+   "use": "mud",
+   "on": "flank_l",
+   "face": "left",
+   "size": 640,
+   "at": [
+    -260,
+    730.3,
+    580
+   ]
+  },
+  {
+   "id": "rust_l",
+   "use": "rust-streaks",
+   "on": "flank_l",
+   "face": "left",
+   "size": 200,
+   "at": [
+    330,
+    730.3,
+    810
+   ]
+  },
+  {
+   "id": "name_r",
+   "use": "stencil-lettering",
+   "on": "flank_r",
+   "face": "right",
+   "text": "KNOCK OFF",
+   "size": 105,
+   "at": [
+    -60,
+    -730.3,
+    800
+   ],
+   "colour": "#1d1f21"
+  },
+  {
+   "id": "edge_r",
+   "use": "hazard-stripe",
+   "on": "flank_r",
+   "face": "right",
+   "size": 900,
+   "at": [
+    -70,
+    -730.3,
+    565
+   ],
+   "colours": [
+    "#f2b21b",
+    "#17181a"
+   ],
+   "high": 0.045
+  },
+  {
+   "id": "num_r",
+   "use": "stencil-lettering",
+   "on": "cheek_low_r",
+   "face": "right",
+   "text": "17",
+   "size": 130,
+   "at": [
+    530,
+    -436,
+    690
+   ],
+   "colour": "#1d1f21"
+  },
+  {
+   "id": "mud_r",
+   "use": "mud",
+   "on": "flank_r",
+   "face": "right",
+   "size": 640,
+   "at": [
+    -260,
+    -730.3,
+    580
+   ]
+  },
+  {
+   "id": "rust_r",
+   "use": "rust-streaks",
+   "on": "flank_r",
+   "face": "right",
+   "size": 200,
+   "at": [
+    330,
+    -730.3,
+    810
+   ]
+  },
+  {
+   "id": "chips_fl",
+   "use": "chips",
+   "on": "shoulder_b_fl",
+   "face": "left",
+   "size": 96
+  },
+  {
+   "id": "mudleg_fl",
+   "use": "mud",
+   "on": "greave_fl",
+   "face": "left",
+   "size": 240,
+   "seed": 9
+  },
+  {
+   "id": "chips_fr",
+   "use": "chips",
+   "on": "shoulder_a_fr",
+   "face": "right",
+   "size": 96
+  },
+  {
+   "id": "mudleg_fr",
+   "use": "mud",
+   "on": "greave_fr",
+   "face": "right",
+   "size": 240,
+   "seed": 7
+  },
+  {
+   "id": "chips_bl",
+   "use": "chips",
+   "on": "shoulder_a_bl",
+   "face": "left",
+   "size": 96
+  },
+  {
+   "id": "mudleg_bl",
+   "use": "mud",
+   "on": "greave_bl",
+   "face": "left",
+   "size": 240,
+   "seed": 3
+  },
+  {
+   "id": "chips_br",
+   "use": "chips",
+   "on": "shoulder_b_br",
+   "face": "right",
+   "size": 96
+  },
+  {
+   "id": "mudleg_br",
+   "use": "mud",
+   "on": "greave_br",
+   "face": "right",
+   "size": 240,
+   "seed": 1
+  },
+  {
+   "id": "stern",
+   "use": "hazard-stripe",
+   "on": "grille",
+   "face": "back",
+   "size": 640,
+   "at": [
+    -1086,
+    0,
+    696
+   ],
+   "colours": [
+    "#f2b21b",
+    "#17181a"
+   ],
+   "high": 0.045
+  },
+  {
+   "id": "eyes_l",
+   "use": "headlamp",
+   "on": "chin",
+   "face": "front",
+   "size": 120,
+   "at": [
+    1017,
+    285,
+    790
+   ],
+   "power": 3
+  },
+  {
+   "id": "eyes_r",
+   "use": "headlamp",
+   "on": "chin",
+   "face": "front",
+   "size": 120,
+   "at": [
+    1017,
+    -285,
+    790
+   ],
+   "power": 3
+  },
+  {
+   "id": "lamps_roof",
+   "use": "spot-bar",
+   "on": "roof",
+   "face": "top",
+   "size": 520,
+   "lamps": 4,
+   "at": [
+    1000,
+    0,
+    1563
+   ],
+   "cover": "grille",
+   "power": 3
+  },
+  {
+   "id": "horn",
+   "use": "air-horn",
+   "on": "roof",
+   "face": "top",
+   "size": 300,
+   "at": [
+    340,
+    -290,
+    1563
+   ]
+  },
+  {
+   "id": "tail_l",
+   "use": "tail-light",
+   "on": "grille",
+   "face": "back",
+   "size": 100,
+   "at": [
+    -1086,
+    300,
+    1110
+   ]
+  },
+  {
+   "id": "tail_r",
+   "use": "tail-light",
+   "on": "grille",
+   "face": "back",
+   "size": 100,
+   "at": [
+    -1086,
+    -300,
+    1110
+   ]
+  },
+  {
+   "id": "wins",
+   "use": "kill-marks",
+   "on": "tower_b",
+   "face": "left",
+   "size": 120,
+   "at": [
+    -250,
+    81.2,
+    1050
+   ]
+  },
+  {
+   "id": "hot",
+   "use": "warning",
+   "on": "bay_side_l",
+   "face": "left",
+   "sign": "hot",
+   "size": 90,
+   "at": [
+    -640,
+    351.6,
+    710
+   ]
+  },
+  {
+   "id": "firm_1",
+   "use": "sponsor",
+   "on": "bay_side_r",
+   "face": "right",
+   "size": 170,
+   "at": [
+    -660,
+    -351.6,
+    710
+   ]
+  },
+  {
+   "id": "chips_chin",
+   "use": "chips",
+   "on": "chin",
+   "face": "front",
+   "size": 560,
+   "at": [
+    1017,
+    0,
+    620
+   ]
+  },
+  {
+   "id": "chips_roof",
+   "use": "chips",
+   "on": "roof",
+   "face": "top",
+   "size": 560,
+   "at": [
+    700,
+    0,
+    1563
+   ]
+  },
+  {
+   "id": "passed",
+   "use": "inspection",
+   "on": "flank_r",
+   "face": "right",
+   "size": 60,
+   "at": [
+    380,
+    -730.3,
+    660
+   ]
+  }
+ ]
+}

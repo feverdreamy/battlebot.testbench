@@ -1,0 +1,57 @@
+/* The store */
+.store .here { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: baseline; font-size: var(--t1); color: var(--ink-2); }
+.store .here b { font-weight: 600; color: var(--ink); }
+.store input[type=search] { font-size: var(--t2); appearance: none; }
+.store input::-webkit-search-cancel-button { display: none; }
+.store .words.side .rows .row { font-size: var(--t2); padding: 0.62rem 0; }
+.store .words.side .rows .much { font-size: var(--t1); color: var(--ink-2); }
+.store .words.side .rows .apart { margin-top: 1.1rem; }
+.store .asks .rows .row { font-size: var(--t1); }
+.store .rows > .link, .store .rows > .note { margin-top: 1rem; }
+.store .uses h2 { font-size: var(--t0); color: var(--ink-2); }
+.store .uses .row { grid-template-columns: auto 1fr auto; }
+.store .uses .row > .what { grid-column: auto; }
+
+.bays .frames path { fill: none; stroke: var(--ink-2); stroke-width: var(--medium); stroke-dasharray: none; stroke-dashoffset: 0; }
+
+/* parts stand on lines */
+:where(.store).leaf .on-boards { top: 0; padding-top: var(--edge); padding-bottom: 3.4rem; max-height: var(--room); height: var(--room); mask-image: linear-gradient(#000 calc(100% - 3.6rem), transparent calc(100% - 0.4rem)); }
+:where(.store) .on-boards .tabs { justify-content: flex-start; gap: 0 2.2rem; }
+:where(.store) .boards { display: grid; gap: 2.2rem; }
+:where(.store) .board { position: relative; display: flex; align-items: start; }
+:where(.store) .board::before { content: ""; position: absolute; left: 0; right: 0; top: var(--line); height: var(--hair); background: var(--line-2); pointer-events: none; }
+:where(.store) .thing { flex: none; display: grid; justify-items: start; align-content: start; line-height: 1.28; font-size: var(--t0); }
+:where(.store) .thing .pic { display: flex; align-items: flex-end; width: 100%; padding-bottom: 0.3rem; margin-bottom: 0.6rem; }
+:where(.store) .thing .pic canvas { display: block; animation: comes 0.35s var(--out) backwards; transition: transform 0.35s var(--out); transform-origin: 50% 100%; }
+:where(.store) .thing b { font-size: var(--t1); font-weight: 500; text-wrap: balance; }
+:where(.store) .thing .which { text-wrap: balance; }
+:where(.store) .thing .note { margin-top: 0.15rem; }
+:where(.store) .thing:hover .pic canvas, :where(.store) .thing:focus-visible .pic canvas { transform: translateY(-0.45rem); }
+:where(.store) .thing:hover b, :where(.store) .thing:focus-visible b { text-decoration: underline; text-decoration-thickness: var(--medium); text-underline-offset: 0.22em; }
+/* how long 50 mm are here */
+:where(.store) .scale { position: absolute; right: 0; top: var(--line); transform: translateY(-100%); height: 1.75rem; border: solid var(--ink-2); border-width: 0 var(--hair); clip-path: inset(0 0 0 0); font-size: var(--t0); line-height: 1.1; color: var(--ink-2); white-space: nowrap; display: flex; justify-content: center; }
+:where(.store) .scale { border-image: linear-gradient(transparent 68%, var(--ink-2) 68%) 1; }
+
+/* what is for looks */
+:where(.store) .family h2 { font-size: var(--t2); margin-bottom: 0.6rem; }
+:where(.store) .family + .family { margin-top: 2.6rem !important; }
+:where(.store) .things { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.6rem, 1fr)); gap: 1.5rem 1rem; align-items: start; }
+:where(.store) .cell { display: block; background-repeat: no-repeat; margin-bottom: 0.4rem; transition: transform 0.35s var(--out); }
+:where(.store) .thing.look:hover .cell { transform: scale(1.06); }
+
+/* one thing on the paper */
+.store .place.big { position: absolute; right: calc(var(--col) + var(--edge) * 3); top: 15%; height: 50%; }
+.store .place.big.look { display: grid; place-items: center; top: 8%; height: 66%; }
+:where(.store) .steps { position: absolute; right: calc(var(--col) + var(--edge) * 3); bottom: calc(var(--strip) + var(--edge)); display: flex; justify-content: space-between; gap: 2rem; }
+:where(.store) .step { max-width: 45%; line-height: 1.3; }
+:where(.store) .step small { display: block; font-size: var(--t0); color: var(--ink-2); }
+:where(.store) .step.next { margin-left: auto; text-align: right; }
+:where(.store) .step:hover span { text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: 0.25em; }
+
+/* a phone: the drawing between the shelf and the words */
+.narrow .store .place.big { left: 24%; right: 24%; top: calc(var(--room) * 0.255); height: calc(var(--room) * 0.17); }
+.narrow .store .place.big.look { left: 0; right: 0; top: calc(var(--room) * 0.215); height: calc(var(--room) * 0.28); }
+.narrow :where(.store) .steps { position: static; }
+.narrow :where(.store) .boards > .scale { position: relative; justify-self: end; transform: none; top: 0; margin-bottom: -2.2rem; }
+.narrow :where(.store).leaf .on-boards { padding-top: 0.6rem; height: auto; }
+.narrow .store .words.side .rows .row { padding: 0.5rem 0; }

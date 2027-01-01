@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "name": "Bench One",
+  "class": "feather",
+  "about": "A plain two-wheeled vertical disc. Nothing clever: every joint, bearing, wire and connector is one that works. Take it apart to see how things go together.",
+  "paint": {"base":"#d9480f","accent":"#f1f0ea","trim":"#1c1c1c"},
+  "materials": {},
+  "parts": {
+    "base": {"material":"al6061","thickness":6,"code":"return rect(250, 236, {r: 6})","colour":"base","note":"Everything stands on this plate. Top face at z = 18."},
+    "side": {"material":"al6061","thickness":8,"code":"return rect(250, 56)","note":"Stands on the base. The drive motors bolt to its inside."},
+    "back": {"material":"al6061","thickness":8,"code":"return rect(220, 56)"},
+    "front": {"material":"al6061","thickness":8,"code":"return rect(56, 56)","note":"Closes the gap between a side and an upright."},
+    "upright": {"material":"al7075","thickness":10,"colour":"accent","code":"const foot = -85\nreturn poly([[foot, 0], [70, 0], [112, 48], [112, 92], [92, 100], [60, 92], [foot, 56]])","note":"Holds one end of the weapon axle at local (85, 74). Bored for it on assembly."},
+    "disc": {"material":"ar500","thickness":8,"code":"const body = circle(66)\nconst teeth = rect(160, 26, {r: 2})\nconst holes = circle(9).move(0, 45).ring(2)\nreturn body.add(teeth).sub(holes)","note":"Two teeth, 80 mm from the axis. The two holes only save weight and are opposite each other, so it stays balanced."},
+    "cheek": {"material":"al7075","thickness":10,"code":"return circle(27)","note":"Left bearing seat. The bore for the bearing is made on assembly."},
+    "cheek_wide": {"material":"al7075","thickness":25,"code":"return circle(27)","note":"Right bearing seat, long to keep the two bearings apart."},
+    "skid": {"material":"uhmw","code":"return cyl(10, 11.6, {r2: 8}).turn(180, 0, 0)","note":"The front slides on two of these. Without them the nose lies on the floor and the wheels lose their grip."},
+    "lid": {"material":"pc","thickness":3,"code":"return rect(178, 236, {r: 6}).sub(rect(36, 74, {r: 5}).move(8, 0))","note":"Clear, so the wiring stays in view. The hole is there to reach the removable link."}
+  },
+  "links": {
+    "rotor": {"on":"frame","type":"spin","at":[185,0,92],"axis":[0,1,0],"note":"The disc and all that turns with it."}
+  },
+  "items": [
+    {"id":"base","use":"base","at":[-25,0,15]},
+    {"id":"side_l","use":"side","at":[-25,114,46],"rot":[90,0,0],"fix":{"type":"bolts","n":5,"size":"M4","to":["base"]}},
+    {"id":"side_r","use":"side","at":[-25,-114,46],"rot":[90,0,0],"fix":{"type":"bolts","n":5,"size":"M4","to":["base"]}},
+    {"id":"back","use":"back","at":[-146,0,46],"rot":[90,0,90],"fix":{"type":"bolts","n":7,"size":"M4","to":["base","side_l","side_r"]}},
+    {"id":"up_l","use":"upright","at":[100,48.5,18],"rot":[90,0,0],"fix":{"type":"bolts","n":6,"size":"M5","to":["base"]}},
+    {"id":"up_r","use":"upright","at":[100,-46,18],"rot":[90,0,0],"fix":{"type":"bolts","n":6,"size":"M5","to":["base"]}},
+    {"id":"front_l","use":"front","at":[96,82,46],"rot":[90,0,90],"fix":{"type":"bolts","n":4,"size":"M4","to":["base","side_l"]}},
+    {"id":"front_r","use":"front","at":[96,-82,46],"rot":[90,0,90],"fix":{"type":"bolts","n":4,"size":"M4","to":["base","side_r"]}},
+    {"id":"skid_l","use":"skid","at":[80,62,6],"fix":{"type":"bolts","n":1,"size":"M5","to":["base"]}},
+    {"id":"skid_r","use":"skid","at":[80,-62,6],"fix":{"type":"bolts","n":1,"size":"M5","to":["base"]}},
+    {"id":"lid","use":"lid","at":[-61,0,75.5],"fix":{"type":"bolts","n":8,"size":"M3","to":["side_l","side_r","back"]}},
+    {"id":"axle","use":"shaft-15-hard","cut":106,"at":[185,1,92],"note":"Stands still, clamped in both uprights. The disc turns on it."},
+    {"id":"disc","use":"disc","link":"rotor","at":[185,0,92],"rot":[90,0,0]},
+    {"id":"cheek_l","use":"cheek","link":"rotor","at":[185,9,92],"rot":[90,0,0],"fix":{"type":"bolts","n":6,"size":"M5","grade":"12.9","to":["disc"]}},
+    {"id":"cheek_r","use":"cheek_wide","link":"rotor","at":[185,-16.5,92],"rot":[90,0,0],"fix":{"type":"bolts","n":6,"size":"M5","grade":"12.9","to":["disc"]}},
+    {"id":"brg_l","use":"bearing-6002","link":"rotor","at":[185,9.5,92]},
+    {"id":"brg_r","use":"bearing-6002","link":"rotor","at":[185,-24.5,92]},
+    {"id":"pul_w","use":"pulley-htd5-36","link":"rotor","at":[185,22.5,92],"fix":{"type":"bolts","n":4,"size":"M4","to":["cheek_l"]}},
+    {"id":"col_l","use":"collar-15","at":[185,37.5,92],"note":"Two collars keep the disc from walking along the axle."},
+    {"id":"col_r","use":"collar-15","at":[185,-35,92]},
+    {"id":"wm","use":"motor-5055-580","at":[65.1,-13.5,51.3],"fix":{"type":"bolts","to":["up_r"]}},
+    {"id":"pul_m","use":"pulley-htd5-18","at":[65.1,22.5,51.3],"on":"wm"},
+    {"id":"gm_l","use":"gm-36-850","at":[-95,64.5,50],"rot":[0,180,0],"fix":{"type":"bolts","to":["side_l"]}},
+    {"id":"gm_r","use":"gm-36-850","at":[-95,-64.5,50],"rot":[0,0,180],"fix":{"type":"bolts","to":["side_r"]}},
+    {"id":"wheel_l","use":"wheel-foam-100","at":[-95,136,50],"drive":{"type":"direct","from":"gm_l","hub":"hub-8"}},
+    {"id":"wheel_r","use":"wheel-foam-100","at":[-95,-136,50],"rot":[0,0,180],"drive":{"type":"direct","from":"gm_r","hub":"hub-8"}},
+    {"id":"pack","use":"lipo-6s-2200","at":[-15,0,39.6],"rot":[0,0,-90],"fix":{"type":"strap","n":2}},
+    {"id":"kill","use":"link-xt90","at":[-53,0,23.2],"rot":[0,0,90],"fix":{"type":"bolts","n":2,"size":"M3"},"note":"Pull it out through the lid and the whole robot is dead."},
+    {"id":"esc_w","use":"esc-80-6s","at":[20,-80,26],"rot":[0,0,180],"fix":{"type":"strap","n":2}},
+    {"id":"esc_d","use":"escb-2x25","at":[20,80,26],"rot":[0,0,180],"fix":{"type":"strap","n":2}},
+    {"id":"rx","use":"rx-6","at":[18,12,25],"rot":[0,0,90],"fix":{"type":"strap","n":1}}
+  ],
+  "drives": {
+    "weapon": {"type":"belt","from":"wm","to":"rotor","driver":"pul_m","driven":"pul_w","loop":"belt-htd5-15"}
+  },
+  "wires": [
+    {"id":"main","from":"pack.out","to":"kill.in","awg":10,"ends":["xt90","solder"],"strain":true},
+    {"id":"bus_w","from":"kill.out","to":"esc_w.in","awg":12,"ends":["solder","solder"],"strain":true},
+    {"id":"bus_d","from":"kill.out","to":"esc_d.in","awg":14,"ends":["solder","solder"],"strain":true},
+    {"id":"ph_w","from":"esc_w.motor","to":"wm.leads","awg":12,"ends":["solder","bullet4"],"strain":true},
+    {"id":"ph_l","from":"esc_d.motor","to":"gm_l.leads","awg":18,"ends":["solder","solder"],"strain":true},
+    {"id":"ph_r","from":"esc_d.motor2","to":"gm_r.leads","awg":18,"ends":["solder","solder"],"strain":true},
+    {"id":"sig_l","from":"rx.ch1","to":"esc_d.signal","awg":26,"ends":["servo","servo"],"strain":true},
+    {"id":"sig_r","from":"rx.ch2","to":"esc_d.signal2","awg":26,"ends":["servo","servo"],"strain":true},
+    {"id":"sig_w","from":"rx.ch3","to":"esc_w.signal","awg":26,"ends":["servo","servo"],"strain":true}
+  ],
+  "pins": [],
+  "touches": [],
+  "driver": {"mode":"house","front":0,"style":"charge","spinUp":0.7,"code":null}
+}

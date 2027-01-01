@@ -1,0 +1,11 @@
+/* The parts: the weight of the whole on one line, divided as the parts are */
+.bench .whole-weight .numeral { margin: 0.4rem 0 0.95rem; }
+.bench .whole-weight .note { margin-top: 0.55rem; }
+.bench .whole-weight.red { color: var(--red); }
+.bench .split { display: flex; height: 0.55rem; border-bottom: var(--hair) solid var(--line-2); border-right: var(--hair) solid var(--line-2); }
+.bench .split i { border: var(--hair) solid var(--ink); border-left-width: 0; background: rgba(238, 243, 240, 0.2); transition: background 0.2s; }
+.bench .split i:first-child { border-left-width: var(--hair); }
+.bench .split i.on { background: var(--ink); }
+.bench .whole-weight.red .split i { border-color: var(--red); }
+.bench .ways { display: grid; gap: 0.75rem; justify-items: start; }
+.bench .ends { display: grid; gap: 0.3rem; } .bench .ends .link { font-size: var(--t1); }

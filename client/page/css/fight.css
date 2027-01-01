@@ -1,0 +1,231 @@
+/* The fight. Before the box is there: the sheet of the match without its rules */
+.fight .words { top: 0; bottom: var(--strip); left: 0; right: 0; max-height: none; padding: 0; overflow: visible; }
+.fight .words > * { margin: 0; position: absolute; }
+.fight .corner { top: calc(var(--edge) * 0.85); display: grid; gap: 1.2rem; }
+.fight .corner.a { left: var(--edge); }
+.fight .corner.b { right: var(--edge); justify-items: end; }
+.fight .by { display: flex; align-items: center; gap: 0.6rem; font-size: var(--t2); font-weight: 500; }
+.fight .thinks { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--t2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.fight .thinks[hidden] { display: none; }
+.fight .thinks svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.fight .robot { top: 10%; height: 47%; width: 45%; }
+.fight .robot.a { left: 4%; }
+.fight .robot.b { right: 4%; }
+.fight .opens { left: 0; right: 0; bottom: 3.6rem; text-align: center; color: var(--ink-2); }
+.fight .opens b { display: block; font-size: var(--t3); font-weight: 500; color: var(--ink); }
+/* the two side by side, one line after the other, drawn from the middle outwards. When there is no more room the first ones go */
+.fight .tale { left: 27%; right: 27%; top: calc(57% + 1rem); bottom: 9.4rem; overflow: hidden; display: flex; flex-direction: column; }
+.fight .tale .versus { flex: none; position: relative; height: 2rem; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1.1rem; white-space: nowrap; transition: height 0.45s, opacity 0.3s; }
+.fight .tale .versus::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: var(--hair) solid var(--line-2); animation: outwards 0.7s var(--out) backwards; }
+.fight .tale .versus > * { animation: comes 0.35s var(--out) 0.35s backwards; }
+.fight .tale b { font-size: var(--t1); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.fight .tale b:first-child { text-align: right; }
+.fight .tale span { font-size: var(--t0); color: var(--ink-2); }
+.fight .tale .gone { height: 0; opacity: 0; }
+@keyframes outwards { from { transform: scaleX(0); } }
+/* what is said about each: a sentence at a time, under its machine */
+.fight .told { top: calc(57% + 1.3rem); width: 20%; }
+.fight .told.a { left: var(--edge); }
+.fight .told.b { right: var(--edge); text-align: right; }
+.fight .told small { display: block; font-size: var(--t0); color: var(--ink-2); margin-bottom: 0.35rem; }
+.fight .told p { font-size: var(--t1); line-height: 1.4; }
+.fight .told .fresh { animation: comes 0.45s var(--out) backwards; }
+/* how far the work is: a ruler with a piece for each step */
+.fight .sofar { list-style: none; padding: 0; left: 22%; right: 22%; bottom: 1.1rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; font-size: var(--t0); color: var(--ink-3); text-align: center; }
+.fight .sofar li { display: grid; gap: 0.4rem; }
+.fight .sofar i { display: block; position: relative; height: 0.5rem; border-bottom: var(--hair) solid var(--line-2); }
+.fight .sofar i::before { content: ""; position: absolute; left: 0; bottom: calc(var(--hair) * -1); width: 100%; border-bottom: 0.16rem solid var(--ink); transform: scaleX(var(--k)); transform-origin: 0 0; transition: transform 0.6s var(--out); }
+.fight .sofar .open i::before { transform: none; border-bottom: 0.16rem dashed var(--ink); animation: busy 1.1s linear infinite; }
+.fight .sofar .on { color: var(--ink); }
+.fight .sofar .done { color: var(--ink-2); }
+.fight .sofar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calm .fight .tale *, .calm .fight .tale .versus::after, .calm .fight .told .fresh, .calm .fight .sofar .open i::before { animation: none; }
+/* it does not open */
+.fight .words.few { left: var(--edge); right: var(--edge); top: var(--edge); bottom: auto; font-size: var(--t2); }
+.fight .words.few > * { position: static; }
+.fight .words.few > * + * { margin-top: 1.5rem; }
+
+/* in the box one may take the camera: what lies over it lets the pointer through */
+body:has(.leaf.fight) #ink { pointer-events: none; }
+.fight > .over-room { position: absolute; pointer-events: none; }
+.fight .foot { pointer-events: auto; }
+
+/* the two corners */
+.fight .side { top: calc(var(--edge) * 0.7); display: grid; gap: 0.45rem; transition: opacity 0.4s; }
+.fight .side.a { left: calc(var(--edge) * 0.9); justify-items: start; }
+.fight .side.b { right: calc(var(--edge) * 0.9); justify-items: end; text-align: right; }
+.fight .side .called { display: flex; align-items: center; gap: 0.9rem; }
+.fight .side.b .called { flex-direction: row-reverse; }
+.fight .called .dot { width: 1.15rem; height: 1.15rem; }
+.fight .side .by { font-weight: 400; font-size: var(--t1); }
+.fight .side canvas { display: block; margin: 0.5rem 0 0.2rem; }
+.fight .how { font-size: 1.4rem; line-height: 1.35; font-weight: 500; }
+.fight .how .bad { color: var(--red); }
+.fight .mind { color: var(--ink-2); font-size: var(--t1); }
+/* a mech that is driven live: its move, and for three seconds what its pilot is up to. Both keep their place, so nothing under them jumps */
+.fight .does { font-size: var(--t2); font-weight: 600; line-height: 1.3; min-height: 1.3em; }
+.fight .side .plan { max-width: 24em; font-size: var(--t1); line-height: 1.35; min-height: 2.7em; }
+.fight .side .plan.bad { color: var(--red); font-weight: 600; }
+.fight .does, .fight .side .plan { opacity: 0; transition: opacity 0.35s; }
+.fight .does.on, .fight .side .plan.on { opacity: 1; transition: opacity 0.12s; }
+/* between two rounds the evening has the whole picture (client/show/corner.js). What one can do stays */
+.fight.between .side, .fight.between .time { opacity: 0; }
+/* A live hit can still be lit when the replay starts. Its caption belongs to the picture we just left. */
+.fight.between .tell, .fight.between .leads { visibility: hidden; }
+.fight .turns { font-size: var(--t2); opacity: 0; transition: opacity 0.4s; }
+.fight .turns.on { opacity: 1; }
+.fight .time { top: calc(var(--edge) * 0.75); left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 0.85rem; font-size: var(--t2); transition: opacity 0.4s; }
+.fight .over-room:not(.card) .word svg { filter: drop-shadow(0 0 0.25rem rgb(6 9 13 / 0.9)); }
+
+/* before it begins: one after the other, and three numbers */
+.fight.presents .side, .fight.presents .time, .fight[data-phase=intro] .ruler { opacity: 0; }
+.fight .card { left: 0; right: 0; bottom: 4.6rem; padding: 1.9rem calc(var(--edge) * 1.2) 1.6rem; display: grid; grid-template-columns: auto minmax(0, 27em); justify-content: start; align-items: end; gap: 0.7rem 3.2rem; background: rgb(12 47 75 / 0.94); border: solid var(--ink); border-width: var(--medium) 0; font-size: var(--t2); animation: strikes 0.2s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+.fight .card .word { grid-column: 1; grid-row: 1 / 3; }
+.fight .card .by { grid-column: 2; font-weight: 600; }
+.fight .card .about { grid-column: 2; }
+.fight .card.b { justify-content: end; }
+.fight .three { left: 0; right: 0; top: 34%; display: grid; justify-items: center; filter: drop-shadow(0 0 1rem rgb(6 9 13 / 0.8)); }
+
+/* a hit that matters */
+.fight .leads { inset: 0; opacity: 0; transition: opacity 0.2s; }
+.fight .leads.on { opacity: 1; transition: none; }
+.fight .lead { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 0 0.3rem rgb(6 9 13 / 0.9)); }
+.fight .lead polyline { fill: none; stroke: var(--ink); stroke-width: 0.14rem; }
+.fight .lead circle { fill: var(--ink); }
+.fight .tell { left: 50%; transform: translateX(-50%); bottom: 8.2rem; width: max-content; max-width: 76%; text-align: center; opacity: 0; transition: opacity 0.35s; }
+.fight .tell:is(.left, .right) { max-width: 40%; }
+.fight .tell.left { left: var(--edge); transform: none; text-align: left; }
+.fight .tell.right { left: auto; right: var(--edge); transform: none; text-align: right; }
+.fight .tell:is(.left, .right) b { display: block; text-wrap: balance; }
+.fight .tell:is(.left, .right) .dot { display: inline-block; margin-right: 0.9rem; }
+.fight .tell.on { opacity: 1; transition: opacity 0.08s; }
+.fight .tell b { display: flex; justify-content: center; align-items: center; gap: 0.9rem; font-size: 2.6rem; line-height: 1.15; font-weight: 600; }
+.fight .tell .dot { width: 1.2rem; height: 1.2rem; }
+.fight .tell p { font-size: 1.5rem; margin-top: 0.35rem; }
+.fight .tell .fresh { animation: hits 0.2s cubic-bezier(0.1, 0.8, 0.2, 1) backwards; }
+@keyframes hits { from { opacity: 0; transform: scale(1.06); } }
+
+/* the ruler and what one can do */
+.fight .foot { left: calc(var(--edge) * 0.9); right: calc(var(--edge) * 0.9); bottom: calc(var(--edge) * 0.45); display: grid; gap: 0.3rem; }
+.fight .foot::before { content: ""; position: absolute; z-index: -1; left: calc(var(--edge) * -1); right: calc(var(--edge) * -1); bottom: calc(var(--edge) * -0.5); height: 13rem; background: linear-gradient(transparent, rgb(6 9 13 / 0.72)); pointer-events: none; }
+.fight.repeating .foot { bottom: 11.5%; left: 8%; right: 8%; padding: 0 1rem 0.3rem; }
+.fight.repeating .foot::before { bottom: 0; left: 0; right: 0; }
+.fight.repeating .waits { top: 7.5%; text-shadow: 0 0 0.5rem rgb(6 9 13 / 0.9); }
+.fight .passage { display: flex; align-items: center; gap: 1.2rem; font-size: var(--t1); }
+.fight .passage .stamp { display: grid; justify-items: start; min-width: 4.4em; line-height: 1.18; }
+.fight .passage .stamp span { color: var(--ink-2); font-size: var(--t0); }
+.fight .passage .stamp b { font-size: var(--t2); font-weight: 500; }
+.fight .passage .now { min-height: 2.6rem; font-weight: 600; }
+.fight .passage .now:disabled { color: var(--ink-2); text-decoration: none; }
+.fight[data-phase=intro] .passage, .fight.ends .passage { display: none; }
+.pick-round { color: var(--ink); font: inherit; background: transparent; border: 0; border-bottom: var(--hair) solid var(--line-2); padding: 0.35rem 0; cursor: pointer; }
+.pick-round option { color: var(--ink); background: var(--blue); }
+.fight .ruler { flex: 1; min-width: 0; height: 4.6rem; cursor: pointer; touch-action: none; transition: opacity 0.4s; }
+.fight .ruler canvas { display: block; width: 100%; height: 100%; }
+.fight .keys-row { display: flex; align-items: center; gap: 2rem; min-height: 2.4rem; font-size: var(--t2); transition: opacity 0.5s; }
+.fight.rests .keys-row { opacity: 0; }
+.fight[data-phase=intro] .keys-row { opacity: 1; }
+.fight[data-phase=intro] .keys-row > :not(.skip, .gap) { display: none; }
+.fight .keys-row:focus-within, .fight .keys-row:hover { opacity: 1; }
+.fight .keys-row .gap { flex: 1; }
+.fight .keys-row .link { text-decoration: none; white-space: nowrap; }
+.fight .keys-row .link:hover { text-decoration: underline; }
+.fight .speeds { display: flex; align-items: center; gap: 0.25rem; }
+.fight .speeds span { margin-right: 0.5rem; color: var(--ink-2); }
+.fight .speeds button { min-width: 2.2rem; height: 2.2rem; text-align: center; border-bottom: var(--thick) solid transparent; }
+.fight .speeds button[aria-checked=true] { border-color: var(--ink); font-weight: 600; }
+.fight .speeds button:hover { border-color: var(--line-2); }
+
+/* the count: ten marks round a number */
+.fight .count { left: 0; top: 0; width: 0; height: 0; }
+.fight .dial { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; }
+.fight .dial > * { grid-area: 1 / 1; }
+.fight .tens .under { fill: rgb(7 30 49 / 0.82); }
+.fight .tens path { fill: none; stroke: var(--line-2); stroke-width: 9; }
+.fight .tens .full { stroke: var(--red); stroke-width: 16; }
+.fight .pen path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.fight .count p { position: absolute; top: 7.4rem; transform: translateX(-50%); width: max-content; font-size: var(--t3); font-weight: 500; white-space: nowrap; }
+.fight .count p b { font-weight: 600; }
+.fight .thump { animation: thump 0.24s cubic-bezier(0.1, 0.9, 0.25, 1) backwards; }
+@keyframes thump { from { transform: scale(1.75); opacity: 0; } }
+
+/* the end: a strip of the paper, and the word written over it with one hard stroke */
+.fight .strike { left: 0; right: 0; bottom: 11%; padding: 2.7rem 0 1.9rem; display: grid; justify-items: center; gap: 1.7rem; background: rgb(12 47 75 / 0.94); border: solid var(--ink); border-width: var(--medium) 0; animation: strikes 0.16s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+@keyframes strikes { from { clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+.fight .hard path { stroke-dasharray: 1.02; stroke-dashoffset: 1.02; animation: drawn 0.11s linear forwards; animation-delay: calc(0.1s + var(--k) * 0.022s); }
+.fight .strike p { font-size: 2rem; line-height: 1.3; animation: comes 0.25s var(--out) 0.55s backwards; }
+.fight .strike p span { display: inline-flex; align-items: center; gap: 0.8rem; }
+.fight .strike p b { font-weight: 600; }
+.fight.struck .foot, .fight.struck .side .kh-eye, .fight.struck .side .how, .fight.struck .side .mind, .fight.struck .side .turns, .fight.struck .side canvas { opacity: 0; transition: none; }
+.fight.struck { animation: jolt 0.34s linear 0.1s; }
+@keyframes jolt { 0%, 100% { transform: none; } 12% { transform: translate(0, 0.7rem); } 34% { transform: translate(-0.2rem, -0.35rem); } 58% { transform: translate(0.12rem, 0.16rem); } }
+.calm .fight.struck { animation: none; }
+
+/* on a phone: names and plans in the corners, the time between them */
+.narrow .fight .words { display: grid; }
+.narrow .fight .corner { top: var(--edge); gap: 0.7rem; }
+.narrow .fight .corner .by { font-size: var(--t1); }
+.narrow .fight .robot { top: 20%; height: 24%; width: 44%; }
+.narrow .fight .tale { left: var(--edge); right: var(--edge); top: 47%; bottom: 11rem; }
+.narrow .fight .tale .versus { gap: 0.6rem; height: 1.7rem; }
+.narrow .fight .tale b { font-size: var(--t0); }
+.narrow .fight .sofar { left: var(--edge); right: var(--edge); }
+.narrow .fight .sofar span { display: none; }
+.narrow .fight .robot.a { left: var(--edge); }
+.narrow .fight .robot.b { right: var(--edge); }
+.narrow .fight .side { gap: 0.25rem; }
+.narrow .fight .side .called { gap: 0.5rem; }
+.narrow .fight .called .dot { width: 0.8rem; height: 0.8rem; }
+.narrow .fight .side .by { display: none; }
+.narrow .fight .how { font-size: var(--t0); max-width: 44vw; }
+.narrow .fight .turns { display: none; }
+.narrow .fight .side .plan { max-width: 42vw; font-size: var(--t0); }
+.narrow .fight .time { top: calc(var(--edge) * 0.8); }
+.narrow .fight .time p { display: none; }
+.narrow .fight .card { bottom: 7rem; grid-template-columns: 1fr; padding: 1.3rem var(--edge) 1.1rem; gap: 0.5rem; }
+.narrow .fight .card > * { grid-column: 1 !important; grid-row: auto !important; }
+.narrow .fight .tell, .narrow .fight .tell:is(.left, .right) { bottom: 11.7rem; width: calc(100vw - var(--edge) * 2); max-width: none; }
+.narrow .fight .tell b { font-size: 1.5rem; }
+.narrow .fight .tell p { font-size: var(--t1); }
+.narrow .fight .foot { bottom: 0.8rem; }
+.narrow .fight.repeating .foot { bottom: 11.5%; }
+.narrow .fight .passage { gap: 0.65rem; }
+.narrow .fight .passage .stamp { min-width: 0; }
+.narrow .fight .passage .stamp b { font-size: var(--t1); }
+.narrow .fight .passage .pick-round { max-width: 8.6em; }
+.narrow .fight .keys-row { flex-wrap: wrap; gap: 0.2rem 1.3rem; font-size: var(--t1); }
+.narrow .fight .keys-row .link, .narrow .fight .speeds button { min-height: 2.75rem; }
+.narrow .fight .count p { font-size: var(--t2); top: 4.9rem; width: 8.8rem; white-space: normal; text-align: center; line-height: 1.25; }
+.narrow .fight .strike p { font-size: var(--t2); text-align: center; padding: 0 var(--edge); }
+.narrow .fight .strike p span { display: inline; }
+.narrow .fight .strike .dot { margin-right: 0.5rem; }
+.fight .waits { left: 0; right: 0; top: 11rem; text-align: center; font-size: var(--t2); font-weight: 500; text-shadow: 0 0 0.5rem rgb(6 9 13 / 0.9); }
+.narrow .fight .waits { top: 15rem; padding: 0 var(--edge); font-size: var(--t1); text-wrap: balance; }
+.leaf.fight.comes > .waits { animation: none; }
+
+/* ---- what they say to each other: before the first bell, on the sheet, and after the last round */
+.fight .opens { transition: opacity 0.4s; }
+.fight.speaks .opens { bottom: auto; top: 14%; font-size: var(--t0); }
+.fight.speaks .tale, .fight.speaks .told { display: none; }
+.fight .face-off { position: absolute; left: var(--edge); right: var(--edge); bottom: calc(100% - var(--room) + var(--edge)); display: grid; justify-items: center; gap: 1rem; }
+.fight .lines { display: grid; gap: 0.7rem; width: 100%; }
+.spoke { max-width: 30rem; font-size: var(--t3); line-height: 1.28; font-weight: 400; color: color-mix(in srgb, var(--mine) 62%, var(--ink)); text-wrap: balance; }
+.fight .spoke.b { justify-self: end; text-align: right; }
+.spoke.fresh { animation: speaks 0.9s both; }
+@keyframes speaks { from { opacity: 0; transform: translateY(0.4rem); } }
+.fight .turn { min-height: 1.4em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fight .turn.a { justify-self: start; }
+.fight .turn.b { justify-self: end; }
+.narrow .spoke { font-size: var(--t2); max-width: 85%; }
+.last-words { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; }
+.last-words .spoke { font-size: var(--t2); max-width: 26rem; }
+.last-words small { color: var(--ink-2); font-size: var(--t0); }
+
+/* ---- an evening: until the bell there is one word of the page, and after it the way out */
+.fight .pass { position: absolute; right: var(--edge); bottom: var(--edge); font-size: var(--t2); }
+.away .fight :is(.foot, .pass, .tell, .card, .strike) { translate: 0 calc(-1 * var(--status)); }
+.fight .pass .link { pointer-events: auto; }
+.fight .pass span { margin-right: 1.4rem; }
+.fight.ends .foot { opacity: 1; }
+.fight.ends .foot::before { display: none; }                   /* there is no clock to read any more, and the evening writes its words where it was dark */
+.fight.ends .side, .fight.ends .time, .fight.ends .tell, .fight.ends .leads, .fight.ends .ruler, .fight.ends .keys-row > :not(.gap):not(:last-child) { display: none; }

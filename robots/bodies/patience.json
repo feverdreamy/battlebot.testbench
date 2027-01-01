@@ -1,0 +1,1083 @@
+{
+ "format": 1,
+ "name": "Patience",
+ "class": "heavy",
+ "about": "Three legs a third of a turn apart, like a stool. Its joints are brushed gearmotors through strain wave gears of 100 to 1: enormous strength, no play, and they hold without current.",
+ "limits": {
+  "mass": 110,
+  "money": 60000,
+  "size": [
+   1800,
+   1800,
+   1300
+  ],
+  "volts": 105
+ },
+ "paint": {
+  "base": "#6a7b3a",
+  "accent": "#2c2f26",
+  "trim": "#e6dfc3"
+ },
+ "materials": {},
+ "parts": {
+  "seat": {
+   "material": "al7075",
+   "code": "return cyl(158, 7).move(0, 0, 393.5).sub(cyl(24, 29).move(56, 97, 395.5), cyl(24, 29).move(-112, 0, 395.5), cyl(24, 29).move(56, -97, 395.5))"
+  },
+  "cheek": {
+   "material": "al7075",
+   "code": "return union(box(96, 4, 108, {chamfer: 1}).move(0, 22, 336), box(96, 36, 6, {chamfer: 1.5}).move(0, 6, 387), box(4, 24, 8, {chamfer: 1}).move(-46, 12, 386), box(4, 24, 8, {chamfer: 1}).move(46, 12, 386)).sub(cyl(35.5, 20, {axis: 'y'}).move(0, 20, 330))"
+  },
+  "thigh": {
+   "material": "al7075",
+   "code": "return hull(cyl(40, 4.4, {axis: 'y'}).move(0, 27.2, 330), cyl(50, 4.4, {axis: 'y'}).move(92, 27.2, 208)).sub(cyl(35.5, 20, {axis: 'y'}).move(92, 30, 208))"
+  },
+  "shin": {
+   "material": "al7075",
+   "code": "return union(hull(cyl(40, 7.4, {axis: 'y'}).move(92, 20.7, 208), cyl(14, 7.4, {axis: 'y'}).move(122, 20.7, 34)).sub(cyl(7, 11.4, {axis: 'y'}).move(102, 20.7, 150), cyl(7, 11.4, {axis: 'y'}).move(112, 20.7, 92)), box(36, 7.4, 22, {chamfer: 1.8}).move(122, 20.7, 29), box(36, 38.4, 6, {chamfer: 1.5}).move(122, 5.2, 21))"
+  },
+  "pad": {
+   "material": "rubber",
+   "code": "return cyl(19, 18).move(122, 4, 9)"
+  }
+ },
+ "links": {
+  "lift_a": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    100,
+    0,
+    330
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -60,
+    60
+   ]
+  },
+  "knee_a": {
+   "on": "lift_a",
+   "type": "hinge",
+   "at": [
+    192,
+    0,
+    208
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -60,
+    60
+   ]
+  },
+  "lift_b": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -50,
+    86.6,
+    330
+   ],
+   "axis": [
+    -0.87,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -60,
+    60
+   ]
+  },
+  "knee_b": {
+   "on": "lift_b",
+   "type": "hinge",
+   "at": [
+    -96,
+    166.28,
+    208
+   ],
+   "axis": [
+    -0.87,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -60,
+    60
+   ]
+  },
+  "lift_c": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -50,
+    -86.6,
+    330
+   ],
+   "axis": [
+    0.87,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -60,
+    60
+   ]
+  },
+  "knee_c": {
+   "on": "lift_c",
+   "type": "hinge",
+   "at": [
+    -96,
+    -166.28,
+    208
+   ],
+   "axis": [
+    0.87,
+    -0.5,
+    0
+   ],
+   "limits": [
+    -60,
+    60
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "seat",
+   "use": "seat",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "cheek_a",
+   "use": "cheek",
+   "at": [
+    100,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "g_lift_a",
+   "use": "gearhead-wave-100",
+   "at": [
+    100,
+    0,
+    330
+   ],
+   "rot": [
+    0,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "cheek_a"
+    ]
+   }
+  },
+  {
+   "id": "m_lift_a",
+   "use": "gm-42-620",
+   "at": [
+    100,
+    -75.6,
+    330
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "g_lift_a"
+    ]
+   }
+  },
+  {
+   "id": "thigh_a",
+   "use": "thigh",
+   "link": "lift_a",
+   "at": [
+    100,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "g_knee_a",
+   "use": "gearhead-wave-100",
+   "link": "lift_a",
+   "at": [
+    192,
+    49.4,
+    208
+   ],
+   "rot": [
+    -180,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "thigh_a"
+    ]
+   }
+  },
+  {
+   "id": "m_knee_a",
+   "use": "gm-42-620",
+   "link": "lift_a",
+   "at": [
+    192,
+    125,
+    208
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "g_knee_a"
+    ]
+   }
+  },
+  {
+   "id": "shin_a",
+   "use": "shin",
+   "link": "knee_a",
+   "at": [
+    100,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "pad_a",
+   "use": "pad",
+   "link": "knee_a",
+   "at": [
+    100,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "shin_a"
+    ]
+   }
+  },
+  {
+   "id": "esc_a",
+   "use": "escb-2x25",
+   "at": [
+    116,
+    0,
+    405.2
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "cheek_b",
+   "use": "cheek",
+   "at": [
+    -50,
+    86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "g_lift_b",
+   "use": "gearhead-wave-100",
+   "at": [
+    -50,
+    86.6,
+    330
+   ],
+   "rot": [
+    120,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "cheek_b"
+    ]
+   }
+  },
+  {
+   "id": "m_lift_b",
+   "use": "gm-42-620",
+   "at": [
+    15.47,
+    124.4,
+    330
+   ],
+   "rot": [
+    -120,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "g_lift_b"
+    ]
+   }
+  },
+  {
+   "id": "thigh_b",
+   "use": "thigh",
+   "link": "lift_b",
+   "at": [
+    -50,
+    86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ]
+  },
+  {
+   "id": "g_knee_b",
+   "use": "gearhead-wave-100",
+   "link": "lift_b",
+   "at": [
+    -138.78,
+    141.58,
+    208
+   ],
+   "rot": [
+    -60,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "thigh_b"
+    ]
+   }
+  },
+  {
+   "id": "m_knee_b",
+   "use": "gm-42-620",
+   "link": "lift_b",
+   "at": [
+    -204.25,
+    103.78,
+    208
+   ],
+   "rot": [
+    60,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "g_knee_b"
+    ]
+   }
+  },
+  {
+   "id": "shin_b",
+   "use": "shin",
+   "link": "knee_b",
+   "at": [
+    -50,
+    86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ]
+  },
+  {
+   "id": "pad_b",
+   "use": "pad",
+   "link": "knee_b",
+   "at": [
+    -50,
+    86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    120
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "shin_b"
+    ]
+   }
+  },
+  {
+   "id": "esc_b",
+   "use": "escb-2x25",
+   "at": [
+    0,
+    82,
+    405.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "cheek_c",
+   "use": "cheek",
+   "at": [
+    -50,
+    -86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    240
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "g_lift_c",
+   "use": "gearhead-wave-100",
+   "at": [
+    -50,
+    -86.6,
+    330
+   ],
+   "rot": [
+    -120,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "cheek_c"
+    ]
+   }
+  },
+  {
+   "id": "m_lift_c",
+   "use": "gm-42-620",
+   "at": [
+    -115.47,
+    -48.8,
+    330
+   ],
+   "rot": [
+    120,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "g_lift_c"
+    ]
+   }
+  },
+  {
+   "id": "thigh_c",
+   "use": "thigh",
+   "link": "lift_c",
+   "at": [
+    -50,
+    -86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    240
+   ]
+  },
+  {
+   "id": "g_knee_c",
+   "use": "gearhead-wave-100",
+   "link": "lift_c",
+   "at": [
+    -53.22,
+    -190.98,
+    208
+   ],
+   "rot": [
+    60,
+    -90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "thigh_c"
+    ]
+   }
+  },
+  {
+   "id": "m_knee_c",
+   "use": "gm-42-620",
+   "link": "lift_c",
+   "at": [
+    12.25,
+    -228.78,
+    208
+   ],
+   "rot": [
+    -60,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "g_knee_c"
+    ]
+   }
+  },
+  {
+   "id": "shin_c",
+   "use": "shin",
+   "link": "knee_c",
+   "at": [
+    -50,
+    -86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    240
+   ]
+  },
+  {
+   "id": "pad_c",
+   "use": "pad",
+   "link": "knee_c",
+   "at": [
+    -50,
+    -86.6,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    240
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "shin_c"
+    ]
+   }
+  },
+  {
+   "id": "esc_c",
+   "use": "escb-2x25",
+   "at": [
+    0,
+    -83,
+    405.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-6s-3300",
+   "at": [
+    0,
+    0,
+    323.8
+   ],
+   "rot": [
+    90,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "brain",
+   "use": "body-computer-32",
+   "at": [
+    -20,
+    2,
+    404.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "board",
+   "use": "pdb-6",
+   "at": [
+    56,
+    26,
+    398.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "seat"
+    ]
+   }
+  },
+  {
+   "id": "reg",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    56,
+    -16,
+    402.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    56,
+    -42,
+    402.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  }
+ ],
+ "drives": {
+  "d_lift_a": {
+   "type": "direct",
+   "from": "m_lift_a",
+   "use": "g_lift_a",
+   "to": "lift_a"
+  },
+  "d_knee_a": {
+   "type": "direct",
+   "from": "m_knee_a",
+   "use": "g_knee_a",
+   "to": "knee_a"
+  },
+  "d_lift_b": {
+   "type": "direct",
+   "from": "m_lift_b",
+   "use": "g_lift_b",
+   "to": "lift_b"
+  },
+  "d_knee_b": {
+   "type": "direct",
+   "from": "m_knee_b",
+   "use": "g_knee_b",
+   "to": "knee_b"
+  },
+  "d_lift_c": {
+   "type": "direct",
+   "from": "m_lift_c",
+   "use": "g_lift_c",
+   "to": "lift_c"
+  },
+  "d_knee_c": {
+   "type": "direct",
+   "from": "m_knee_c",
+   "use": "g_knee_c",
+   "to": "knee_c"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt90",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus",
+   "from": "kill.out",
+   "to": "board.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five",
+   "from": "board.in",
+   "to": "reg.in",
+   "awg": 20,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five_brain",
+   "from": "reg.out",
+   "to": "brain.power",
+   "awg": 22,
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_a",
+   "from": "board.out1",
+   "to": "esc_a.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_lift_a",
+   "from": "esc_a.motor",
+   "to": "m_lift_a.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_knee_a",
+   "from": "esc_a.motor2",
+   "to": "m_knee_a.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_a_signal",
+   "from": "brain.ch1",
+   "to": "esc_a.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_a_signal2",
+   "from": "brain.ch2",
+   "to": "esc_a.signal2",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_b",
+   "from": "board.out2",
+   "to": "esc_b.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_lift_b",
+   "from": "esc_b.motor",
+   "to": "m_lift_b.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_knee_b",
+   "from": "esc_b.motor2",
+   "to": "m_knee_b.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_b_signal",
+   "from": "brain.ch3",
+   "to": "esc_b.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_b_signal2",
+   "from": "brain.ch4",
+   "to": "esc_b.signal2",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_c",
+   "from": "board.out4",
+   "to": "esc_c.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_lift_c",
+   "from": "esc_c.motor",
+   "to": "m_lift_c.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_knee_c",
+   "from": "esc_c.motor2",
+   "to": "m_knee_c.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_c_signal",
+   "from": "brain.ch5",
+   "to": "esc_c.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_c_signal2",
+   "from": "brain.ch6",
+   "to": "esc_c.signal2",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0
+ },
+ "mech": {
+  "feet": {
+   "footL": "knee_b",
+   "footR": "knee_c",
+   "foot3": "knee_a"
+  }
+ }
+}

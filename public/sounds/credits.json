@@ -1,0 +1,55 @@
+{
+ "short": "Recordings: Work With Sounds (Museum of Municipal Engineering, Technical Museum of Slovenia, Torsten Nilsson, Werstas), CC BY 4.0, changed. Thanks to Joseph Sardin, BigSoundBank.",
+ "long": [
+  "Sounds of the machines made for battlebot.testbench by Neon.",
+  "With recordings from Work With Sounds, used under the licence CC BY 4.0. They were cut, filtered and layered with other sounds.",
+  "Work With Sounds (partner museum not noted): City Bus MAN SG 220 engine.",
+  "Museum of Municipal Engineering: TractorUrsusC328engine.",
+  "Technical Museum of Slovenia: CERannealingfurnace, Grindingimperfectionsfrombillets, Ingotcuttingsaw, MechanicalspringhammerATLAS4large, PneumatichammerZ300.",
+  "Torsten Nilsson: Metallatheusedtoproduceflywheels.",
+  "Werstas: IMAGearedHeadDrillPress.",
+  "Licence: https://creativecommons.org/licenses/by/4.0/",
+  "Thank you to Joseph Sardin, whose BigSoundBank gives its recordings to everybody."
+ ],
+ "recordings": [
+  {
+   "name": "City Bus MAN SG 220 engine",
+   "by": ""
+  },
+  {
+   "name": "TractorUrsusC328engine",
+   "by": "Museum of Municipal Engineering"
+  },
+  {
+   "name": "CERannealingfurnace",
+   "by": "Technical Museum of Slovenia"
+  },
+  {
+   "name": "Grindingimperfectionsfrombillets",
+   "by": "Technical Museum of Slovenia"
+  },
+  {
+   "name": "Ingotcuttingsaw",
+   "by": "Technical Museum of Slovenia"
+  },
+  {
+   "name": "MechanicalspringhammerATLAS4large",
+   "by": "Technical Museum of Slovenia"
+  },
+  {
+   "name": "PneumatichammerZ300",
+   "by": "Technical Museum of Slovenia"
+  },
+  {
+   "name": "Metallatheusedtoproduceflywheels",
+   "by": "Torsten Nilsson"
+  },
+  {
+   "name": "IMAGearedHeadDrillPress",
+   "by": "Werstas"
+  }
+ ],
+ "check": [
+  "nobody is named for the recording City Bus MAN SG 220 engine"
+ ]
+}

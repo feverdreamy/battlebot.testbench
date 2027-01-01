@@ -1,0 +1,977 @@
+{
+ "format": 1,
+ "name": "Quayside",
+ "class": "heavy",
+ "about": "A flat cart on four driven wheels with an arm of four joints that reaches 0.75 m past its turntable. The pack is the ballast.",
+ "limits": {
+  "mass": 110,
+  "money": 60000,
+  "size": [
+   1800,
+   1800,
+   1300
+  ],
+  "volts": 105
+ },
+ "paint": {
+  "base": "#8a4f7d",
+  "accent": "#33312e",
+  "trim": "#eadfe6"
+ },
+ "materials": {},
+ "parts": {
+  "side_l": {
+   "material": "al7075",
+   "code": "return box(452, 5, 81, {chamfer: 1.3}).move(0, 124.5, 74.5)"
+  },
+  "side_r": {
+   "material": "al7075",
+   "code": "return box(452, 5, 81, {chamfer: 1.3}).move(0, -124.5, 74.5)"
+  },
+  "belly": {
+   "material": "al6061",
+   "code": "return union(box(452, 244, 6, {chamfer: 1.5}).move(0, 0, 37), box(328, 5, 16, {chamfer: 1.3}).move(0, 119.5, 46), box(328, 5, 16, {chamfer: 1.3}).move(0, -119.5, 46))"
+  },
+  "deck": {
+   "material": "al7075",
+   "code": "return union(box(452, 254, 6, {chamfer: 1.5}).move(0, 0, 118), box(444, 5, 20, {chamfer: 1.3}).move(0, 119.5, 107), box(444, 5, 20, {chamfer: 1.3}).move(0, -119.5, 107))"
+  },
+  "post": {
+   "material": "al7075",
+   "code": "return union(box(112, 124, 8, {chamfer: 2}).move(70, -22, 191), box(112, 10, 140, {chamfer: 2}).move(70, -44, 257), box(12, 45, 64, {chamfer: 2}).move(20, -61.5, 219))"
+  },
+  "upper": {
+   "material": "al7075",
+   "code": "return hull(cyl(52, 8, {axis: 'y'}).move(70, 49, 271), cyl(42, 8, {axis: 'y'}).move(-110, 49, 424)).sub(cyl(21, 12, {axis: 'y'}).move(25, 49, 309.3), cyl(21, 12, {axis: 'y'}).move(-20, 49, 347.5), cyl(21, 12, {axis: 'y'}).move(-65, 49, 385.8))"
+  },
+  "fore": {
+   "material": "al7075",
+   "code": "return hull(cyl(38, 7, {axis: 'y'}).move(-110, -22.5, 424), cyl(30, 7, {axis: 'y'}).move(205, -22.5, 470)).sub(cyl(15, 11, {axis: 'y'}).move(-47, -22.5, 433.2), cyl(15, 11, {axis: 'y'}).move(16, -22.5, 442.4), cyl(15, 11, {axis: 'y'}).move(79, -22.5, 451.6), cyl(15, 11, {axis: 'y'}).move(142, -22.5, 460.8))"
+  },
+  "pick": {
+   "material": "s7",
+   "code": "return union(hull(cyl(26, 7, {axis: 'y'}).move(205, 34.5, 470), cyl(16, 7, {axis: 'y'}).move(300, 34.5, 452)), hull(box(28, 26, 44, {chamfer: 2}).move(304, 35, 454), box(8, 6, 6, {chamfer: 1.5}).move(304, 35, 393)))"
+  }
+ },
+ "links": {
+  "slew": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    70,
+    0,
+    121
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "limits": [
+    -170,
+    170
+   ]
+  },
+  "shoulder": {
+   "on": "slew",
+   "type": "hinge",
+   "at": [
+    70,
+    0,
+    271
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -20,
+    130
+   ]
+  },
+  "elbow": {
+   "on": "shoulder",
+   "type": "hinge",
+   "at": [
+    -110,
+    0,
+    424
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -150,
+    22
+   ]
+  },
+  "wrist": {
+   "on": "elbow",
+   "type": "hinge",
+   "at": [
+    205,
+    0,
+    470
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -100,
+    100
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "side_l",
+   "use": "side_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_wheel_fl",
+   "use": "gm-bl-42-1100",
+   "at": [
+    190,
+    64,
+    62.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_fl",
+   "use": "wheel-solid-125",
+   "at": [
+    190,
+    149,
+    62.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_fl",
+    "hub": "hub-10"
+   }
+  },
+  {
+   "id": "m_wheel_rl",
+   "use": "gm-bl-42-1100",
+   "at": [
+    -190,
+    64,
+    62.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rl",
+   "use": "wheel-solid-125",
+   "at": [
+    -190,
+    149,
+    62.5
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_rl",
+    "hub": "hub-10"
+   }
+  },
+  {
+   "id": "side_r",
+   "use": "side_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_wheel_fr",
+   "use": "gm-bl-42-1100",
+   "at": [
+    190,
+    -64,
+    62.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_fr",
+   "use": "wheel-solid-125",
+   "at": [
+    190,
+    -149,
+    62.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_fr",
+    "hub": "hub-10"
+   }
+  },
+  {
+   "id": "m_wheel_rr",
+   "use": "gm-bl-42-1100",
+   "at": [
+    -190,
+    -64,
+    62.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rr",
+   "use": "wheel-solid-125",
+   "at": [
+    -190,
+    -149,
+    62.5
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_wheel_rr",
+    "hub": "hub-10"
+   }
+  },
+  {
+   "id": "belly",
+   "use": "belly",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 12,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l",
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "deck",
+   "use": "deck",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 12,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l",
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-12s-5000",
+   "at": [
+    -20,
+    0,
+    64.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc_fl",
+   "use": "esc-foc-50-12s",
+   "at": [
+    124,
+    56,
+    48.6
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc_fr",
+   "use": "esc-foc-50-12s",
+   "at": [
+    124,
+    -56,
+    48.6
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc_rl",
+   "use": "esc-foc-50-12s",
+   "at": [
+    -130,
+    56,
+    48.6
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc_rr",
+   "use": "esc-foc-50-12s",
+   "at": [
+    -130,
+    -56,
+    48.6
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "brain",
+   "use": "body-computer-32",
+   "at": [
+    -150,
+    2,
+    128.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "board",
+   "use": "pdb-6",
+   "at": [
+    -74,
+    26,
+    122.9
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "reg",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    -74,
+    -16,
+    126.6
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    -74,
+    -42,
+    126.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "m_slew",
+   "use": "joint-120",
+   "at": [
+    70,
+    0,
+    151
+   ],
+   "rot": [
+    90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "post",
+   "use": "post",
+   "link": "slew",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_shoulder",
+   "use": "joint-200",
+   "link": "slew",
+   "at": [
+    70,
+    0,
+    271
+   ],
+   "rot": [
+    180,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "post"
+    ]
+   }
+  },
+  {
+   "id": "upper",
+   "use": "upper",
+   "link": "shoulder",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_elbow",
+   "use": "joint-50",
+   "link": "shoulder",
+   "at": [
+    -110,
+    16,
+    424
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "upper"
+    ]
+   }
+  },
+  {
+   "id": "fore",
+   "use": "fore",
+   "link": "elbow",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_wrist",
+   "use": "joint-25",
+   "link": "elbow",
+   "at": [
+    205,
+    3,
+    470
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "fore"
+    ]
+   }
+  },
+  {
+   "id": "pick",
+   "use": "pick",
+   "link": "wrist",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "drives": {
+  "d_slew": {
+   "type": "servo",
+   "from": "m_slew",
+   "to": "slew"
+  },
+  "d_shoulder": {
+   "type": "servo",
+   "from": "m_shoulder",
+   "to": "shoulder"
+  },
+  "d_elbow": {
+   "type": "servo",
+   "from": "m_elbow",
+   "to": "elbow"
+  },
+  "d_wrist": {
+   "type": "servo",
+   "from": "m_wrist",
+   "to": "wrist"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt90",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus",
+   "from": "kill.out",
+   "to": "board.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five",
+   "from": "board.in",
+   "to": "reg.in",
+   "awg": 20,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five_brain",
+   "from": "reg.out",
+   "to": "brain.power",
+   "awg": 22,
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_slew",
+   "from": "board.out1",
+   "to": "m_slew.power",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_slew",
+   "from": "brain.ch1",
+   "to": "m_slew.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_shoulder",
+   "from": "board.out4",
+   "to": "m_shoulder.power",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_shoulder",
+   "from": "brain.ch2",
+   "to": "m_shoulder.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_elbow",
+   "from": "m_shoulder.power",
+   "to": "m_elbow.power",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_elbow",
+   "from": "brain.ch3",
+   "to": "m_elbow.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_wrist",
+   "from": "m_elbow.power",
+   "to": "m_wrist.power",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_wrist",
+   "from": "brain.ch4",
+   "to": "m_wrist.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_fl",
+   "from": "board.out2",
+   "to": "esc_fl.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_wheel_fl",
+   "from": "esc_fl.motor",
+   "to": "m_wheel_fl.leads",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_fl_signal",
+   "from": "brain.ch5",
+   "to": "esc_fl.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_fr",
+   "from": "board.out5",
+   "to": "esc_fr.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_wheel_fr",
+   "from": "esc_fr.motor",
+   "to": "m_wheel_fr.leads",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_fr_signal",
+   "from": "brain.ch6",
+   "to": "esc_fr.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_rl",
+   "from": "board.out3",
+   "to": "esc_rl.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_wheel_rl",
+   "from": "esc_rl.motor",
+   "to": "m_wheel_rl.leads",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_rl_signal",
+   "from": "brain.ch7",
+   "to": "esc_rl.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_rr",
+   "from": "board.out6",
+   "to": "esc_rr.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_wheel_rr",
+   "from": "esc_rr.motor",
+   "to": "m_wheel_rr.leads",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_rr_signal",
+   "from": "brain.ch8",
+   "to": "esc_rr.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0
+ },
+ "mech": {
+  "hands": {
+   "handR": {
+    "link": "wrist"
+   }
+  }
+ }
+}

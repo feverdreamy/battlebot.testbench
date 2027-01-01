@@ -1,0 +1,9 @@
+/* A program, as it was written */
+.code { overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; font: 400 0.98rem/1.62 ui-monospace, "Cascadia Mono", Consolas, monospace; font-variant-ligatures: none; user-select: text; tab-size: 2; }
+.code ol { counter-reset: line; padding: 0; margin: 0; list-style: none; }
+.code li { white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 5.2rem; text-indent: -1.6rem; position: relative; counter-increment: line; }
+.code li::before { content: counter(line); position: absolute; left: 0; text-indent: 0; width: 2.4rem; text-align: right; color: var(--ink-2); opacity: 0.75; font-size: 0.86rem; user-select: none; }
+.code i { font-style: normal; color: var(--ink-2); }
+.sheet-of-code { position: absolute; top: calc(var(--edge) - 0.2rem); height: calc(var(--room) - var(--edge) * 1.6); }
+.sheet-of-code .code { height: 100%; }
+.narrow .code { font-size: 0.86rem; max-height: 60vh; margin-top: 1rem; }

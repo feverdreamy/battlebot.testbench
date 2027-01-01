@@ -1,0 +1,2518 @@
+{
+ "format": 1,
+ "name": "Rainbow Mare",
+ "class": "feather",
+ "about": "Clothes Horse with wings, a horn, lashes and a rainbow for a mane.",
+ "paint": {
+  "base": "#f3dfee",
+  "accent": "#8a6bd1",
+  "trim": "#ffffff"
+ },
+ "materials": {},
+ "parts": {
+  "frame": {
+   "material": "al7075",
+   "thickness": 5,
+   "colour": "accent",
+   "note": "Inner side plate. The leg motors bolt to it, and the hip of the kicking legs runs through its raised end.",
+   "code": "const body = poly([[-130, 21], [130, 21], [130, 152], [112, 166], [66, 166], [54, 142], [-66, 142], [-96, 166], [-122, 203], [-164, 203], [-164, 172], [-130, 118]]).round(9)\nreturn body.sub(rect(76, 52, {r: 10}).move(0, 88), circle(9).move(112, 128), circle(10).move(-124, 152))"
+  },
+  "flank": {
+   "material": "al7075",
+   "thickness": 5,
+   "colour": "base",
+   "note": "Outer side plate. It carries the outer end of both crankshafts, so that a kick on a leg does not bend them.",
+   "code": "const line = path([[-128, 100], [-112, 124], [-60, 130], [0, 141], [60, 134], [104, 128], [126, 108], [120, 76], [96, 64], [40, 74], [-30, 72], [-96, 62], [-124, 76]], {closed: true, smooth: true})\nreturn line.sub(slot(58, 26).move(0, 96), circle(3).ring(1, 0).move(300, 0))"
+  },
+  "floor": {
+   "material": "steel-4130",
+   "thickness": 8,
+   "note": "Heavy on purpose. A thing on legs wants its weight low.",
+   "code": "return rect(260, 112, {r: 4})"
+  },
+  "cleat": {
+   "material": "al6061",
+   "code": "return box(250, 12, 12, {chamfer: 1})"
+  },
+  "disc": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "trim",
+   "note": "Web of a crankshaft. All sixteen are the same.",
+   "code": "return circle(37).sub(...range(3).map((i) => circle(8).move(24, 0).turn(150 + i * 120)))"
+  },
+  "legs": {
+   "material": "al7075",
+   "thickness": 10,
+   "colour": "base",
+   "note": "A fore leg and a hind leg in one piece. The slots save weight where nothing bends.",
+   "code": "const back = [[-82, 15], [-40, 5], [0, 2], [40, 5], [82, 15]]\nconst fore = [[104, 4], [110, -16], [104, -40], [111, -57], [111, -69], [87, -69], [92, -56], [87, -40], [85, -22], [68, -12]]\nconst belly = [[40, -13], [0, -14], [-40, -13], [-72, -14]]\nconst hind = [[-92, -26], [-108, -44], [-103, -56], [-101, -69], [-126, -69], [-122, -56], [-127, -43], [-112, -18], [-104, 4]]\nreturn poly([...back, ...fore, ...belly, ...hind]).round(3).add(circle(18).move(82, 0), circle(18).move(-82, 0)).sub(slot(52, 7).move(28, -4.5), slot(52, 7).move(-28, -4.5))"
+  },
+  "hoof": {
+   "material": "rubber",
+   "colour": "trim",
+   "note": "Tyre rubber, bolted on from below.",
+   "code": "return box(30, 16, 10, {r: 3})"
+  },
+  "yoke": {
+   "material": "al7075",
+   "note": "Holds the frames apart and the foot of the ram between its cheeks.",
+   "code": "return box(44, 116, 28, {chamfer: 2}).move(5, 0, 0).sub(box(40, 38, 60).move(-3, 0, 0), box(40, 26, 60).move(-16, 45, 0).turn(0, 0, 0).trim([0, 0, 1], -100))"
+  },
+  "thigh": {
+   "material": "al7075",
+   "thickness": 10,
+   "colour": "base",
+   "note": "Kicking leg. The ram pushes on the pin close under the hip, so that eight centimetres of rod make a third of a turn.",
+   "code": "const line = poly([[-14, 8], [14, 8], [24, -10], [40, -28], [40, -48], [26, -58], [10, -80], [0, -106], [-4, -142], [-22, -142], [-22, -106], [-17, -78], [-14, -50]])\nreturn line.round(4).add(circle(18), circle(13).move(26.8, -39.8)).sub(circle(5).move(-6, -88), circle(5).move(-1, -34))"
+  },
+  "shoe": {
+   "material": "s7",
+   "finish": "raw",
+   "note": "Horseshoe. This is what the other one feels.",
+   "code": "const u = path([[-13, -20], [-17, 0], [-9, 17], [9, 17], [17, 0], [13, -20]], {width: 9, smooth: true})\nreturn union(u.extrude(12, {centre: true}).turn(90, 0, 90), box(8, 40, 30, {chamfer: 1.5}).move(9.9, 0, 0))"
+  },
+  "rack": {
+   "material": "ply",
+   "thickness": 8,
+   "finish": "raw",
+   "note": "Crossed slats, like every folding rack. Birch ply.",
+   "code": "const slat = path([[-56, 104], [58, 192]], {width: 17})\nreturn union(slat, slat.mirror('x'), circle(11).move(14, 134), circle(11).move(-14, 134)).sub(circle(6.2).move(14, 134), circle(6.2).move(-14, 134))"
+  },
+  "rod": {
+   "make": "shaft",
+   "d": 12,
+   "length": 296,
+   "material": "oak"
+  },
+  "head": {
+   "material": "ply",
+   "thickness": 15,
+   "colour": "#d9b07a",
+   "note": "Sawn from birch ply. It looks the other way during the fight, on purpose.",
+   "code": "const line = path([[-6, -20], [4, 54], [18, 92], [14, 120], [27, 107], [35, 124], [43, 104], [72, 92], [106, 62], [114, 42], [101, 29], [84, 34], [62, 46], [54, 26], [58, -20]], {closed: true}).round(3)\nreturn line.sub(slot(20, 2.4).turn(-30).move(98, 46), circle(2.6).move(105, 57))"
+  },
+  "mane": {
+   "material": "foam-eva",
+   "colour": "accent",
+   "thickness": 9,
+   "note": "A strip of foam.",
+   "code": "return poly([[-17, 30], [-7, 36], [-12, 52], [0, 57], [-5, 78], [9, 83], [4, 102], [13.8, 106], [15.2, 92], [1.5, 54], [-1.5, 28]])"
+  },
+  "eye": {
+   "material": "pla",
+   "infill": 0.4,
+   "colour": "#fdfdf6",
+   "code": "return cyl(9, 4, {axis: 'y'})"
+  },
+  "pupil": {
+   "material": "pla",
+   "infill": 0.4,
+   "colour": "#15171a",
+   "code": "return cyl(4.4, 2, {axis: 'y'})"
+  },
+  "post": {
+   "material": "al7075",
+   "note": "Ties the outer plate to the frame, above the legs.",
+   "code": "return cyl(6, 88, {axis: 'y'})"
+  },
+  "neck": {
+   "material": "al7075",
+   "code": "return union(box(6, 64, 26).move(3, 0, 0), box(62, 6, 26).move(31, 10.5, 0))"
+  },
+  "sock": {
+   "material": "rubber",
+   "colour": "#d8434e",
+   "code": "return poly([[-11, 7], [11, 7], [11, -16], [27, -24], [29, -35], [18, -40], [-8, -33], [-11, -22]]).round(4).sub(rect(23, 4).move(0, -10)).extrude(3, {centre: true}).add(cyl(9, 22, {axis: 'x'}))"
+  },
+  "towel": {
+   "material": "rubber",
+   "colour": "#f3f0e4",
+   "code": "return rect(58, 50, {r: 3}).move(0, -17).sub(rect(48, 3).move(0, -33), rect(48, 3).move(0, -27)).extrude(3, {centre: true}).add(cyl(9, 58, {axis: 'x'}))"
+  },
+  "shirt": {
+   "material": "rubber",
+   "colour": "#3f7fc4",
+   "code": "return poly([[-12, 7], [-32, 2], [-44, -18], [-31, -25], [-23, -16], [-23, -38], [23, -38], [23, -16], [31, -25], [44, -18], [32, 2], [12, 7]]).round(2).extrude(3, {centre: true}).add(cyl(9, 24, {axis: 'x'}))"
+  }
+ },
+ "links": {
+  "crank_lf": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    82,
+    118,
+    92
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "crank_lb": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    -82,
+    118,
+    92
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "legs_l1": {
+   "on": "crank_lf",
+   "type": "spin",
+   "at": [
+    82,
+    100,
+    118
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "legs_l2": {
+   "on": "crank_lf",
+   "type": "spin",
+   "at": [
+    59.483,
+    118,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "legs_l3": {
+   "on": "crank_lf",
+   "type": "spin",
+   "at": [
+    104.517,
+    136,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "crank_rf": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    82,
+    -118,
+    92
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "crank_rb": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    -82,
+    -118,
+    92
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "legs_r1": {
+   "on": "crank_rf",
+   "type": "spin",
+   "at": [
+    82,
+    -100,
+    118
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "legs_r2": {
+   "on": "crank_rf",
+   "type": "spin",
+   "at": [
+    59.483,
+    -118,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "legs_r3": {
+   "on": "crank_rf",
+   "type": "spin",
+   "at": [
+    104.517,
+    -136,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "towel": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    53,
+    107,
+    188
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -45,
+    26
+   ],
+   "note": "Hangs there and swings."
+  },
+  "shirt": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -53,
+    107,
+    188
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -26,
+    45
+   ],
+   "note": "Hangs there and swings."
+  },
+  "sock": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -53,
+    -107,
+    188
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -26,
+    45
+   ],
+   "note": "Hangs there and swings."
+  },
+  "kick": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -142.8,
+    0,
+    185.8
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -1,
+    105
+   ],
+   "note": "The hind legs that nobody walks on. Thrown all the way up they reach past the rack, which gets it off its back."
+  }
+ },
+ "items": [
+  {
+   "id": "floor",
+   "use": "floor",
+   "at": [
+    0,
+    0,
+    22
+   ]
+  },
+  {
+   "id": "cleat_l",
+   "use": "cleat",
+   "at": [
+    0,
+    52,
+    32
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "frame_l",
+   "use": "frame",
+   "at": [
+    0,
+    60.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "to": [
+     "cleat_l"
+    ]
+   }
+  },
+  {
+   "id": "gm_l",
+   "use": "gm-bl-42-1100",
+   "at": [
+    82,
+    0,
+    92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "frame_l"
+    ]
+   }
+  },
+  {
+   "id": "esc_l",
+   "use": "esc-60-6s",
+   "at": [
+    0,
+    69.6,
+    42
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4
+   }
+  },
+  {
+   "id": "hub_l",
+   "use": "hub-10",
+   "link": "crank_lf",
+   "at": [
+    82,
+    76,
+    92
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "web_lf1"
+    ]
+   }
+  },
+  {
+   "id": "flank_l",
+   "use": "flank",
+   "at": [
+    0,
+    154,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_lf1",
+   "use": "disc",
+   "link": "crank_lf",
+   "at": [
+    82,
+    91,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_lf2",
+   "use": "disc",
+   "link": "crank_lf",
+   "at": [
+    82,
+    109,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_lf3",
+   "use": "disc",
+   "link": "crank_lf",
+   "at": [
+    82,
+    127,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_lf4",
+   "use": "disc",
+   "link": "crank_lf",
+   "at": [
+    82,
+    145,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "throw_lf1",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_lf",
+   "at": [
+    82,
+    100,
+    118
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lf1",
+     "web_lf2"
+    ]
+   }
+  },
+  {
+   "id": "throw_lf2",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_lf",
+   "at": [
+    59.483,
+    118,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lf2",
+     "web_lf3"
+    ]
+   }
+  },
+  {
+   "id": "throw_lf3",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_lf",
+   "at": [
+    104.517,
+    136,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lf3",
+     "web_lf4"
+    ]
+   }
+  },
+  {
+   "id": "stub_lf",
+   "use": "shaft-12-hard",
+   "cut": 20,
+   "link": "crank_lf",
+   "at": [
+    82,
+    152,
+    92
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lf4"
+    ]
+   }
+  },
+  {
+   "id": "brg_lf",
+   "use": "bearing-6001",
+   "at": [
+    82,
+    154,
+    92
+   ]
+  },
+  {
+   "id": "web_lb1",
+   "use": "disc",
+   "link": "crank_lb",
+   "at": [
+    -82,
+    91,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_lb2",
+   "use": "disc",
+   "link": "crank_lb",
+   "at": [
+    -82,
+    109,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_lb3",
+   "use": "disc",
+   "link": "crank_lb",
+   "at": [
+    -82,
+    127,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_lb4",
+   "use": "disc",
+   "link": "crank_lb",
+   "at": [
+    -82,
+    145,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "throw_lb1",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_lb",
+   "at": [
+    -82,
+    100,
+    118
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lb1",
+     "web_lb2"
+    ]
+   }
+  },
+  {
+   "id": "throw_lb2",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_lb",
+   "at": [
+    -104.517,
+    118,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lb2",
+     "web_lb3"
+    ]
+   }
+  },
+  {
+   "id": "throw_lb3",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_lb",
+   "at": [
+    -59.483,
+    136,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lb3",
+     "web_lb4"
+    ]
+   }
+  },
+  {
+   "id": "stub_lb",
+   "use": "shaft-12-hard",
+   "cut": 20,
+   "link": "crank_lb",
+   "at": [
+    -82,
+    152,
+    92
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_lb4"
+    ]
+   }
+  },
+  {
+   "id": "brg_lb",
+   "use": "bearing-6001",
+   "at": [
+    -82,
+    154,
+    92
+   ]
+  },
+  {
+   "id": "legs_l1",
+   "use": "legs",
+   "link": "legs_l1",
+   "at": [
+    0,
+    100,
+    118
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eye_lf1",
+   "use": "bearing-6000",
+   "link": "legs_l1",
+   "at": [
+    82,
+    100,
+    118
+   ]
+  },
+  {
+   "id": "eye_lb1",
+   "use": "bearing-6000",
+   "link": "legs_l1",
+   "at": [
+    -82,
+    100,
+    118
+   ]
+  },
+  {
+   "id": "hoof_lf1",
+   "use": "hoof",
+   "link": "legs_l1",
+   "at": [
+    99.5,
+    100,
+    44
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "hoof_lb1",
+   "use": "hoof",
+   "link": "legs_l1",
+   "at": [
+    -113.5,
+    100,
+    44
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "legs_l2",
+   "use": "legs",
+   "link": "legs_l2",
+   "at": [
+    -22.517,
+    118,
+    79
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eye_lf2",
+   "use": "bearing-6000",
+   "link": "legs_l2",
+   "at": [
+    59.483,
+    118,
+    79
+   ]
+  },
+  {
+   "id": "eye_lb2",
+   "use": "bearing-6000",
+   "link": "legs_l2",
+   "at": [
+    -104.517,
+    118,
+    79
+   ]
+  },
+  {
+   "id": "hoof_lf2",
+   "use": "hoof",
+   "link": "legs_l2",
+   "at": [
+    76.983,
+    118,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "hoof_lb2",
+   "use": "hoof",
+   "link": "legs_l2",
+   "at": [
+    -136.017,
+    118,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "legs_l3",
+   "use": "legs",
+   "link": "legs_l3",
+   "at": [
+    22.517,
+    136,
+    79
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eye_lf3",
+   "use": "bearing-6000",
+   "link": "legs_l3",
+   "at": [
+    104.517,
+    136,
+    79
+   ]
+  },
+  {
+   "id": "eye_lb3",
+   "use": "bearing-6000",
+   "link": "legs_l3",
+   "at": [
+    -59.483,
+    136,
+    79
+   ]
+  },
+  {
+   "id": "hoof_lf3",
+   "use": "hoof",
+   "link": "legs_l3",
+   "at": [
+    122.017,
+    136,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "hoof_lb3",
+   "use": "hoof",
+   "link": "legs_l3",
+   "at": [
+    -90.983,
+    136,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "thigh_l",
+   "use": "thigh",
+   "link": "kick",
+   "at": [
+    -142.8,
+    36,
+    185.8
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "keep_l",
+   "use": "collar-10",
+   "link": "kick",
+   "at": [
+    -116,
+    45.6,
+    146
+   ],
+   "note": "Keeps the pin of the ram where it is."
+  },
+  {
+   "id": "hip_l",
+   "use": "bush-12",
+   "link": "kick",
+   "at": [
+    -142.8,
+    36,
+    185.8
+   ]
+  },
+  {
+   "id": "shoe_l",
+   "use": "shoe",
+   "link": "kick",
+   "at": [
+    -178.70000000000002,
+    36,
+    57.80000000000001
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "thigh_l"
+    ]
+   }
+  },
+  {
+   "id": "rack_l",
+   "use": "rack",
+   "at": [
+    0,
+    67,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4",
+    "to": [
+     "frame_l"
+    ]
+   }
+  },
+  {
+   "id": "post_l1",
+   "use": "post",
+   "at": [
+    14,
+    107.3,
+    134
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "frame_l",
+     "flank_l"
+    ]
+   }
+  },
+  {
+   "id": "post_l2",
+   "use": "post",
+   "at": [
+    -14,
+    107.3,
+    134
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "frame_l",
+     "flank_l"
+    ]
+   }
+  },
+  {
+   "id": "white_l",
+   "use": "eye",
+   "at": [
+    170,
+    9.5,
+    244
+   ]
+  },
+  {
+   "id": "pupil_l",
+   "use": "pupil",
+   "at": [
+    172,
+    12.5,
+    242
+   ]
+  },
+  {
+   "id": "cleat_r",
+   "use": "cleat",
+   "at": [
+    0,
+    -52,
+    32
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "frame_r",
+   "use": "frame",
+   "at": [
+    0,
+    -60.5,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "to": [
+     "cleat_r"
+    ]
+   }
+  },
+  {
+   "id": "gm_r",
+   "use": "gm-bl-42-1100",
+   "at": [
+    -82,
+    0,
+    92
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "frame_r"
+    ]
+   }
+  },
+  {
+   "id": "esc_r",
+   "use": "esc-60-6s",
+   "at": [
+    0,
+    -69.6,
+    42
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4
+   }
+  },
+  {
+   "id": "hub_r",
+   "use": "hub-10",
+   "link": "crank_rb",
+   "at": [
+    -82,
+    -76,
+    92
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "web_rb1"
+    ]
+   }
+  },
+  {
+   "id": "flank_r",
+   "use": "flank",
+   "at": [
+    0,
+    -154,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_rf1",
+   "use": "disc",
+   "link": "crank_rf",
+   "at": [
+    82,
+    -91,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_rf2",
+   "use": "disc",
+   "link": "crank_rf",
+   "at": [
+    82,
+    -109,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_rf3",
+   "use": "disc",
+   "link": "crank_rf",
+   "at": [
+    82,
+    -127,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_rf4",
+   "use": "disc",
+   "link": "crank_rf",
+   "at": [
+    82,
+    -145,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "throw_rf1",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_rf",
+   "at": [
+    82,
+    -100,
+    118
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rf1",
+     "web_rf2"
+    ]
+   }
+  },
+  {
+   "id": "throw_rf2",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_rf",
+   "at": [
+    59.483,
+    -118,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rf2",
+     "web_rf3"
+    ]
+   }
+  },
+  {
+   "id": "throw_rf3",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_rf",
+   "at": [
+    104.517,
+    -136,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rf3",
+     "web_rf4"
+    ]
+   }
+  },
+  {
+   "id": "stub_rf",
+   "use": "shaft-12-hard",
+   "cut": 20,
+   "link": "crank_rf",
+   "at": [
+    82,
+    -152,
+    92
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rf4"
+    ]
+   }
+  },
+  {
+   "id": "brg_rf",
+   "use": "bearing-6001",
+   "at": [
+    82,
+    -154,
+    92
+   ]
+  },
+  {
+   "id": "web_rb1",
+   "use": "disc",
+   "link": "crank_rb",
+   "at": [
+    -82,
+    -91,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_rb2",
+   "use": "disc",
+   "link": "crank_rb",
+   "at": [
+    -82,
+    -109,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_rb3",
+   "use": "disc",
+   "link": "crank_rb",
+   "at": [
+    -82,
+    -127,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "web_rb4",
+   "use": "disc",
+   "link": "crank_rb",
+   "at": [
+    -82,
+    -145,
+    92
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "throw_rb1",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_rb",
+   "at": [
+    -82,
+    -100,
+    118
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rb1",
+     "web_rb2"
+    ]
+   }
+  },
+  {
+   "id": "throw_rb2",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_rb",
+   "at": [
+    -104.517,
+    -118,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rb2",
+     "web_rb3"
+    ]
+   }
+  },
+  {
+   "id": "throw_rb3",
+   "use": "shaft-10-hard",
+   "cut": 24,
+   "link": "crank_rb",
+   "at": [
+    -59.483,
+    -136,
+    79
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rb3",
+     "web_rb4"
+    ]
+   }
+  },
+  {
+   "id": "stub_rb",
+   "use": "shaft-12-hard",
+   "cut": 20,
+   "link": "crank_rb",
+   "at": [
+    -82,
+    -152,
+    92
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "web_rb4"
+    ]
+   }
+  },
+  {
+   "id": "brg_rb",
+   "use": "bearing-6001",
+   "at": [
+    -82,
+    -154,
+    92
+   ]
+  },
+  {
+   "id": "legs_r1",
+   "use": "legs",
+   "link": "legs_r1",
+   "at": [
+    0,
+    -100,
+    118
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eye_rf1",
+   "use": "bearing-6000",
+   "link": "legs_r1",
+   "at": [
+    82,
+    -100,
+    118
+   ]
+  },
+  {
+   "id": "eye_rb1",
+   "use": "bearing-6000",
+   "link": "legs_r1",
+   "at": [
+    -82,
+    -100,
+    118
+   ]
+  },
+  {
+   "id": "hoof_rf1",
+   "use": "hoof",
+   "link": "legs_r1",
+   "at": [
+    99.5,
+    -100,
+    44
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "hoof_rb1",
+   "use": "hoof",
+   "link": "legs_r1",
+   "at": [
+    -113.5,
+    -100,
+    44
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "legs_r2",
+   "use": "legs",
+   "link": "legs_r2",
+   "at": [
+    -22.517,
+    -118,
+    79
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eye_rf2",
+   "use": "bearing-6000",
+   "link": "legs_r2",
+   "at": [
+    59.483,
+    -118,
+    79
+   ]
+  },
+  {
+   "id": "eye_rb2",
+   "use": "bearing-6000",
+   "link": "legs_r2",
+   "at": [
+    -104.517,
+    -118,
+    79
+   ]
+  },
+  {
+   "id": "hoof_rf2",
+   "use": "hoof",
+   "link": "legs_r2",
+   "at": [
+    76.983,
+    -118,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "hoof_rb2",
+   "use": "hoof",
+   "link": "legs_r2",
+   "at": [
+    -136.017,
+    -118,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "legs_r3",
+   "use": "legs",
+   "link": "legs_r3",
+   "at": [
+    22.517,
+    -136,
+    79
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "eye_rf3",
+   "use": "bearing-6000",
+   "link": "legs_r3",
+   "at": [
+    104.517,
+    -136,
+    79
+   ]
+  },
+  {
+   "id": "eye_rb3",
+   "use": "bearing-6000",
+   "link": "legs_r3",
+   "at": [
+    -59.483,
+    -136,
+    79
+   ]
+  },
+  {
+   "id": "hoof_rf3",
+   "use": "hoof",
+   "link": "legs_r3",
+   "at": [
+    122.017,
+    -136,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "hoof_rb3",
+   "use": "hoof",
+   "link": "legs_r3",
+   "at": [
+    -90.983,
+    -136,
+    5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4"
+   }
+  },
+  {
+   "id": "thigh_r",
+   "use": "thigh",
+   "link": "kick",
+   "at": [
+    -142.8,
+    -36,
+    185.8
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "keep_r",
+   "use": "collar-10",
+   "link": "kick",
+   "at": [
+    -116,
+    -45.6,
+    146
+   ],
+   "note": "Keeps the pin of the ram where it is."
+  },
+  {
+   "id": "hip_r",
+   "use": "bush-12",
+   "link": "kick",
+   "at": [
+    -142.8,
+    -36,
+    185.8
+   ]
+  },
+  {
+   "id": "shoe_r",
+   "use": "shoe",
+   "link": "kick",
+   "at": [
+    -178.70000000000002,
+    -36,
+    57.80000000000001
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "thigh_r"
+    ]
+   }
+  },
+  {
+   "id": "rack_r",
+   "use": "rack",
+   "at": [
+    0,
+    -67,
+    0
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4",
+    "to": [
+     "frame_r"
+    ]
+   }
+  },
+  {
+   "id": "post_r1",
+   "use": "post",
+   "at": [
+    14,
+    -107.3,
+    134
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "frame_r",
+     "flank_r"
+    ]
+   }
+  },
+  {
+   "id": "post_r2",
+   "use": "post",
+   "at": [
+    -14,
+    -107.3,
+    134
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "frame_r",
+     "flank_r"
+    ]
+   }
+  },
+  {
+   "id": "white_r",
+   "use": "eye",
+   "at": [
+    170,
+    -9.5,
+    244
+   ]
+  },
+  {
+   "id": "pupil_r",
+   "use": "pupil",
+   "at": [
+    172,
+    -12.5,
+    242
+   ]
+  },
+  {
+   "id": "towel",
+   "use": "towel",
+   "link": "towel",
+   "at": [
+    53,
+    107,
+    188
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "shirt",
+   "use": "shirt",
+   "link": "shirt",
+   "at": [
+    -53,
+    107,
+    188
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "sock",
+   "use": "sock",
+   "link": "sock",
+   "at": [
+    -53,
+    -107,
+    188
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "hip",
+   "use": "shaft-12-hard",
+   "cut": 126,
+   "at": [
+    -142.8,
+    0,
+    185.8
+   ]
+  },
+  {
+   "id": "knee",
+   "use": "shaft-10-hard",
+   "cut": 102,
+   "link": "kick",
+   "at": [
+    -116,
+    0,
+    146
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "thigh_l",
+     "thigh_r"
+    ]
+   },
+   "note": "Retaining compound, like the throws of the cranks: it holds a pin three times as well as a set screw."
+  },
+  {
+   "id": "yoke",
+   "use": "yoke",
+   "at": [
+    88,
+    0,
+    146
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "frame_l",
+     "frame_r"
+    ]
+   }
+  },
+  {
+   "id": "foot",
+   "use": "shaft-10-hard",
+   "cut": 70,
+   "at": [
+    88,
+    0,
+    146
+   ]
+  },
+  {
+   "id": "ram",
+   "use": "ram-40-80-25bar",
+   "at": [
+    -14,
+    0,
+    146
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "id": "tank",
+   "use": "tank-co2-90g",
+   "at": [
+    -13,
+    -23.5,
+    46.8
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 5
+   }
+  },
+  {
+   "id": "reg",
+   "use": "reg-air-25",
+   "at": [
+    0,
+    -46,
+    92
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4",
+    "to": [
+     "frame_r"
+    ]
+   }
+  },
+  {
+   "id": "valve",
+   "use": "valve-fast",
+   "at": [
+    27,
+    24,
+    37
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4",
+    "to": [
+     "floor"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-6s-2200",
+   "at": [
+    -72,
+    27,
+    47.6
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 5
+   }
+  },
+  {
+   "id": "rx",
+   "use": "rx-6",
+   "at": [
+    82,
+    22,
+    33.1
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 3
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt60",
+   "at": [
+    118,
+    -8,
+    30.4
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3"
+   }
+  },
+  {
+   "id": "neck",
+   "use": "neck",
+   "at": [
+    115,
+    0,
+    146
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "to": [
+     "yoke"
+    ]
+   }
+  },
+  {
+   "id": "head",
+   "use": "head",
+   "at": [
+    130,
+    0,
+    153
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "to": [
+     "neck"
+    ]
+   }
+  },
+  {
+   "id": "mane",
+   "use": "mane",
+   "at": [
+    130,
+    0,
+    153
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "head"
+    ]
+   }
+  },
+  {
+   "id": "rod_1",
+   "use": "rod",
+   "at": [
+    53,
+    0,
+    188
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "rack_l",
+     "rack_r"
+    ]
+   }
+  },
+  {
+   "id": "rod_2",
+   "use": "rod",
+   "at": [
+    -53,
+    0,
+    188
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "rack_l",
+     "rack_r"
+    ]
+   }
+  },
+  {
+   "id": "rod_3",
+   "use": "rod",
+   "at": [
+    39,
+    0,
+    177.3
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "rack_l",
+     "rack_r"
+    ]
+   }
+  },
+  {
+   "id": "rod_4",
+   "use": "rod",
+   "at": [
+    -39,
+    0,
+    177.3
+   ],
+   "fix": {
+    "type": "glue",
+    "to": [
+     "rack_l",
+     "rack_r"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "walk_l": {
+   "type": "direct",
+   "from": "gm_l",
+   "to": "crank_lf"
+  },
+  "walk_r": {
+   "type": "direct",
+   "from": "gm_r",
+   "to": "crank_rb"
+  },
+  "shot": {
+   "type": "ram",
+   "from": "ram",
+   "to": "kick",
+   "base": [
+    88,
+    0,
+    146
+   ],
+   "tip": [
+    -116,
+    0,
+    146
+   ]
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 12,
+   "ends": [
+    "xt60",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "bus_l",
+   "from": "kill.out",
+   "to": "esc_l.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "bus_r",
+   "from": "kill.out",
+   "to": "esc_r.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "ph_l",
+   "from": "esc_l.motor",
+   "to": "gm_l.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "ph_r",
+   "from": "esc_r.motor",
+   "to": "gm_r.leads",
+   "awg": 14,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "sig_l",
+   "from": "rx.ch1",
+   "to": "esc_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "sig_r",
+   "from": "rx.ch2",
+   "to": "esc_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "sig_v",
+   "from": "rx.ch3",
+   "to": "valve.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "gas_1",
+   "from": "tank.out",
+   "to": "reg.in",
+   "awg": "hose",
+   "ends": [
+    "pushfit",
+    "pushfit"
+   ]
+  },
+  {
+   "id": "gas_2",
+   "from": "reg.out",
+   "to": "valve.in",
+   "awg": "hose",
+   "ends": [
+    "pushfit",
+    "pushfit"
+   ]
+  },
+  {
+   "id": "gas_3",
+   "from": "valve.out",
+   "to": "ram.gas",
+   "awg": "hose",
+   "ends": [
+    "pushfit",
+    "pushfit"
+   ]
+  }
+ ],
+ "pins": [
+  {
+   "id": "knee_l1",
+   "a": "crank_lb",
+   "b": "legs_l1",
+   "type": "hinge",
+   "at": [
+    -82,
+    100,
+    118
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "knee_l2",
+   "a": "crank_lb",
+   "b": "legs_l2",
+   "type": "hinge",
+   "at": [
+    -104.517,
+    118,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "knee_l3",
+   "a": "crank_lb",
+   "b": "legs_l3",
+   "type": "hinge",
+   "at": [
+    -59.483,
+    136,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "knee_r1",
+   "a": "crank_rb",
+   "b": "legs_r1",
+   "type": "hinge",
+   "at": [
+    -82,
+    -100,
+    118
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "knee_r2",
+   "a": "crank_rb",
+   "b": "legs_r2",
+   "type": "hinge",
+   "at": [
+    -104.517,
+    -118,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "id": "knee_r3",
+   "a": "crank_rb",
+   "b": "legs_r3",
+   "type": "hinge",
+   "at": [
+    -59.483,
+    -136,
+    79
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  }
+ ],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 180,
+  "style": "charge",
+  "spinUp": 0.7,
+  "code": null,
+  "speed": 0.3,
+  "right": "kick",
+  "moves": {
+   "forward": {
+    "crank_lf": 1,
+    "crank_rb": 1
+   },
+   "left": {
+    "crank_lf": -1,
+    "crank_rb": 1
+   }
+  }
+ },
+ "looks": [
+  {
+   "id": "horn",
+   "use": "unicorn-horn",
+   "on": "head",
+   "at": [
+    0,
+    10
+   ],
+   "face": "top",
+   "size": 64
+  },
+  {
+   "id": "mane",
+   "use": "mane",
+   "on": "head",
+   "along": "the back edge",
+   "colours": [
+    "#ff5c8a",
+    "#ffb14a",
+    "#ffe76a",
+    "#6fdc8c",
+    "#5cb8ff",
+    "#b07bff"
+   ],
+   "high": 32,
+   "falls": "both"
+  },
+  {
+   "id": "coat",
+   "use": "pearl",
+   "on": [
+    "flank_l",
+    "flank_r",
+    "head"
+   ],
+   "colour": "#f6e4f2"
+  },
+  {
+   "id": "wings",
+   "use": "feather-wing",
+   "on": "flank_l",
+   "face": "left",
+   "at": [
+    48,
+    0
+   ],
+   "both": true,
+   "size": 200,
+   "colours": [
+    "#ffffff",
+    "#f7c8e0"
+   ],
+   "turn": 70
+  },
+  {
+   "id": "eyes",
+   "use": "eyelashes",
+   "on": "head",
+   "face": "left",
+   "both": true,
+   "at": [
+    13,
+    56
+   ],
+   "size": 25
+  },
+  {
+   "id": "stars",
+   "use": "big-flake",
+   "on": [
+    "shoe_l",
+    "shoe_r"
+   ],
+   "colour": "#ffcf4a"
+  },
+  {
+   "id": "sky",
+   "use": "galaxy",
+   "on": "frame_l",
+   "face": "left",
+   "both": true
+  }
+ ]
+}

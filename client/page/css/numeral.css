@@ -1,0 +1,7 @@
+/* The one large figure of a page */
+.numeral { display: flex; align-items: baseline; gap: 0.05rem; }
+.numeral .unit { font-size: var(--t3); line-height: 1; }
+.short .numeral .unit, .narrow .numeral .unit { font-size: var(--t2); }
+.numeral .unit:empty { display: none; }
+.numeral.degrees { align-items: flex-start; gap: 0; }
+.numeral.degrees .unit { font-size: 3.4rem; line-height: 0.9; margin-left: -0.9rem; }

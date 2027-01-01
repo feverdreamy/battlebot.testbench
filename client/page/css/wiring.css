@@ -1,0 +1,5 @@
+/* The wiring */
+.bench .wiring .load .numeral { margin: 0.4rem 0 0.8rem; }
+.bench .wiring .again h2 { font-size: var(--t1); font-weight: 400; color: var(--ink-2); margin-bottom: 0.2rem; }
+.bench .wiring .again .much { color: var(--ink-2); text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: 0.28em; text-decoration-color: var(--line-2); }
+.bench .wiring .again .row:hover .much { color: var(--ink); }

@@ -1,0 +1,6 @@
+/* The house: a thing on the sheet, partly real, partly still a drawing. Used at home, at the first visit and for an invitation. What is real
+   is seen through the paper, what is not is drawn with the pen; here lie only the places one can press */
+.house { position: absolute; inset: 0; pointer-events: none !important; }
+.leaf.comes .on-sheet > .house { animation: none; }
+.house .door { position: absolute; pointer-events: auto; }
+.house .door:focus-visible { outline: var(--thick) solid var(--ink); outline-offset: 0; }

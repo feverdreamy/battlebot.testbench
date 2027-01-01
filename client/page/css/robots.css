@@ -1,0 +1,80 @@
+/* Robots: one large, all in a list beside it */
+.robots .names { position: absolute; left: var(--edge); top: var(--edge); right: calc(var(--col) + var(--edge) * 3); }
+.robots .by { display: flex; align-items: baseline; gap: 0.6rem; color: var(--ink-2); }
+.robots .names .by { margin-top: 0.9rem; font-size: var(--t1); }
+.robots .names .about { font-size: var(--t2); margin-top: 0.35rem; }
+.robots .place.robot { position: absolute; left: calc(var(--edge) * 5); right: calc(var(--col) + var(--edge) * 7); top: 28%; height: 41%; cursor: grab; touch-action: none; }
+.robots .place.robot:active { cursor: grabbing; }
+.robots .foot { position: absolute; left: var(--edge); right: calc(var(--col) + var(--edge) * 3); bottom: calc(var(--strip) + var(--edge)); display: grid; grid-template-columns: auto 1fr; gap: 1rem 2.4rem; align-items: end; }
+:where(.robots) .four { display: flex; gap: 2.2rem; }
+:where(.robots) .four dt { font-size: var(--t0); color: var(--ink-2); }
+:where(.robots) .four dd { font-size: var(--t3); line-height: 1.15; }
+.robots .told { color: var(--ink-2); }
+.robots .names .told { margin-top: 0.35rem; }
+.robots .acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.8rem 1.5rem; }
+
+.robots .words section h2 { font-size: var(--t0); color: var(--ink-2); padding-bottom: 0.45rem; border-bottom: var(--hair) solid var(--line-2); }
+:where(.robots) .bot { display: grid; grid-template-columns: 7.4rem 1fr auto; gap: 0 0.9rem; align-items: center; width: 100%; height: var(--each); border-bottom: var(--hair) solid var(--line); position: relative; line-height: 1.3; }
+:where(.robots) .bot .pic { height: calc(var(--each) - 0.35rem); display: flex; align-items: center; opacity: 0.86; }
+:where(.robots) .bot .whose { min-width: 0; }
+:where(.robots) .bot b { display: block; font-weight: 500; font-size: var(--t1); }
+:where(.robots) .bot .by, :where(.robots) .bot .did { font-size: var(--t0); color: var(--ink-2); }
+:where(.robots) .bot .by { gap: 0.4rem; align-items: center; }
+:where(.robots) .bot .did { max-width: 6.2rem; text-align: right; line-height: 1.3; text-wrap: balance; }
+:where(.robots) .bot::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--hair) * -1); height: var(--thick); background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.3s var(--out); }
+:where(.robots) .bot:hover::after, :where(.robots) .bot:focus-visible::after, :where(.robots) .bot.on::after { transform: none; }
+:where(.robots) .bot:hover .pic, :where(.robots) .bot.on .pic { opacity: 1; }
+:where(.robots) .bot.on b { font-weight: 600; }
+
+/* two of them */
+.robots .corner { position: absolute; top: var(--edge); }
+.robots .corner.a { left: var(--edge); }
+.robots .corner.b { right: calc(var(--col) + var(--edge) * 3); text-align: right; }
+.robots .corner .by { margin-top: 0.6rem; }
+.robots .corner.b .by { justify-content: flex-end; }
+.robots .place.robot.a { right: auto; width: calc((100vw - var(--col) - var(--edge) * 6) * 0.47); left: var(--edge); top: calc(var(--edge) + 5.8rem); bottom: calc(var(--strip) + var(--edge) + 24.6rem); height: auto; }
+.robots .place.robot.b { left: auto; width: calc((100vw - var(--col) - var(--edge) * 6) * 0.47); right: calc(var(--col) + var(--edge) * 3); top: calc(var(--edge) + 5.8rem); bottom: calc(var(--strip) + var(--edge) + 24.6rem); height: auto; }
+.robots .corner ~ .foot { display: block; }
+.robots .corner ~ .foot .acts { justify-content: flex-start; margin-top: 1.5rem; }
+:where(.robots) .pair { display: grid; grid-template-columns: 1fr 9rem 1fr; gap: 0 1rem; align-items: center; min-height: 2.35rem; border-bottom: var(--hair) solid var(--line); }
+:where(.robots) .pair span { text-align: center; font-size: var(--t0); color: var(--ink-2); }
+:where(.robots) .pair b { font-weight: 400; font-size: var(--t2); }
+:where(.robots) .pair b:last-child { text-align: right; }
+
+/* a phone: the robot above, what can be done with it, and the list */
+.narrow .robots .names, .narrow .robots .corner.b { right: var(--edge); }
+.narrow .robots .names .by { margin-top: 0.4rem; }
+.narrow .robots .place.robot { left: 20%; right: 24%; top: calc(var(--room) * 0.16); height: calc(var(--room) * 0.17); }
+.narrow .robots .foot { right: var(--edge); bottom: auto; top: calc(var(--room) * 0.42); grid-template-columns: 1fr; gap: 0.9rem; }
+.narrow .robots .acts { justify-content: flex-start; flex-wrap: nowrap; gap: 1.2rem; }
+.narrow .robots .acts .link:nth-of-type(n + 3) { display: none; }
+.narrow :where(.robots) .four { justify-content: space-between; gap: 1rem; }
+.narrow :where(.robots) .four dd { font-size: var(--t2); }
+.narrow .robots .words.side { top: calc(var(--room) * 0.595); max-height: calc(var(--room) * 0.405); }
+.narrow .robots .place.robot.a, .narrow .robots .place.robot.b { width: 42vw; top: calc(var(--room) * 0.12); bottom: auto; height: calc(var(--room) * 0.16); }
+.narrow .robots .place.robot.a { left: var(--edge); right: auto; }
+.narrow .robots .place.robot.b { right: var(--edge); left: auto; }
+.narrow .robots .corner ~ .foot { top: calc(var(--room) * 0.3); }
+.narrow .robots .corner ~ .words.side { top: calc(var(--room) * 0.725); max-height: calc(var(--room) * 0.275); }
+.narrow .robots .corner ~ .foot .acts { margin-top: 0.8rem; }
+.narrow :where(.robots) .pair { grid-template-columns: 1fr 7rem 1fr; gap: 0 0.5rem; min-height: 1.72rem; }
+.narrow :where(.robots) .pair b { font-size: var(--t1); white-space: nowrap; }
+.narrow .robots .button { white-space: nowrap; }
+.robots .none { padding: 0.8rem 0 0; }
+:where(.robots) .first-one { margin-top: 1.6rem; }
+/* the last fights under the robot, and a page of its own */
+.robots .foot:has(.latest) { grid-template-columns: auto minmax(0, 1fr) auto; }
+:where(.robots) .latest { display: grid; gap: 0.3rem; justify-items: start; font-size: var(--t1); min-width: 0; }
+.robots .latest .link { white-space: nowrap; }
+:where(.robots) .latest h2 { font-size: var(--t0); color: var(--ink-2); }
+.robots .words.side { max-height: calc(var(--room) - var(--edge)); overflow-y: auto; overscroll-behavior: contain; }
+.robot .by { display: flex; align-items: baseline; gap: 0.6rem; color: var(--ink-2); }
+.robot .place.robot { position: absolute; left: calc(var(--edge) * 4); right: calc(var(--col) + var(--edge) * 6); top: 17%; height: 60%; cursor: grab; touch-action: none; }
+.robot .fights .row { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; align-items: baseline; width: 100%; padding: 0.7rem 0; border-bottom: var(--hair) solid var(--line); text-align: left; }
+.robot .fights .row small { display: block; font-size: var(--t0); color: var(--ink-2); }
+.robot .fights .row .much { font-size: var(--t0); color: var(--ink-2); }
+.robot .fights .row:hover .much, .robot .fights .row:focus-visible .much { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+.robot .do-with { display: grid; gap: 0.7rem; justify-items: start; margin-top: 1.6rem; }
+.robot .do-with .two { display: flex; gap: 1.6rem; }
+.narrow .robots .foot { grid-template-columns: 1fr; }
+.narrow .robot .place.robot { left: 18%; right: 18%; top: 56%; height: 24%; }

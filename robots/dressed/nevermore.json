@@ -1,0 +1,2349 @@
+{
+ "format": 1,
+ "name": "Nevermore",
+ "class": "feather",
+ "about": "CORVUS as a raven: wings, plumes, claws, amber eyes, and paint that changes like a feather.",
+ "paint": {
+  "base": "#15171f",
+  "accent": "#2b2f3d",
+  "trim": "#0b0c10"
+ },
+ "materials": {
+  "s7_56": {
+   "from": "s7",
+   "heat": {
+    "hrc": 56
+   }
+  }
+ },
+ "parts": {
+  "pack_10s": {
+   "make": "battery",
+   "cell": "cell-lipo-3300",
+   "s": 10,
+   "p": 1,
+   "layout": "stack"
+  },
+  "pul_j22": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 22,
+   "w": 25,
+   "bore": 20,
+   "cutouts": 4
+  },
+  "pul_j24": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 24,
+   "w": 25,
+   "bore": 20,
+   "cutouts": 5
+  },
+  "rotor_blade": {
+   "material": "s7_56",
+   "thickness": 12,
+   "code": "\nconst hub = circle(32);\nconst outerRing = circle(105).sub(circle(74));\nconst sp1 = rect(182, 18, { r: 4 }).turn(12);\nconst sp2 = rect(182, 16, { r: 4 }).turn(-58);\nconst sp3 = rect(182, 15, { r: 4 }).turn(78);\n\nconst tooth = poly([\n  [68, 8], [101, 14], [119, 34], [122, 14], [113, -18], [93, -36], [68, -24]\n]).round(2.5);\nconst gullet = circle(26).move(91, 50);\n\nconst rad = 91.66317 * PI / 180;\nconst cx = Math.cos(rad) * 62;\nconst cy = Math.sin(rad) * 62;\nconst cw = circle(20.00000).move(cx, cy).and(circle(107));\n\nreturn hub.add(outerRing, sp1, sp2, sp3, tooth, cw).sub(gullet).sub(circle(11.5));\n"
+  },
+  "pul_28w": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 28,
+   "w": 17,
+   "bore": 12,
+   "cutouts": 5,
+   "boss": false
+  },
+  "pul_22w": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 22,
+   "w": 25,
+   "bore": 20,
+   "cutouts": 4
+  },
+  "jack_spacer": {
+   "material": "al7075",
+   "thickness": 44,
+   "code": "return circle(21)"
+  },
+  "rotor_hub": {
+   "material": "al7075",
+   "thickness": 16,
+   "code": "return circle(29)"
+  },
+  "rotor_cheek_r": {
+   "material": "al7075",
+   "thickness": 14.5,
+   "code": "\n// Revolved lightweight flanged bearing carrier (local Y = robot Y when unrotated! revolve uses x=radius, y=height along Z -> turn -90 about X to align along Y!)\n// Actually simplest: 2D rings or extruded flange + sleeve along Z, then rot [90,0,0] puts local Z -> -Y!\nconst flange = cyl(32, 8).move(0, 0, -4);    // z = -8..0\nconst sleeve = cyl(20, 22).move(0, 0, -19);  // z = -30..-8\nreturn flange.add(sleeve);\n"
+  },
+  "arm_cheek": {
+   "material": "al7075",
+   "thickness": 8,
+   "colour": "accent",
+   "code": "\nconst L = 202.475;\nconst main = poly([\n  [-26, -21], [22, -23], [L - 12, -18], [L + 20, -15], [L + 22, 0],\n  [L + 20, 15], [L - 12, 20], [22, 28], [-16, 46], [-32, 30], [-29, 0]\n]).round(7);\nconst holes = [\n  poly([[36, -12], [82, -10], [82, 12], [36, 14]]).round(5),\n  poly([[96, -10], [138, -8], [138, 10], [96, 11]]).round(4),\n  circle(8).move(158, 0)\n];\nreturn main.sub(...holes);\n"
+  },
+  "arm_boss": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "trim",
+   "code": "return circle(29)"
+  },
+  "arm_bridge": {
+   "material": "al7075",
+   "thickness": 8,
+   "colour": "base",
+   "code": "return rect(24, 112, { r: 3 }).sub(circle(6).move(0, -28), circle(6).move(0, 28))"
+  },
+  "arm_tail": {
+   "material": "uhmw",
+   "thickness": 10,
+   "colour": "trim",
+   "code": "return rect(16, 112, { r: 4 })"
+  },
+  "pul_18d": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 18,
+   "w": 17,
+   "bore": 8,
+   "boss": false
+  },
+  "pul_16d": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 16,
+   "w": 17,
+   "bore": 8,
+   "boss": false
+  },
+  "pul_28s": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 28,
+   "w": 11,
+   "bore": 12,
+   "cutouts": 5,
+   "boss": false
+  },
+  "base": {
+   "material": "al7075",
+   "thickness": 4,
+   "colour": "trim",
+   "code": "\nconst main = poly([\n  [-175, -140], [-162, -147], [100, -147], [116, -130],\n  [116, -24], [60, -24], [60, 24], [116, 24],\n  [116, 130], [100, 147], [-162, 147], [-175, 140]\n]).round(5);\nconst cuts = [\n  rect(52, 50, { r: 8 }).move(-136, -98),\n  rect(52, 50, { r: 8 }).move(-136, 98),\n  rect(50, 46, { r: 8 }).move(64, -98),\n  rect(50, 46, { r: 8 }).move(64, 98),\n  rect(66, 56, { r: 8 }).move(-22, 0),\n  rect(42, 46, { r: 8 }).move(-126, 0)\n];\nreturn main.sub(...cuts);\n"
+  },
+  "inner_wall": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "base",
+   "code": "\nconst shape = poly([\n  [-172, 0], [112, 0], [112, 40], [88, 62], [-160, 62], [-172, 50]\n]).round(4);\nreturn shape.sub(\n  rect(44, 30, { r: 6 }).move(-134, 31),\n  rect(34, 24, { r: 5 }).move(78, 22)\n);\n"
+  },
+  "outer_guard": {
+   "material": "ar500",
+   "thickness": 2.5,
+   "colour": "base",
+   "code": "\nconst shape = poly([\n  [-155, 8], [-134, 0], [108, 0], [128, 16], [128, 46], [96, 68], [-136, 68], [-155, 54]\n]).round(5);\nreturn shape.sub(\n  rect(42, 28, { r: 6 }).move(-14, 34),\n  circle(12).move(-130, 34),\n  circle(11).move(102, 30)\n);\n"
+  },
+  "pod_tie": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "trim",
+   "code": "return rect(67.25, 36, { r: 4 }).sub(circle(10))"
+  },
+  "rear_wall": {
+   "material": "ti64",
+   "thickness": 2.5,
+   "colour": "base",
+   "code": "return rect(294, 62, { r: 3 })"
+  },
+  "tower": {
+   "material": "al7075",
+   "thickness": 8,
+   "colour": "base",
+   "code": "\nconst shape = poly([\n  [-146, 0], [42, 0], [42, 24], [6, 114], [-15, 128], [-35, 114], [-68, 72], [-146, 64]\n]).round(8);\nreturn shape.sub(\n  poly([[-44, 16], [14, 16], [0, 66], [-32, 66]]).round(6),\n  circle(12).move(-92, 36)\n);\n"
+  },
+  "wm_plate": {
+   "material": "al7075",
+   "thickness": 8,
+   "colour": "trim",
+   "code": "return poly([[54, 0], [124, 0], [124, 64], [94, 74], [54, 74]]).round(5)"
+  },
+  "am_plate": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "trim",
+   "code": "return rect(48, 50, { r: 5 })"
+  },
+  "front_wall": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "trim",
+   "code": "return rect(298, 42, { r: 3 }).sub(rect(88, 22, { r: 4 }))"
+  },
+  "prow_wedge": {
+   "material": "ar500",
+   "thickness": 2.5,
+   "colour": "base",
+   "code": "return rect(68, 114, { r: 4 })"
+  },
+  "prow_tpu": {
+   "material": "tpu",
+   "infill": 35,
+   "colour": "accent",
+   "code": "\nconst tri = poly([[0, 0], [55, 0], [0, 40]]).round(1.5);\nreturn tri.extrude(110, { centre: true }).turn(90, 0, 0);\n"
+  },
+  "s7_fork": {
+   "material": "s7_56",
+   "thickness": 6,
+   "colour": "accent",
+   "code": "return poly([[-10,-10],[10,-12],[124,-19.8],[124,-18.0],[82,-6],[16,11],[-10,11]]).round(1.5)"
+  },
+  "fork_clevis": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "trim",
+   "code": "return poly([[-14,-10],[18,-10],[18,10],[-14,12]]).round(3)"
+  },
+  "lid_side": {
+   "material": "pc",
+   "thickness": 2,
+   "code": "return rect(196, 62, { r: 6 })"
+  },
+  "lid_rear": {
+   "material": "pc",
+   "thickness": 2.5,
+   "code": "return rect(88, 112, { r: 6 }).sub(rect(36, 78, { r: 5 }))"
+  },
+  "bat_cradle": {
+   "material": "tpu",
+   "infill": 35,
+   "colour": "trim",
+   "code": "return box(154, 68, 6, { r: 2 }).sub(box(150, 64, 4).move(0, 0, 1))"
+  },
+  "pul_28n": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 28,
+   "w": 15,
+   "bore": 15,
+   "cutouts": 5
+  },
+  "pul_22n": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 22,
+   "w": 17,
+   "bore": 20,
+   "cutouts": 4,
+   "boss": false
+  },
+  "wheel_cheek": {
+   "material": "al7075",
+   "thickness": 7.5,
+   "code": "return circle(17)"
+  },
+  "front_half": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "trim",
+   "code": "return rect(117, 40, { r: 3 })"
+  },
+  "pul_23n": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 23,
+   "w": 17,
+   "bore": 15,
+   "boss": false,
+   "cutouts": 4
+  },
+  "pul_26n": {
+   "make": "pulley",
+   "pitch": "htd5",
+   "teeth": 26,
+   "w": 17,
+   "bore": 15,
+   "boss": false,
+   "cutouts": 5
+  }
+ },
+ "links": {
+  "arm": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    -15,
+    0,
+    128
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -142,
+    6
+   ]
+  },
+  "jack": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    -15,
+    0,
+    128
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "rotor": {
+   "on": "arm",
+   "type": "spin",
+   "at": [
+    187.47497881697427,
+    0,
+    128
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "wh_rl": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    -92,
+    183,
+    45
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "wh_fl": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    63,
+    183,
+    45
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "wh_rr": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    -92,
+    -183,
+    45
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "wh_fr": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    63,
+    -183,
+    45
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ]
+  },
+  "fork_l": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    128,
+    66,
+    20
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -32,
+    5
+   ]
+  },
+  "fork_r": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    128,
+    -66,
+    20
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -32,
+    5
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "base",
+   "use": "base",
+   "at": [
+    0,
+    0,
+    18
+   ]
+  },
+  {
+   "id": "inner_l",
+   "use": "inner_wall",
+   "at": [
+    0,
+    144,
+    20
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "inner_r",
+   "use": "inner_wall",
+   "at": [
+    0,
+    -144,
+    20
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "outer_l",
+   "use": "outer_guard",
+   "at": [
+    0,
+    215.5,
+    14
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "outer_r",
+   "use": "outer_guard",
+   "at": [
+    0,
+    -215.5,
+    14
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "tie_fl",
+   "use": "pod_tie",
+   "at": [
+    108,
+    180.625,
+    40
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "inner_l",
+     "outer_l"
+    ]
+   }
+  },
+  {
+   "id": "tie_rl",
+   "use": "pod_tie",
+   "at": [
+    -136,
+    180.625,
+    44
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "inner_l",
+     "outer_l"
+    ]
+   }
+  },
+  {
+   "id": "tie_fr",
+   "use": "pod_tie",
+   "at": [
+    108,
+    -180.625,
+    40
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "inner_r",
+     "outer_r"
+    ]
+   }
+  },
+  {
+   "id": "tie_rr",
+   "use": "pod_tie",
+   "at": [
+    -136,
+    -180.625,
+    44
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "inner_r",
+     "outer_r"
+    ]
+   }
+  },
+  {
+   "id": "rear_wall",
+   "use": "rear_wall",
+   "at": [
+    -173.25,
+    0,
+    51
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "base",
+     "inner_l",
+     "inner_r"
+    ]
+   }
+  },
+  {
+   "id": "front_l",
+   "use": "front_half",
+   "at": [
+    112,
+    82.5,
+    40
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "base",
+     "inner_l"
+    ]
+   }
+  },
+  {
+   "id": "front_r",
+   "use": "front_half",
+   "at": [
+    112,
+    -82.5,
+    40
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "base",
+     "inner_r"
+    ]
+   }
+  },
+  {
+   "id": "tower_l",
+   "use": "tower",
+   "at": [
+    0,
+    49,
+    20
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "tower_r",
+   "use": "tower",
+   "at": [
+    0,
+    -49,
+    20
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "am_plate",
+   "use": "am_plate",
+   "at": [
+    49.58151719446671,
+    69,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "prow_tpu_l",
+   "use": "prow_tpu",
+   "at": [
+    115,
+    156,
+    20
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "front_l"
+    ]
+   }
+  },
+  {
+   "id": "prow_tpu_r",
+   "use": "prow_tpu",
+   "at": [
+    115,
+    -156,
+    20
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "front_r"
+    ]
+   }
+  },
+  {
+   "id": "prow_l",
+   "use": "prow_wedge",
+   "at": [
+    143.26462320697755,
+    156,
+    41.05135690959415
+   ],
+   "rot": [
+    0,
+    36.02737338510361,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "prow_tpu_l"
+    ]
+   }
+  },
+  {
+   "id": "prow_r",
+   "use": "prow_wedge",
+   "at": [
+    143.26462320697755,
+    -156,
+    41.05135690959415
+   ],
+   "rot": [
+    0,
+    36.02737338510361,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "prow_tpu_r"
+    ]
+   }
+  },
+  {
+   "id": "clev_lo",
+   "use": "fork_clevis",
+   "at": [
+    122,
+    74,
+    24
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "front_l",
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "clev_li",
+   "use": "fork_clevis",
+   "at": [
+    122,
+    58,
+    24
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "front_l",
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "clev_ro",
+   "use": "fork_clevis",
+   "at": [
+    122,
+    -74,
+    24
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "front_r",
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "clev_ri",
+   "use": "fork_clevis",
+   "at": [
+    122,
+    -58,
+    24
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "front_r",
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "fork_pin_l",
+   "use": "shaft-12-hard",
+   "cut": 28,
+   "at": [
+    128,
+    66,
+    20
+   ]
+  },
+  {
+   "id": "fork_pin_r",
+   "use": "shaft-12-hard",
+   "cut": 28,
+   "at": [
+    128,
+    -66,
+    20
+   ]
+  },
+  {
+   "id": "fork_l",
+   "use": "s7_fork",
+   "link": "fork_l",
+   "at": [
+    128,
+    66,
+    20
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "fork_r",
+   "use": "s7_fork",
+   "link": "fork_r",
+   "at": [
+    128,
+    -66,
+    20
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "brg_flk",
+   "use": "bush-12",
+   "link": "fork_l",
+   "at": [
+    128,
+    66,
+    20
+   ]
+  },
+  {
+   "id": "brg_frk",
+   "use": "bush-12",
+   "link": "fork_r",
+   "at": [
+    128,
+    -66,
+    20
+   ]
+  },
+  {
+   "id": "mag_l",
+   "use": "magnet-48",
+   "at": [
+    -20,
+    96,
+    10.25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "mag_r",
+   "use": "magnet-48",
+   "at": [
+    -20,
+    -96,
+    10.25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M4",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "piv_axle",
+   "use": "shaft-15-hard",
+   "cut": 180,
+   "at": [
+    -15,
+    10,
+    128
+   ]
+  },
+  {
+   "id": "col_pr",
+   "use": "collar-15",
+   "at": [
+    -15,
+    -75.5,
+    128
+   ]
+  },
+  {
+   "id": "col_pl",
+   "use": "collar-15",
+   "at": [
+    -15,
+    92.5,
+    128
+   ]
+  },
+  {
+   "id": "jack_sp",
+   "use": "jack_spacer",
+   "link": "jack",
+   "at": [
+    -15,
+    0,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "brg_j1",
+   "use": "needle-15",
+   "link": "jack",
+   "at": [
+    -15,
+    -14.5,
+    128
+   ]
+  },
+  {
+   "id": "brg_j2",
+   "use": "needle-15",
+   "link": "jack",
+   "at": [
+    -15,
+    14.5,
+    128
+   ]
+  },
+  {
+   "id": "pul_j1",
+   "use": "pul_23n",
+   "link": "jack",
+   "at": [
+    -15,
+    -30.5,
+    128
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "jack_sp"
+    ]
+   }
+  },
+  {
+   "id": "pul_j2",
+   "use": "pul_26n",
+   "link": "jack",
+   "at": [
+    -15,
+    30.5,
+    128
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "jack_sp"
+    ]
+   }
+  },
+  {
+   "id": "arm_l",
+   "use": "arm_cheek",
+   "link": "arm",
+   "at": [
+    -15,
+    60,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "arm_r",
+   "use": "arm_cheek",
+   "link": "arm",
+   "at": [
+    -15,
+    -60,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "arm_boss_l",
+   "use": "arm_boss",
+   "link": "arm",
+   "at": [
+    -15,
+    67,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "arm_l"
+    ]
+   }
+  },
+  {
+   "id": "arm_boss_r",
+   "use": "arm_boss",
+   "link": "arm",
+   "at": [
+    -15,
+    -67,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "arm_r"
+    ]
+   }
+  },
+  {
+   "id": "brg_al",
+   "use": "needle-15",
+   "link": "arm",
+   "at": [
+    -15,
+    63,
+    128
+   ]
+  },
+  {
+   "id": "brg_ar",
+   "use": "needle-15",
+   "link": "arm",
+   "at": [
+    -15,
+    -63,
+    128
+   ]
+  },
+  {
+   "id": "pul_arm",
+   "use": "pulley-htd5-48",
+   "link": "arm",
+   "at": [
+    -15,
+    78.5,
+    128
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "arm_boss_l"
+    ]
+   }
+  },
+  {
+   "id": "arm_bridge",
+   "use": "arm_bridge",
+   "link": "arm",
+   "at": [
+    31,
+    0,
+    153
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "grade": "12.9",
+    "to": [
+     "arm_l",
+     "arm_r"
+    ]
+   }
+  },
+  {
+   "id": "arm_tail",
+   "use": "arm_tail",
+   "link": "arm",
+   "at": [
+    -37,
+    0,
+    165
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "arm_l",
+     "arm_r"
+    ]
+   }
+  },
+  {
+   "id": "tip_axle",
+   "use": "shaft-20-hard",
+   "link": "arm",
+   "cut": 134,
+   "at": [
+    187.47497881697427,
+    0,
+    128
+   ]
+  },
+  {
+   "id": "col_til",
+   "use": "collar-20",
+   "link": "arm",
+   "at": [
+    187.47497881697427,
+    49.5,
+    128
+   ]
+  },
+  {
+   "id": "col_tir",
+   "use": "collar-20",
+   "link": "arm",
+   "at": [
+    187.47497881697427,
+    -49.5,
+    128
+   ]
+  },
+  {
+   "id": "rotor_blade",
+   "use": "rotor_blade",
+   "link": "rotor",
+   "at": [
+    187.47497881697427,
+    0,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "rotor_hub_l",
+   "use": "rotor_hub",
+   "link": "rotor",
+   "at": [
+    187.47497881697427,
+    14,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "rotor_blade"
+    ]
+   }
+  },
+  {
+   "id": "rotor_hub_r",
+   "use": "rotor_hub",
+   "link": "rotor",
+   "at": [
+    187.47497881697427,
+    -14,
+    128
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "rotor_blade"
+    ]
+   }
+  },
+  {
+   "id": "brg_rl",
+   "use": "needle-20",
+   "link": "rotor",
+   "at": [
+    187.47497881697427,
+    14,
+    128
+   ]
+  },
+  {
+   "id": "brg_rr",
+   "use": "needle-20",
+   "link": "rotor",
+   "at": [
+    187.47497881697427,
+    -14,
+    128
+   ]
+  },
+  {
+   "id": "pul_w",
+   "use": "pul_22n",
+   "link": "rotor",
+   "at": [
+    187.47497881697427,
+    30.5,
+    128
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "rotor_hub_l"
+    ]
+   }
+  },
+  {
+   "id": "wm",
+   "use": "motor-6364-230",
+   "at": [
+    -110.9673140968658,
+    13,
+    54
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "to": [
+     "tower_l"
+    ]
+   }
+  },
+  {
+   "id": "pul_m",
+   "use": "pul_18d",
+   "at": [
+    -110.9673140968658,
+    -30.5,
+    54
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "on": "wm"
+  },
+  {
+   "id": "am",
+   "use": "gm-bl-36-1000",
+   "at": [
+    49.58151719446671,
+    23,
+    46
+   ],
+   "fix": {
+    "type": "bolts",
+    "to": [
+     "am_plate"
+    ]
+   }
+  },
+  {
+   "id": "pul_am",
+   "use": "pul_16d",
+   "at": [
+    49.58151719446671,
+    78.5,
+    46
+   ],
+   "on": "am"
+  },
+  {
+   "id": "gm_l",
+   "use": "gm-bl-36-1000",
+   "at": [
+    7.682192807870251,
+    98,
+    45
+   ],
+   "fix": {
+    "type": "bolts",
+    "to": [
+     "inner_l"
+    ]
+   }
+  },
+  {
+   "id": "pul_dl",
+   "use": "pul_18d",
+   "at": [
+    7.682192807870251,
+    156.5,
+    45
+   ],
+   "on": "gm_l"
+  },
+  {
+   "id": "gm_r",
+   "use": "gm-bl-36-1000",
+   "at": [
+    7.682192807870251,
+    -98,
+    45
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "to": [
+     "inner_r"
+    ]
+   }
+  },
+  {
+   "id": "pul_dr",
+   "use": "pul_18d",
+   "at": [
+    7.682192807870251,
+    -156.5,
+    45
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "on": "gm_r"
+  },
+  {
+   "id": "ax_rl",
+   "use": "shaft-12-hard",
+   "cut": 78,
+   "at": [
+    -92,
+    179,
+    45
+   ]
+  },
+  {
+   "id": "ax_fl",
+   "use": "shaft-12-hard",
+   "cut": 78,
+   "at": [
+    63,
+    179,
+    45
+   ]
+  },
+  {
+   "id": "ax_rr",
+   "use": "shaft-12-hard",
+   "cut": 78,
+   "at": [
+    -92,
+    -179,
+    45
+   ]
+  },
+  {
+   "id": "ax_fr",
+   "use": "shaft-12-hard",
+   "cut": 78,
+   "at": [
+    63,
+    -179,
+    45
+   ]
+  },
+  {
+   "id": "wh_rl",
+   "use": "wheel-tpu-90",
+   "link": "wh_rl",
+   "at": [
+    -92,
+    183,
+    45
+   ]
+  },
+  {
+   "id": "wc_rli",
+   "use": "wheel_cheek",
+   "link": "wh_rl",
+   "at": [
+    -92,
+    168.75,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_rl"
+    ]
+   }
+  },
+  {
+   "id": "wc_rlo",
+   "use": "wheel_cheek",
+   "link": "wh_rl",
+   "at": [
+    -92,
+    197.25,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_rl"
+    ]
+   }
+  },
+  {
+   "id": "brg_rl1",
+   "use": "bearing-6801",
+   "link": "wh_rl",
+   "at": [
+    -92,
+    168.75,
+    45
+   ]
+  },
+  {
+   "id": "brg_rl2",
+   "use": "bearing-6801",
+   "link": "wh_rl",
+   "at": [
+    -92,
+    197.25,
+    45
+   ]
+  },
+  {
+   "id": "pul_rl_in",
+   "use": "pul_28w",
+   "link": "wh_rl",
+   "at": [
+    -92,
+    156.5,
+    45
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wc_rli"
+    ]
+   }
+  },
+  {
+   "id": "pul_rl_out",
+   "use": "pul_28s",
+   "link": "wh_rl",
+   "at": [
+    -92,
+    206.5,
+    45
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wc_rlo"
+    ]
+   }
+  },
+  {
+   "id": "wh_fl",
+   "use": "wheel-tpu-90",
+   "link": "wh_fl",
+   "at": [
+    63,
+    183,
+    45
+   ]
+  },
+  {
+   "id": "wc_fli",
+   "use": "wheel_cheek",
+   "link": "wh_fl",
+   "at": [
+    63,
+    168.75,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_fl"
+    ]
+   }
+  },
+  {
+   "id": "wc_flo",
+   "use": "wheel_cheek",
+   "link": "wh_fl",
+   "at": [
+    63,
+    197.25,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_fl"
+    ]
+   }
+  },
+  {
+   "id": "brg_fl1",
+   "use": "bearing-6801",
+   "link": "wh_fl",
+   "at": [
+    63,
+    168.75,
+    45
+   ]
+  },
+  {
+   "id": "brg_fl2",
+   "use": "bearing-6801",
+   "link": "wh_fl",
+   "at": [
+    63,
+    197.25,
+    45
+   ]
+  },
+  {
+   "id": "pul_fl_out",
+   "use": "pul_28s",
+   "link": "wh_fl",
+   "at": [
+    63,
+    206.5,
+    45
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wc_flo"
+    ]
+   }
+  },
+  {
+   "id": "wh_rr",
+   "use": "wheel-tpu-90",
+   "link": "wh_rr",
+   "at": [
+    -92,
+    -183,
+    45
+   ]
+  },
+  {
+   "id": "wc_rri",
+   "use": "wheel_cheek",
+   "link": "wh_rr",
+   "at": [
+    -92,
+    -168.75,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_rr"
+    ]
+   }
+  },
+  {
+   "id": "wc_rro",
+   "use": "wheel_cheek",
+   "link": "wh_rr",
+   "at": [
+    -92,
+    -197.25,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_rr"
+    ]
+   }
+  },
+  {
+   "id": "brg_rr1",
+   "use": "bearing-6801",
+   "link": "wh_rr",
+   "at": [
+    -92,
+    -168.75,
+    45
+   ]
+  },
+  {
+   "id": "brg_rr2",
+   "use": "bearing-6801",
+   "link": "wh_rr",
+   "at": [
+    -92,
+    -197.25,
+    45
+   ]
+  },
+  {
+   "id": "pul_rr_in",
+   "use": "pul_28w",
+   "link": "wh_rr",
+   "at": [
+    -92,
+    -156.5,
+    45
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wc_rri"
+    ]
+   }
+  },
+  {
+   "id": "pul_rr_out",
+   "use": "pul_28s",
+   "link": "wh_rr",
+   "at": [
+    -92,
+    -206.5,
+    45
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wc_rro"
+    ]
+   }
+  },
+  {
+   "id": "wh_fr",
+   "use": "wheel-tpu-90",
+   "link": "wh_fr",
+   "at": [
+    63,
+    -183,
+    45
+   ]
+  },
+  {
+   "id": "wc_fri",
+   "use": "wheel_cheek",
+   "link": "wh_fr",
+   "at": [
+    63,
+    -168.75,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_fr"
+    ]
+   }
+  },
+  {
+   "id": "wc_fro",
+   "use": "wheel_cheek",
+   "link": "wh_fr",
+   "at": [
+    63,
+    -197.25,
+    45
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wh_fr"
+    ]
+   }
+  },
+  {
+   "id": "brg_fr1",
+   "use": "bearing-6801",
+   "link": "wh_fr",
+   "at": [
+    63,
+    -168.75,
+    45
+   ]
+  },
+  {
+   "id": "brg_fr2",
+   "use": "bearing-6801",
+   "link": "wh_fr",
+   "at": [
+    63,
+    -197.25,
+    45
+   ]
+  },
+  {
+   "id": "pul_fr_out",
+   "use": "pul_28s",
+   "link": "wh_fr",
+   "at": [
+    63,
+    -206.5,
+    45
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "wc_fro"
+    ]
+   }
+  },
+  {
+   "id": "bat_cradle",
+   "use": "bat_cradle",
+   "at": [
+    -94,
+    -96,
+    23
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "pack_10s",
+   "at": [
+    -102,
+    -96,
+    44
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "esc_w",
+   "use": "esc-120-12s",
+   "at": [
+    -112,
+    74,
+    31
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "esc_dl",
+   "use": "esc-foc-50-12s",
+   "at": [
+    -112,
+    118,
+    28.5
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "esc_dr",
+   "use": "esc-foc-50-12s",
+   "at": [
+    64,
+    -96,
+    28.5
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "esc_a",
+   "use": "esc-foc-50-12s",
+   "at": [
+    -24,
+    -18,
+    28.5
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "rx",
+   "use": "rx-6",
+   "at": [
+    -24,
+    24,
+    27
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "pdb",
+   "use": "pdb-6",
+   "at": [
+    -34,
+    114,
+    22
+   ],
+   "fix": {
+    "type": "rubber",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt150",
+   "at": [
+    72,
+    114,
+    27
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3",
+    "to": [
+     "base"
+    ]
+   }
+  },
+  {
+   "id": "led_l",
+   "use": "light-blue",
+   "at": [
+    70,
+    136,
+    54
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3",
+    "to": [
+     "inner_l"
+    ]
+   }
+  },
+  {
+   "id": "led_r",
+   "use": "light-blue",
+   "at": [
+    70,
+    -136,
+    54
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3",
+    "to": [
+     "inner_r"
+    ]
+   }
+  },
+  {
+   "id": "lid_l",
+   "use": "lid_side",
+   "at": [
+    -60,
+    112,
+    83
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "inner_l"
+    ]
+   }
+  },
+  {
+   "id": "lid_r",
+   "use": "lid_side",
+   "at": [
+    -60,
+    -112,
+    83
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "inner_r"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "stage1": {
+   "type": "belt",
+   "from": "wm",
+   "to": "jack",
+   "driver": "pul_m",
+   "driven": "pul_j1",
+   "loop": "belt-htd5-15"
+  },
+  "stage2": {
+   "type": "belt",
+   "from": "jack",
+   "to": "rotor",
+   "driver": "pul_j2",
+   "driven": "pul_w",
+   "loop": "belt-htd5-15"
+  },
+  "arm_drv": {
+   "type": "belt",
+   "from": "am",
+   "to": "arm",
+   "driver": "pul_am",
+   "driven": "pul_arm",
+   "loop": "belt-htd5-15"
+  },
+  "drv_rl": {
+   "type": "belt",
+   "from": "gm_l",
+   "to": "wh_rl",
+   "driver": "pul_dl",
+   "driven": "pul_rl_in",
+   "loop": "belt-htd5-15"
+  },
+  "drv_fl": {
+   "type": "belt",
+   "from": "wh_rl",
+   "to": "wh_fl",
+   "driver": "pul_rl_out",
+   "driven": "pul_fl_out",
+   "loop": "belt-htd5-9"
+  },
+  "drv_rr": {
+   "type": "belt",
+   "from": "gm_r",
+   "to": "wh_rr",
+   "driver": "pul_dr",
+   "driven": "pul_rr_in",
+   "loop": "belt-htd5-15"
+  },
+  "drv_fr": {
+   "type": "belt",
+   "from": "wh_rr",
+   "to": "wh_fr",
+   "driver": "pul_rr_out",
+   "driven": "pul_fr_out",
+   "loop": "belt-htd5-9"
+  }
+ },
+ "wires": [],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0,
+  "style": "charge",
+  "spinUp": 0.7,
+  "code": null
+ },
+ "looks": [
+  {
+   "id": "sheen",
+   "use": "flip-flop",
+   "on": "the robot",
+   "colours": [
+    "#1b1740",
+    "#0c4a52",
+    "#5a2a78"
+   ]
+  },
+  {
+   "id": "wings",
+   "use": "feather-wing",
+   "on": "outer_l",
+   "both": true,
+   "colours": [
+    "#14151b",
+    "#2b2f45"
+   ],
+   "turn": 72,
+   "face": "left",
+   "at": "near the back, near the top",
+   "size": 240
+  },
+  {
+   "id": "eyes",
+   "use": "glass-eye",
+   "on": "arm_l",
+   "both": true,
+   "face": "left",
+   "at": "near the front",
+   "colours": [
+    "#ffb300"
+   ],
+   "size": 40
+  },
+  {
+   "id": "talons",
+   "use": "claws",
+   "on": "prow_l",
+   "face": "front",
+   "both": true
+  },
+  {
+   "id": "tail",
+   "use": "feather-crest",
+   "on": "rear_wall",
+   "face": "back",
+   "along": "the top edge",
+   "high": 110,
+   "colours": [
+    "#14151b",
+    "#2b2f45"
+   ]
+  },
+  {
+   "id": "plume",
+   "use": "feather-crest",
+   "on": "arm_l",
+   "face": "top",
+   "colours": [
+    "#1a1c28",
+    "#3b3f66"
+   ],
+   "both": true
+  },
+  {
+   "id": "lamp",
+   "use": "cat-eyes",
+   "on": "rear_wall",
+   "face": "back",
+   "at": "near the left",
+   "both": true
+  },
+  {
+   "id": "words",
+   "use": "brush-lettering",
+   "on": "lid_l",
+   "face": "top",
+   "text": "Nevermore",
+   "both": true,
+   "colour": "#cfd3ea",
+   "turn": 90
+  }
+ ]
+}

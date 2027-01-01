@@ -1,0 +1,1182 @@
+{
+ "format": 1,
+ "name": "Sunday Driver",
+ "class": "feather",
+ "about": "Doorstop as somebody's father built it: a blower, tail fins, a tartan roof and a bird on the bonnet.",
+ "paint": {
+  "base": "#0f4a3a",
+  "accent": "#d8b25a",
+  "trim": "#e9e2cf"
+ },
+ "materials": {},
+ "parts": {
+  "deck": {
+   "material": "al6061",
+   "thickness": 5,
+   "note": "Belly. Motors, pack and magnet are held by it.",
+   "code": "const plate = rect(296, 192, {r: 6}).move(-35, 0)\nconst vent = slot(70, 8).turn(90)\nreturn plate.sub(vent.move(98, 0))"
+  },
+  "roof": {
+   "material": "al6061",
+   "thickness": 5,
+   "colour": "base",
+   "note": "An open frame. It ties the sides together and hides nothing.",
+   "code": "const plate = rect(296, 192, {r: 6}).move(-35, 0)\nconst back = rect(96, 150, {r: 18}).move(-112, 0)\nconst front = rect(106, 150, {r: 18}).move(12, 0)\nreturn plate.sub(back, front)"
+  },
+  "side": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "base",
+   "note": "Two motors bolt to its inside, the wedge pin goes through its nose.",
+   "code": "const body = poly([[-183, -36], [112, -36], [152, -16], [152, 16], [112, 36], [-183, 36]]).round(4)\nconst light = [[-62, 14], [6, 14], [-162, 11]].map(([x, r]) => circle(r).move(x, 0))\nreturn body.sub(...light)"
+  },
+  "rail": {
+   "material": "uhmw",
+   "thickness": 15,
+   "note": "Slippery outer rail. A tooth skids off it, and what does bite is soaked up here.",
+   "code": "const body = poly([[-190, -30], [104, -30], [152, -15], [152, 15], [104, 30], [-190, 30]]).round(6)\nconst windows = [-110, 55].map((x) => circle(16).move(x, 0))\nreturn body.sub(...windows)"
+  },
+  "cleat": {
+   "material": "al6061",
+   "note": "Square bar in the corner. The plates are bolted to it from two sides.",
+   "code": "return box(301, 12, 12, {chamfer: 1})"
+  },
+  "post": {
+   "material": "al6061",
+   "note": "Holds the rail off the side between the wheels.",
+   "code": "return cyl(11, 29, {axis: 'y'})"
+  },
+  "skin": {
+   "material": "ar500",
+   "thickness": 3,
+   "finish": "raw",
+   "note": "What the outside is made of. The letters are cut right through, so the white rail shows.",
+   "code": "const body = poly([[-188, -28], [104, -28], [146, -14], [146, 14], [104, 28], [-188, 28]]).round(5)\nreturn body.sub(text('DOORSTOP', 27, {weight: 800}).move(-34, 0))"
+  },
+  "skin_far": {
+   "material": "ar500",
+   "thickness": 3,
+   "finish": "raw",
+   "code": "const body = poly([[-188, -28], [104, -28], [146, -14], [146, 14], [104, 28], [-188, 28]]).round(5).mirror('x')\nreturn body.sub(text('DOORSTOP', 27, {weight: 800}).move(34, 0))"
+  },
+  "tail": {
+   "material": "uhmw",
+   "thickness": 18,
+   "code": "return rect(292, 62, {r: 8}).sub(...range(4).map((i) => slot(34, 7).move(-87 + 58 * i, 0)))"
+  },
+  "wedge": {
+   "material": "ar500",
+   "thickness": 12,
+   "finish": "raw",
+   "note": "Ground from both sides, because either face can be the top. The name is cut 1.5 mm deep.",
+   "code": "const plan = poly([[8, -144], [142, -144], [176, -122], [176, 122], [142, 144], [8, 144]])\nconst plate = plan.extrude(12, {centre: true})\nconst word = text('DOORSTOP', 34, {weight: 800}).turn(-90).extrude(4).move(78, 0, 4.5)\nconst slots = slot(52, 9).turn(90).extrude(20, {centre: true})\nreturn plate\n  .trim([-1, 0, -3], -176 / Math.hypot(1, 3) - 0.1)\n  .trim([-1, 0, 3], -176 / Math.hypot(1, 3) - 0.1)\n  .sub(word, slots.move(36, -58, 0), slots.move(36, 58, 0))"
+  },
+  "lug": {
+   "material": "steel-4340",
+   "thickness": 14,
+   "note": "Welded to the back of the wedge and bored for the pin.",
+   "code": "return circle(14).add(rect(26, 22).move(12, 0)).sub(rect(60, 12).move(39, 0))"
+  },
+  "stud": {
+   "material": "steel-4340",
+   "finish": "raw",
+   "note": "On its side the machine balances on two of these, so it does not stay there.",
+   "code": "return path([[0, 0], [14, 0], [13, 4], [9, 8], [4, 10], [0, 10]], {smooth: false}).revolve().turn(-90, 0, 0)"
+  },
+  "face": {
+   "material": "vinyl",
+   "thickness": 0.2,
+   "colour": "accent",
+   "code": "return text('KEEP CLOSED', 15, {weight: 700})"
+  },
+  "lid": {
+   "material": "pc",
+   "thickness": 2,
+   "colour": "base",
+   "note": "Closes the open roof, so that there is something to dress.",
+   "code": "return rect(292, 188, {r: 10}).move(-35, 0)"
+  }
+ },
+ "links": {
+  "wedge": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    136,
+    0,
+    50
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -37.6,
+    5
+   ],
+   "note": "No motor. It falls to whichever side is down."
+  }
+ },
+ "items": [
+  {
+   "id": "deck",
+   "use": "deck",
+   "at": [
+    0,
+    0,
+    16.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M5",
+    "to": [
+     "cleat_1",
+     "cleat_2"
+    ]
+   }
+  },
+  {
+   "id": "roof",
+   "use": "roof",
+   "at": [
+    0,
+    0,
+    83.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M5",
+    "to": [
+     "cleat_3",
+     "cleat_4"
+    ]
+   }
+  },
+  {
+   "id": "lid",
+   "use": "lid",
+   "at": [
+    0,
+    0,
+    87
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M3",
+    "to": [
+     "roof"
+    ]
+   }
+  },
+  {
+   "id": "side_l",
+   "use": "side",
+   "at": [
+    0,
+    99,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "cleat_1"
+    ]
+   }
+  },
+  {
+   "id": "side_r",
+   "use": "side",
+   "at": [
+    0,
+    -99,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "cleat_2"
+    ]
+   }
+  },
+  {
+   "id": "tail",
+   "use": "tail",
+   "at": [
+    -199,
+    0,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M6",
+    "to": [
+     "cleat_1",
+     "cleat_2",
+     "cleat_3",
+     "cleat_4",
+     "rail_l",
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "rail_l",
+   "use": "rail",
+   "at": [
+    0,
+    138.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M6",
+    "to": [
+     "post_l"
+    ]
+   }
+  },
+  {
+   "id": "rail_r",
+   "use": "rail",
+   "at": [
+    0,
+    -138.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M6",
+    "to": [
+     "post_r"
+    ]
+   }
+  },
+  {
+   "id": "pin",
+   "use": "shaft-15-hard",
+   "cut": 292,
+   "at": [
+    136,
+    0,
+    50
+   ]
+  },
+  {
+   "id": "post_l",
+   "use": "post",
+   "at": [
+    -28,
+    116.5,
+    50
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M8",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "post_r",
+   "use": "post",
+   "at": [
+    -28,
+    -116.5,
+    50
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M8",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "skin_l",
+   "use": "skin_far",
+   "at": [
+    0,
+    147.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "rail_l"
+    ]
+   }
+  },
+  {
+   "id": "skin_r",
+   "use": "skin",
+   "at": [
+    0,
+    -147.5,
+    50
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "rail_r"
+    ]
+   }
+  },
+  {
+   "id": "stud_l1",
+   "use": "stud",
+   "at": [
+    -166,
+    149,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "skin_l"
+    ]
+   }
+  },
+  {
+   "id": "stud_l2",
+   "use": "stud",
+   "at": [
+    108,
+    149,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "skin_l"
+    ]
+   }
+  },
+  {
+   "id": "stud_r1",
+   "use": "stud",
+   "at": [
+    -166,
+    -149,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "skin_r"
+    ]
+   }
+  },
+  {
+   "id": "stud_r2",
+   "use": "stud",
+   "at": [
+    108,
+    -149,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "skin_r"
+    ]
+   }
+  },
+  {
+   "id": "cleat_1",
+   "use": "cleat",
+   "at": [
+    -39.5,
+    90,
+    25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "cleat_2",
+   "use": "cleat",
+   "at": [
+    -39.5,
+    -90,
+    25
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "cleat_3",
+   "use": "cleat",
+   "at": [
+    -39.5,
+    90,
+    75
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "cleat_4",
+   "use": "cleat",
+   "at": [
+    -39.5,
+    -90,
+    75
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wedge",
+   "use": "wedge",
+   "link": "wedge",
+   "at": [
+    136,
+    0,
+    50
+   ],
+   "rot": [
+    0,
+    16.301,
+    0
+   ]
+  },
+  {
+   "id": "lug_1",
+   "use": "lug",
+   "link": "wedge",
+   "at": [
+    136,
+    -84,
+    50
+   ],
+   "rot": [
+    90,
+    16.301,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 60,
+    "to": [
+     "wedge"
+    ]
+   }
+  },
+  {
+   "id": "lug_2",
+   "use": "lug",
+   "link": "wedge",
+   "at": [
+    136,
+    -30,
+    50
+   ],
+   "rot": [
+    90,
+    16.301,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 60,
+    "to": [
+     "wedge"
+    ]
+   }
+  },
+  {
+   "id": "lug_3",
+   "use": "lug",
+   "link": "wedge",
+   "at": [
+    136,
+    30,
+    50
+   ],
+   "rot": [
+    90,
+    16.301,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 60,
+    "to": [
+     "wedge"
+    ]
+   }
+  },
+  {
+   "id": "lug_4",
+   "use": "lug",
+   "link": "wedge",
+   "at": [
+    136,
+    84,
+    50
+   ],
+   "rot": [
+    90,
+    16.301,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "length": 60,
+    "to": [
+     "wedge"
+    ]
+   }
+  },
+  {
+   "id": "gm_fl",
+   "use": "gm-bl-36-1000",
+   "at": [
+    55,
+    53,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_fl",
+   "use": "wheel-foam-100",
+   "at": [
+    55,
+    116.5,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_fl",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "gm_rl",
+   "use": "gm-bl-36-1000",
+   "at": [
+    -110,
+    53,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rl",
+   "use": "wheel-foam-100",
+   "at": [
+    -110,
+    116.5,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_rl",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "gm_fr",
+   "use": "gm-bl-36-1000",
+   "at": [
+    55,
+    -53,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_fr",
+   "use": "wheel-foam-100",
+   "at": [
+    55,
+    -116.5,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_fr",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "gm_rr",
+   "use": "gm-bl-36-1000",
+   "at": [
+    -110,
+    -53,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rr",
+   "use": "wheel-foam-100",
+   "at": [
+    -110,
+    -116.5,
+    50
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_rr",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "mag",
+   "use": "magnet-48",
+   "at": [
+    -20,
+    0,
+    8.2
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 1,
+    "size": "M6",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-8s-2200",
+   "at": [
+    -34,
+    0,
+    47.4
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 5
+   }
+  },
+  {
+   "id": "esc",
+   "use": "esc-4in1-45-8s",
+   "at": [
+    -28,
+    60,
+    22.4
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    -28,
+    -44,
+    24.3
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3"
+   }
+  },
+  {
+   "id": "rx",
+   "use": "rx-6",
+   "at": [
+    -20,
+    -70.5,
+    26
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 3
+   }
+  },
+  {
+   "id": "bec",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    -152,
+    0,
+    24.5
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 3
+   }
+  }
+ ],
+ "drives": {},
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt90",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "bus",
+   "from": "kill.out",
+   "to": "esc.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "feed",
+   "from": "esc.in",
+   "to": "bec.in",
+   "awg": 20,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five",
+   "from": "bec.out",
+   "to": "rx.power",
+   "awg": 22,
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_fl",
+   "from": "esc.motor",
+   "to": "gm_fl.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_fr",
+   "from": "esc.motor2",
+   "to": "gm_fr.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "ph_rl",
+   "from": "esc.motor3",
+   "to": "gm_rl.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_rr",
+   "from": "esc.motor4",
+   "to": "gm_rr.leads",
+   "awg": 16,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "sig_1",
+   "from": "rx.ch1",
+   "to": "esc.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_2",
+   "from": "rx.ch2",
+   "to": "esc.signal2",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_3",
+   "from": "rx.ch3",
+   "to": "esc.signal3",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_4",
+   "from": "rx.ch4",
+   "to": "esc.signal4",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0,
+  "style": "counter",
+  "spinUp": 0.7,
+  "code": null,
+  "speed": 0.45
+ },
+ "looks": [
+  {
+   "id": "coat",
+   "use": "candy",
+   "on": "lid, roof, side_l, side_r, wedge, skin_l, skin_r",
+   "colour": "#0f5a44"
+  },
+  {
+   "id": "roof",
+   "use": "plaid",
+   "on": "lid",
+   "face": "top",
+   "colours": [
+    "#0f4a3a",
+    "#0a1f2e",
+    "#e4c35a"
+   ],
+   "each": 60
+  },
+  {
+   "id": "trim",
+   "use": "piping",
+   "on": "lid",
+   "face": "top",
+   "along": "the rim",
+   "colours": [
+    "#d8b25a"
+   ]
+  },
+  {
+   "id": "blower",
+   "use": "blower",
+   "on": "lid",
+   "face": "top",
+   "at": [
+    0,
+    20
+   ],
+   "size": 105
+  },
+  {
+   "id": "fins",
+   "use": "car-fins",
+   "on": "lid",
+   "face": "top",
+   "at": [
+    -78,
+    -75
+   ],
+   "size": 130,
+   "both": true
+  },
+  {
+   "id": "bird",
+   "use": "bonnet-figure",
+   "on": "lid",
+   "face": "top",
+   "at": [
+    0,
+    122
+   ],
+   "size": 52
+  },
+  {
+   "id": "spoiler",
+   "use": "spoiler",
+   "on": "lid",
+   "face": "top",
+   "at": [
+    0,
+    -118
+   ],
+   "size": 190
+  },
+  {
+   "id": "pipes",
+   "use": "exhausts",
+   "on": "lid",
+   "face": "top",
+   "at": [
+    -84,
+    40
+   ],
+   "size": 90,
+   "both": true
+  },
+  {
+   "id": "badge",
+   "use": "name-badge",
+   "on": "wedge",
+   "face": "top",
+   "at": [
+    -60,
+    0
+   ],
+   "size": 60,
+   "text": "DAD"
+  },
+  {
+   "id": "medal",
+   "use": "medal",
+   "on": "side_l",
+   "at": "near the front",
+   "size": 34
+  },
+  {
+   "id": "nose",
+   "use": "pin-up-kettle",
+   "on": "skin_l",
+   "size": 60,
+   "text": "NO HURRY",
+   "both": true
+  },
+  {
+   "id": "chips",
+   "use": "chips",
+   "on": "wedge",
+   "face": "top",
+   "at": [
+    20,
+    0
+   ],
+   "size": 170,
+   "kind": "all over",
+   "much": 0.5
+  },
+  {
+   "id": "plate",
+   "use": "inspection",
+   "on": "the back",
+   "size": 34,
+   "text": "EXPIRED"
+  }
+ ]
+}

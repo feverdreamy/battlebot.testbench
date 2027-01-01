@@ -1,0 +1,1102 @@
+{
+ "format": 1,
+ "name": "Field Hospital",
+ "class": "feather",
+ "about": "Rolling Pin after a hard season: plasters, stitches, patches and a wound-up key.",
+ "paint": {
+  "base": "#f2efe6",
+  "accent": "#c8141f",
+  "trim": "#2a2d33"
+ },
+ "materials": {},
+ "parts": {
+  "deck": {
+   "material": "al7075",
+   "thickness": 8,
+   "code": "return rect(270, 212, {r: 4}).move(-50, 0).sub(...range(4).map((i) => slot(56, 7).move(-140 + (i % 2) * 74, i < 2 ? 62 : -62)))"
+  },
+  "side": {
+   "material": "al7075",
+   "thickness": 6,
+   "colour": "base",
+   "note": "One plate from the tail to the drum axle.",
+   "code": "const body = path([[-190, 7], [-190, 66], [-150, 80], [-40, 84], [70, 88], [130, 92], [178, 92], [206, 80], [213, 54], [204, 30], [176, 18], [130, 10], [40, 5], [-80, 5]], {closed: true}).round(4)\nconst light = [[-76, 46, 18], [-24, 47, 18], [24, 48, 14], [-170, 40, 11], [58, 24, 8], [132, 52, 13]].map(([x, y, r]) => circle(r).move(x, y))\nreturn body.sub(...light)"
+  },
+  "cheek": {
+   "material": "al7075",
+   "thickness": 10,
+   "colour": "accent",
+   "note": "Doubles the side where the axle goes through.",
+   "code": "return circle(27).sub(rect(20, 60).move(-36, 0))"
+  },
+  "cleat": {
+   "material": "al6061",
+   "code": "return box(270, 12, 12, {chamfer: 1})"
+  },
+  "tail": {
+   "material": "ar500",
+   "thickness": 8,
+   "finish": "raw",
+   "code": "return rect(214, 62, {r: 6}).sub(text('ROLLING PIN', 23, {weight: 800}).move(0, 2))"
+  },
+  "wall": {
+   "material": "al7075",
+   "thickness": 6,
+   "note": "Carries the drum motor by its back plate.",
+   "code": "return poly([[-30, 0], [30, 0], [30, 66], [16, 88], [-16, 88], [-30, 66]]).round(4).sub(circle(8).move(0, 18))"
+  },
+  "step": {
+   "material": "al7075",
+   "code": "return box(60, 12, 12, {chamfer: 1})"
+  },
+  "drum": {
+   "material": "steel-4340",
+   "finish": "raw",
+   "colour": "#c89a62",
+   "note": "Turned from tube, 12 mm wall. Two flats are milled for the teeth, half a turn apart. The slots take out weight where it does least.",
+   "code": "const tube = cyl(45, 190, {axis: 'y'}).sub(cyl(33, 220, {axis: 'y'}))\nconst flat = box(30, 86, 20)\nconst slot8 = hull(cyl(4, 30, {axis: 'x'}).move(39, 0, -10), cyl(4, 30, {axis: 'x'}).move(39, 0, 10))\nconst row = (y, turn) => slot8.ring(6, {axis: 'y'}).move(0, y, 0).turn(0, turn, 0)\nreturn tube.sub(flat.move(0, 46, 48.5), flat.move(0, -46, -48.5), row(86, 12), row(-86, 42), row(0, 27))"
+  },
+  "tooth": {
+   "material": "s7",
+   "note": "Bolted from outside with three M8. Hardness decides who cuts whom.",
+   "code": "const p = poly([[-12, 0], [12, 0], [12, 10], [7, 17.5], [-2, 13.5], [-12, 8]])\nreturn p.extrude(82, {centre: true}).turn(90, 0, 0)"
+  },
+  "cap": {
+   "material": "steel-4340",
+   "thickness": 12,
+   "colour": "trim",
+   "note": "End of the drum, welded in all round. Holds a bearing.",
+   "code": "return circle(32.9).sub(circle(3.2).ring(6, 27))"
+  },
+  "handle": {
+   "material": "oak",
+   "colour": "#a5662f",
+   "finish": "raw",
+   "note": "Turned on the lathe, slid over the axle and screwed fast. It does nothing.",
+   "code": "const half = path([[0, 0], [15, 0], [17, 6], [14, 14], [18, 30], [20, 44], [17, 57], [9, 63], [0, 64]], {smooth: false})\nreturn half.revolve().turn(-90, 0, 0)"
+  },
+  "bridge": {
+   "material": "al6061",
+   "thickness": 3,
+   "colour": "accent",
+   "note": "Ties the sides together at the top. The only lid there is.",
+   "code": "return rect(44, 228, {r: 5}).sub(...range(3).map((i) => slot(40, 8).turn(90).move(0, -62 + i * 62)))"
+  },
+  "kitchen": {
+   "material": "vinyl",
+   "thickness": 0.2,
+   "colour": "accent",
+   "code": "return text('200 C', 13, {weight: 700})"
+  },
+  "back": {
+   "material": "pc",
+   "thickness": 2,
+   "colour": "base",
+   "note": "The back of the dragon. It lies on the top edges of both sides.",
+   "code": "return rect(252, 226, {r: 12}).move(-26, 0).sub(rect(70, 14, {r: 3}).move(28, -21))"
+  }
+ },
+ "links": {
+  "drum": {
+   "on": "frame",
+   "type": "spin",
+   "at": [
+    178,
+    9,
+    62.5
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "note": "Drum, teeth, caps, bearings, pulley."
+  }
+ },
+ "items": [
+  {
+   "id": "deck",
+   "use": "deck",
+   "at": [
+    0,
+    0,
+    12
+   ]
+  },
+  {
+   "id": "cleat_l",
+   "use": "cleat",
+   "at": [
+    -50,
+    102,
+    22
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "side_l",
+   "use": "side",
+   "at": [
+    0,
+    111,
+    8
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "cleat_l"
+    ]
+   }
+  },
+  {
+   "id": "cheek_l",
+   "use": "cheek",
+   "at": [
+    178,
+    119,
+    62.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 5,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "handle_l",
+   "use": "handle",
+   "at": [
+    178,
+    124.5,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "press",
+    "to": [
+     "axle"
+    ]
+   }
+  },
+  {
+   "id": "gm_lf",
+   "use": "gm-bl-36-1000",
+   "at": [
+    88,
+    65,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_lf",
+   "use": "wheel-foam-125",
+   "at": [
+    88,
+    132,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_lf",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "gm_lb",
+   "use": "gm-bl-36-1000",
+   "at": [
+    -122,
+    65,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "wheel_lb",
+   "use": "wheel-foam-125",
+   "at": [
+    -122,
+    132,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_lb",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "cleat_r",
+   "use": "cleat",
+   "at": [
+    -50,
+    -102,
+    22
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "side_r",
+   "use": "side",
+   "at": [
+    0,
+    -111,
+    8
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M5",
+    "to": [
+     "cleat_r"
+    ]
+   }
+  },
+  {
+   "id": "cheek_r",
+   "use": "cheek",
+   "at": [
+    178,
+    -119,
+    62.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 5,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "handle_r",
+   "use": "handle",
+   "at": [
+    178,
+    -124.5,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "press",
+    "to": [
+     "axle"
+    ]
+   }
+  },
+  {
+   "id": "gm_rf",
+   "use": "gm-bl-36-1000",
+   "at": [
+    88,
+    -65,
+    62.5
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rf",
+   "use": "wheel-foam-125",
+   "at": [
+    88,
+    -132,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_rf",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "gm_rb",
+   "use": "gm-bl-36-1000",
+   "at": [
+    -122,
+    -65,
+    62.5
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "wheel_rb",
+   "use": "wheel-foam-125",
+   "at": [
+    -122,
+    -132,
+    62.5
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "gm_rb",
+    "hub": "hub-8"
+   }
+  },
+  {
+   "id": "tail",
+   "use": "tail",
+   "at": [
+    -189.2,
+    0,
+    41
+   ],
+   "rot": [
+    90,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "cleat_l",
+     "cleat_r"
+    ]
+   }
+  },
+  {
+   "id": "axle",
+   "use": "shaft-20-hard",
+   "cut": 296,
+   "at": [
+    178,
+    0,
+    62.5
+   ]
+  },
+  {
+   "id": "drum",
+   "use": "drum",
+   "link": "drum",
+   "at": [
+    178,
+    9,
+    62.5
+   ]
+  },
+  {
+   "id": "tooth_l",
+   "use": "tooth",
+   "link": "drum",
+   "at": [
+    178,
+    55,
+    101
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M8",
+    "grade": "12.9",
+    "to": [
+     "drum"
+    ]
+   }
+  },
+  {
+   "id": "tooth_r",
+   "use": "tooth",
+   "link": "drum",
+   "at": [
+    178,
+    -37,
+    24
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M8",
+    "grade": "12.9",
+    "to": [
+     "drum"
+    ]
+   }
+  },
+  {
+   "id": "cap_l",
+   "use": "cap",
+   "link": "drum",
+   "at": [
+    178,
+    97,
+    62.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "drum"
+    ]
+   }
+  },
+  {
+   "id": "cap_r",
+   "use": "cap",
+   "link": "drum",
+   "at": [
+    178,
+    -79,
+    62.5
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "weld",
+    "to": [
+     "drum"
+    ]
+   }
+  },
+  {
+   "id": "brg_l",
+   "use": "bearing-6004",
+   "link": "drum",
+   "at": [
+    178,
+    97,
+    62.5
+   ]
+  },
+  {
+   "id": "brg_r",
+   "use": "bearing-6004",
+   "link": "drum",
+   "at": [
+    178,
+    -79,
+    62.5
+   ]
+  },
+  {
+   "id": "pul_w",
+   "use": "pulley-htd5-36",
+   "link": "drum",
+   "at": [
+    178,
+    -95,
+    62.5
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "cap_r"
+    ]
+   }
+  },
+  {
+   "id": "wm",
+   "use": "motor-5055-580",
+   "at": [
+    28.3,
+    -52,
+    62.5
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M4",
+    "to": [
+     "wall"
+    ]
+   }
+  },
+  {
+   "id": "pul_m",
+   "use": "pulley-htd5-24",
+   "at": [
+    28.3,
+    -95,
+    62.5
+   ],
+   "on": "wm"
+  },
+  {
+   "id": "wall",
+   "use": "wall",
+   "at": [
+    28.3,
+    -21.5,
+    16
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M4",
+    "grade": "12.9",
+    "to": [
+     "step"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-6s-3300",
+   "at": [
+    -54,
+    24,
+    35.6
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 5
+   }
+  },
+  {
+   "id": "esc_w",
+   "use": "esc-80-6s",
+   "at": [
+    -46,
+    -24,
+    24.2
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4
+   }
+  },
+  {
+   "id": "esc_d",
+   "use": "esc-4in1-45-8s",
+   "at": [
+    -143,
+    -24,
+    19.4
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    -174,
+    14,
+    21.4
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M3"
+   }
+  },
+  {
+   "id": "rx",
+   "use": "rx-6",
+   "at": [
+    62,
+    44,
+    23.2
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 3
+   }
+  },
+  {
+   "id": "step",
+   "use": "step",
+   "at": [
+    28.3,
+    -12.5,
+    22
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 3,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "back",
+   "use": "back",
+   "at": [
+    0,
+    0,
+    94.6
+   ],
+   "rot": [
+    0,
+    -2.08,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 6,
+    "size": "M3",
+    "to": [
+     "side_l",
+     "side_r"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "belt": {
+   "type": "belt",
+   "from": "wm",
+   "to": "drum",
+   "driver": "pul_m",
+   "driven": "pul_w",
+   "loop": "belt-htd5-15"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt90",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "bus_w",
+   "from": "kill.out",
+   "to": "esc_w.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus_d",
+   "from": "kill.out",
+   "to": "esc_d.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_w",
+   "from": "esc_w.motor",
+   "to": "wm.leads",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_lf",
+   "from": "esc_d.motor",
+   "to": "gm_lf.leads",
+   "awg": 18,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "ph_rf",
+   "from": "esc_d.motor2",
+   "to": "gm_rf.leads",
+   "awg": 18,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true,
+   "ties": true
+  },
+  {
+   "id": "ph_lb",
+   "from": "esc_d.motor3",
+   "to": "gm_lb.leads",
+   "awg": 18,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_rb",
+   "from": "esc_d.motor4",
+   "to": "gm_rb.leads",
+   "awg": 18,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_w",
+   "from": "rx.ch5",
+   "to": "esc_w.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_lf",
+   "from": "rx.ch1",
+   "to": "esc_d.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_rf",
+   "from": "rx.ch2",
+   "to": "esc_d.signal2",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_lb",
+   "from": "rx.ch3",
+   "to": "esc_d.signal3",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "sig_rb",
+   "from": "rx.ch4",
+   "to": "esc_d.signal4",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0,
+  "style": "charge",
+  "spinUp": 0.75,
+  "code": null
+ },
+ "looks": [
+  {
+   "id": "coat",
+   "use": "gloss",
+   "on": "side_l, side_r, cheek_l, cheek_r, tail, back",
+   "colour": "#f2efe6"
+  },
+  {
+   "id": "cow",
+   "use": "cow",
+   "on": "back",
+   "face": "top",
+   "hidden": "cup",
+   "colours": [
+    "#16161a",
+    "#c8141f"
+   ],
+   "each": 60
+  },
+  {
+   "id": "drumcoat",
+   "use": "gloss",
+   "on": "drum",
+   "colour": "#e7a7a0"
+  },
+  {
+   "id": "plaster",
+   "use": "plaster",
+   "on": "drum",
+   "at": [
+    -60,
+    0
+   ],
+   "size": 80,
+   "turn": 25
+  },
+  {
+   "id": "patch",
+   "use": "embroidered-patch",
+   "on": "drum",
+   "at": [
+    50,
+    6
+   ],
+   "size": 46,
+   "mark": "heart"
+  },
+  {
+   "id": "seam",
+   "use": "stitches",
+   "on": "drum",
+   "at": [
+    0,
+    0
+   ],
+   "size": 70,
+   "turn": 80
+  },
+  {
+   "id": "key",
+   "use": "key",
+   "on": "back",
+   "face": "top",
+   "at": [
+    0,
+    -60
+   ],
+   "size": 95
+  },
+  {
+   "id": "rosette",
+   "use": "rosette",
+   "on": "back",
+   "face": "top",
+   "at": [
+    -80,
+    60
+   ],
+   "size": 60,
+   "both": true
+  },
+  {
+   "id": "gears",
+   "use": "gears-deco",
+   "on": "back",
+   "face": "top",
+   "at": [
+    0,
+    60
+   ],
+   "size": 110
+  },
+  {
+   "id": "tally",
+   "use": "kill-marks",
+   "on": "cheek_l",
+   "size": 44,
+   "wins": 7,
+   "both": true,
+   "colours": [
+    "#c8141f"
+   ]
+  },
+  {
+   "id": "sign",
+   "use": "road-sign",
+   "on": "back",
+   "face": "top",
+   "at": [
+    70,
+    -95
+   ],
+   "size": 70
+  },
+  {
+   "id": "caps",
+   "use": "wheel-trims",
+   "on": "wheel_lf",
+   "kind": "turbine",
+   "badge": "heart",
+   "size": 84,
+   "both": true
+  },
+  {
+   "id": "caps_back",
+   "use": "wheel-trims",
+   "on": "wheel_lb",
+   "kind": "star",
+   "badge": "duck",
+   "size": 84,
+   "both": true
+  },
+  {
+   "id": "holes",
+   "use": "bullet-holes",
+   "on": "the back",
+   "size": 90,
+   "count_of": 4
+  }
+ ]
+}

@@ -1,0 +1,745 @@
+{
+ "format": 1,
+ "name": "Gavel",
+ "class": "heavy",
+ "about": "Short bands, so that it turns on the spot in no time, and one long hammer of 200 Nm that comes down from a metre up.",
+ "limits": {
+  "mass": 110,
+  "money": 60000,
+  "size": [
+   1800,
+   1800,
+   1300
+  ],
+  "volts": 105
+ },
+ "paint": {
+  "base": "#8a4f7d",
+  "accent": "#33312e",
+  "trim": "#eadfe6"
+ },
+ "materials": {},
+ "parts": {
+  "side_l": {
+   "material": "al7075",
+   "code": "return union(box(224, 5, 90, {chamfer: 1.3}).move(0, 122.5, 75), cyl(12, 25, {axis: 'y'}).move(0, 112.5, 37), cyl(17, 25, {axis: 'y'}).move(85.5, 112.5, 67))"
+  },
+  "side_r": {
+   "material": "al7075",
+   "code": "return union(box(224, 5, 90, {chamfer: 1.3}).move(0, -122.5, 75), cyl(12, 25, {axis: 'y'}).move(0, -112.5, 37), cyl(17, 25, {axis: 'y'}).move(85.5, -112.5, 67))"
+  },
+  "belly": {
+   "material": "al6061",
+   "code": "return union(box(224, 240, 6, {chamfer: 1.5}).move(0, 0, 33).sub(cyl(13, 22, {axis: 'y'}).move(0, 110, 37), cyl(13, 22, {axis: 'y'}).move(0, -110, 37)), box(92, 5, 15, {chamfer: 1.3}).move(62, 117.5, 41.5), box(44, 5, 15, {chamfer: 1.3}).move(-38, 117.5, 41.5), box(92, 5, 15, {chamfer: 1.3}).move(62, -117.5, 41.5), box(44, 5, 15, {chamfer: 1.3}).move(-38, -117.5, 41.5))"
+  },
+  "deck": {
+   "material": "al7075",
+   "code": "return union(box(224, 250, 6, {chamfer: 1.5}).move(0, 0, 123), box(216, 5, 20, {chamfer: 1.3}).move(0, 117.5, 112), box(216, 5, 20, {chamfer: 1.3}).move(0, -117.5, 112))"
+  },
+  "mast": {
+   "material": "al7075",
+   "code": "return union(box(92, 10, 140, {chamfer: 2}).move(52, -44, 196), box(92, 51, 9, {chamfer: 2}).move(52, -64.5, 130.5))"
+  },
+  "shaft": {
+   "material": "al7075",
+   "code": "return union(cyl(46, 10, {axis: 'y'}).move(38, 50, 208), cyl(16, 746.2, {axis: [-0.13, 0, 0.99]}).move(-10, 62, 578), box(34, 33, 70, {chamfer: 2}).move(35, 61.5, 233))"
+  },
+  "head": {
+   "material": "s7",
+   "code": "return box(96, 64, 72, {chamfer: 8}).move(-58, 62, 944).sub(cyl(16.1, 746.2, {axis: [-0.13, 0, 0.99]}).move(-10, 62, 578))"
+  }
+ },
+ "links": {
+  "hammer": {
+   "on": "frame",
+   "type": "hinge",
+   "at": [
+    38,
+    0,
+    208
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "limits": [
+    -10,
+    125
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "side_l",
+   "use": "side_l",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_sprocket_l",
+   "use": "gm-bl-42-1100",
+   "at": [
+    -85.5,
+    62,
+    67
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l"
+    ]
+   }
+  },
+  {
+   "id": "sprocket_l",
+   "use": "wheel-hard-100",
+   "at": [
+    -85.5,
+    147,
+    67
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_sprocket_l",
+    "hub": "hub-10"
+   }
+  },
+  {
+   "id": "axle_roller1_l",
+   "use": "shaft-6-hard",
+   "link": "roller1_l",
+   "at": [
+    0,
+    128,
+    37
+   ],
+   "cut": 56,
+   "fix": {
+    "type": "clamp",
+    "to": [
+     "roller1_l"
+    ]
+   }
+  },
+  {
+   "id": "roller1_l",
+   "use": "wheel-hard-40",
+   "at": [
+    0,
+    147,
+    37
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "spin": true
+  },
+  {
+   "id": "axle_idler_l",
+   "use": "shaft-15-hard",
+   "link": "idler_l",
+   "at": [
+    85.5,
+    132,
+    67
+   ],
+   "cut": 62,
+   "fix": {
+    "type": "clamp",
+    "to": [
+     "idler_l"
+    ]
+   }
+  },
+  {
+   "id": "idler_l",
+   "use": "wheel-hard-100",
+   "at": [
+    85.5,
+    147,
+    67
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "spin": true
+  },
+  {
+   "id": "band_l",
+   "use": "track-rubber-40-720",
+   "at": [
+    0,
+    147,
+    67
+   ]
+  },
+  {
+   "id": "side_r",
+   "use": "side_r",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "m_sprocket_r",
+   "use": "gm-bl-42-1100",
+   "at": [
+    -85.5,
+    -62,
+    67
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "sprocket_r",
+   "use": "wheel-hard-100",
+   "at": [
+    -85.5,
+    -147,
+    67
+   ],
+   "rot": [
+    180,
+    90,
+    0
+   ],
+   "drive": {
+    "type": "direct",
+    "from": "m_sprocket_r",
+    "hub": "hub-10"
+   }
+  },
+  {
+   "id": "axle_roller1_r",
+   "use": "shaft-6-hard",
+   "link": "roller1_r",
+   "at": [
+    0,
+    -128,
+    37
+   ],
+   "cut": 56,
+   "fix": {
+    "type": "clamp",
+    "to": [
+     "roller1_r"
+    ]
+   }
+  },
+  {
+   "id": "roller1_r",
+   "use": "wheel-hard-40",
+   "at": [
+    0,
+    -147,
+    37
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "spin": true
+  },
+  {
+   "id": "axle_idler_r",
+   "use": "shaft-15-hard",
+   "link": "idler_r",
+   "at": [
+    85.5,
+    -132,
+    67
+   ],
+   "cut": 62,
+   "fix": {
+    "type": "clamp",
+    "to": [
+     "idler_r"
+    ]
+   }
+  },
+  {
+   "id": "idler_r",
+   "use": "wheel-hard-100",
+   "at": [
+    85.5,
+    -147,
+    67
+   ],
+   "rot": [
+    180,
+    0,
+    0
+   ],
+   "spin": true
+  },
+  {
+   "id": "band_r",
+   "use": "track-rubber-40-720",
+   "at": [
+    0,
+    -147,
+    67
+   ]
+  },
+  {
+   "id": "belly",
+   "use": "belly",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l",
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "deck",
+   "use": "deck",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 10,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "side_l",
+     "side_r"
+    ]
+   }
+  },
+  {
+   "id": "pack",
+   "use": "lipo-12s-2200",
+   "at": [
+    14,
+    -8,
+    53.2
+   ],
+   "rot": [
+    90,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc_l",
+   "use": "esc-foc-50-12s",
+   "at": [
+    82,
+    49,
+    44.6
+   ],
+   "rot": [
+    0,
+    0,
+    -90
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "esc_r",
+   "use": "esc-foc-50-12s",
+   "at": [
+    82,
+    -49,
+    44.6
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "rubber",
+    "n": 4,
+    "to": [
+     "belly"
+    ]
+   }
+  },
+  {
+   "id": "brain",
+   "use": "body-computer-32",
+   "at": [
+    -58,
+    -20,
+    133.6
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "board",
+   "use": "pdb-6",
+   "at": [
+    -82,
+    56,
+    127.9
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 4,
+    "size": "M3",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "reg",
+   "use": "bec-5v-6a-hv",
+   "at": [
+    -40,
+    56,
+    131.6
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "kill",
+   "use": "link-xt90",
+   "at": [
+    -14,
+    56,
+    131.4
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ],
+   "fix": {
+    "type": "strap",
+    "n": 2
+   }
+  },
+  {
+   "id": "mast",
+   "use": "mast",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M6",
+    "grade": "12.9",
+    "to": [
+     "deck"
+    ]
+   }
+  },
+  {
+   "id": "m_hammer",
+   "use": "joint-200",
+   "at": [
+    38,
+    0,
+    208
+   ],
+   "rot": [
+    180,
+    0,
+    180
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 8,
+    "size": "M5",
+    "grade": "12.9",
+    "to": [
+     "mast"
+    ]
+   }
+  },
+  {
+   "id": "shaft",
+   "use": "shaft",
+   "link": "hammer",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "head",
+   "use": "head",
+   "link": "hammer",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fix": {
+    "type": "bolts",
+    "n": 2,
+    "size": "M8",
+    "grade": "12.9",
+    "to": [
+     "shaft"
+    ]
+   }
+  }
+ ],
+ "drives": {
+  "track_l": {
+   "type": "track",
+   "use": "band_l",
+   "to": "sprocket_l",
+   "by": [
+    "roller1_l",
+    "idler_l"
+   ]
+  },
+  "track_r": {
+   "type": "track",
+   "use": "band_r",
+   "to": "sprocket_r",
+   "by": [
+    "roller1_r",
+    "idler_r"
+   ]
+  },
+  "d_hammer": {
+   "type": "servo",
+   "from": "m_hammer",
+   "to": "hammer"
+  }
+ },
+ "wires": [
+  {
+   "id": "main",
+   "from": "pack.out",
+   "to": "kill.in",
+   "awg": 10,
+   "ends": [
+    "xt90",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "bus",
+   "from": "kill.out",
+   "to": "board.in",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five",
+   "from": "board.in",
+   "to": "reg.in",
+   "awg": 20,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "five_brain",
+   "from": "reg.out",
+   "to": "brain.power",
+   "awg": 22,
+   "ends": [
+    "solder",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_hammer",
+   "from": "board.out1",
+   "to": "m_hammer.power",
+   "awg": 10,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_hammer",
+   "from": "brain.ch1",
+   "to": "m_hammer.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_l",
+   "from": "board.out3",
+   "to": "esc_l.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_sprocket_l",
+   "from": "esc_l.motor",
+   "to": "m_sprocket_l.leads",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_l_signal",
+   "from": "brain.ch2",
+   "to": "esc_l.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  },
+  {
+   "id": "p_esc_r",
+   "from": "board.out6",
+   "to": "esc_r.in",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "ph_sprocket_r",
+   "from": "esc_r.motor",
+   "to": "m_sprocket_r.leads",
+   "awg": 12,
+   "ends": [
+    "solder",
+    "solder"
+   ],
+   "strain": true
+  },
+  {
+   "id": "s_esc_r_signal",
+   "from": "brain.ch3",
+   "to": "esc_r.signal",
+   "awg": 26,
+   "ends": [
+    "servo",
+    "servo"
+   ],
+   "strain": true
+  }
+ ],
+ "pins": [],
+ "touches": [],
+ "driver": {
+  "mode": "house",
+  "front": 0
+ },
+ "mech": {
+  "hands": {
+   "handR": {
+    "link": "hammer"
+   }
+  }
+ }
+}

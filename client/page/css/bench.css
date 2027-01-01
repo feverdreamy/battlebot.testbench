@@ -1,0 +1,78 @@
+/* The bench: what stands in the column, and the views over the live room */
+.bench .words.now > * + * { margin-top: 1.18rem; }
+.bench .words.now > .tabs { margin-top: 1.4rem; }
+/* The repair list. Only the one the person asks about gets a leader over the machine. */
+.bench .repairs > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 1rem; justify-content: space-between; }
+.bench .repairs output { font-size: var(--t1); font-weight: 600; font-variant-numeric: tabular-nums; }
+.bench .repairs > i { display: block; background: var(--line); height: var(--thick, 3px); margin-top: 0.5rem; }
+.bench .repairs > i::before { content: ""; display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(var(--done)); transition: transform 0.3s ease-out; }
+.bench .repairs ol { margin: 0.4rem 0 0; padding: 0; list-style: none; }
+.bench .repairs li + li { border-top: var(--hair) solid var(--line); }
+.bench .repairs li button { display: grid; grid-template-columns: 1.7rem 1fr; text-align: left; width: 100%; padding: 0.45rem 0; line-height: 1.25; }
+.bench .repairs li b { font-weight: 500; overflow-wrap: anywhere; }
+.bench .repairs li small { grid-column: 2; color: var(--ink-2); overflow-wrap: anywhere; font-size: var(--t0); }
+.bench .repairs li span { font-variant-numeric: tabular-nums; color: var(--red); }
+.bench .repairs li.mended span { color: var(--ink-3); text-decoration: line-through; }
+.bench .repairs li.mended b::after { content: " · mended"; color: var(--ink-3); font-size: var(--t0); }
+.bench .repairs li button:hover b, .bench .repairs li button[aria-pressed=true] b { text-decoration: underline; text-underline-offset: 0.17em; }
+/* what they do, what they think of it, and the line on which one answers: one conversation */
+.bench .talk { display: grid; gap: 0.75rem; }
+.bench .talk .field { margin-top: -0.2rem; }
+.bench .says { display: grid; gap: 0.5rem; justify-items: start; }
+/* what was said to them, and the answer */
+.bench .told { display: grid; gap: 0.35rem; justify-items: start; }
+.bench .told:empty { display: none; }
+.bench .says .link { font-size: var(--t0); color: var(--ink-2); }
+/* weight and money, quieter than the time: the number and its limit on one line, the bar under them */
+.bench .pair { gap: 1.6rem; }
+.bench .pair .measure { grid-template: "name name" auto "value of" auto "bar bar" auto / auto 1fr; gap: 0.1rem 0.45rem; align-items: baseline; }
+.bench .pair .name { grid-area: name; }
+.bench .pair b { grid-area: value; font-size: var(--t2); }
+.bench .pair .of { grid-area: of; }
+.bench .pair .bar { grid-area: bar; }
+.bench .heading .link { margin-left: auto; font-size: var(--t0); color: var(--ink-2); font-weight: 400; white-space: nowrap; }
+.bench .words.now > .home:empty { display: none; }
+.bench .home { font-size: var(--t0); color: var(--ink-2); display: grid; gap: 0.5rem; }
+.bench .home .link { justify-self: start; }
+.bench .home .two { display: flex; gap: 1.6rem; }
+.short .bench .words > * + * { margin-top: 1.1rem; }
+.short .bench .words.now > * + * { margin-top: 0.82rem; }
+.short .bench .talk { gap: 0.55rem; }
+.bench .views { right: calc(var(--col) + var(--edge) * 3); }
+.bench .views .gap { width: 0.8rem; }
+.narrow .bench .views { display: none; }
+/* on the first page of a bench they stand at the foot of the room, above the knob of the sheet, and go with it */
+.narrow .bench:has(.words.now) .views { display: flex; left: var(--edge); right: var(--edge); bottom: auto; top: calc(var(--top, 0px) - 4.3rem); flex-wrap: nowrap; justify-content: space-between; gap: 0.4rem; font-size: var(--t0); }
+.narrow .bench:has(.words.now) .views.two:has(.watch:not([hidden])) { flex-wrap: wrap; row-gap: 0; }
+.narrow .bench:has(.words.now) .views.two:has(.watch:not([hidden]) ~ button) { top: calc(var(--top, 0px) - 7.1rem); }
+.narrow .bench .watch { flex-wrap: nowrap; justify-content: space-between; gap: 0.4rem; }
+.narrow .bench:has(.words.now) .views .gap { width: 0; }
+.narrow .bench:has(.words.now) .views .shade { left: calc(var(--edge) * -1); right: calc(var(--edge) * -1); bottom: -1.6rem; }
+/* On a phone the drawing goes on above the words and not behind them */
+.narrow .bench .words.part, .narrow .bench .words.parts, .narrow .bench .words.tests { left: 0; right: 0; padding-left: var(--edge); padding-right: var(--edge); background: linear-gradient(transparent, #0a2b46 1.4rem); }
+/* the agent itself has stopped */
+.bench .stopped { color: var(--red); }
+.bench .stopped small { display: block; color: var(--ink-2); font-size: var(--t0); margin-top: 0.2rem; }
+.bench .words.now .measure.big.open .word { margin-bottom: 0.7rem; }
+.short .bench .views .gap { width: 0; }
+/* going along with somebody: over the room, at its upper left */
+.bench .stay { position: absolute; left: var(--edge); top: calc(var(--edge) * 0.8); display: flex; align-items: baseline; gap: 1.2rem; text-shadow: 0 0 0.5rem rgb(4 10 16 / 0.8), 0 0 0.15rem rgb(4 10 16 / 0.6); }
+.bench .stay button { border-bottom: var(--hair) solid var(--ink-2); padding: 0.2rem 0; }
+.bench .stay button:hover { border-color: var(--ink); }
+.bench .stay p { display: flex; gap: 0.7rem; }
+.bench .stay b { font-weight: 500; }
+.staying .bench .views { display: none; }
+.bench .late { position: absolute; left: var(--edge); top: calc(var(--edge) * 0.8 + 2.4rem); display: flex; align-items: baseline; gap: 0.8rem; font-size: var(--t0); text-shadow: 0 0 0.5rem rgb(4 10 16 / 0.8), 0 0 0.15rem rgb(4 10 16 / 0.6); }
+.bench .late[hidden] { display: none; }
+.bench .late button { border-bottom: var(--hair) solid var(--ink-2); padding: 0.2rem 0; }
+.bench .late button:hover { border-color: var(--ink); }
+/* what they did before, and what one can do about the time */
+.bench .earlier ol { display: grid; gap: 0.45rem; margin-top: 0.6rem; font-size: var(--t0); color: var(--ink-2); }
+.bench .earlier li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; }
+.bench .earlier .link, .bench .acts .link { font-size: var(--t0); color: var(--ink-2); }
+.bench .measure .acts .link { font-size: inherit; color: var(--ink); }
+.bench .measure .of.in { display: block; }
+.bench .acts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-top: 0.35rem; }
+.bench .met { display: grid; gap: 0.4rem; }
+.bench .met .two { display: flex; gap: 1.6rem; }
+.bench .says small { color: var(--ink-2); font-size: var(--t0); }
