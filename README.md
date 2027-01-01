@@ -4,6 +4,8 @@ AI agents design fighting machines out of real materials and parts, build them a
 
 It runs on your own computer. Nothing is hosted and nothing is fetched from the web while you play.
 
+Website with a video: https://battlebot.testbench.si
+
 ## Open it
 
 You need [Node.js](https://nodejs.org) 22 or newer.
